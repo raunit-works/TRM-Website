@@ -40,37 +40,6 @@ const services: readonly DisplayItem[] = [
   { label: "Practice Growth", Icon: ChartNoAxesCombined },
 ];
 
-function HeroWaves() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 1600 250"
-      preserveAspectRatio="none"
-      className="
-        pointer-events-none absolute inset-x-0 bottom-0
-        h-[130px] w-full sm:h-[175px] lg:h-[210px]
-      "
-    >
-      <path
-        d="M0 70 C115 165 190 145 310 187 S545 223 680 203 S905 186 1060 220 S1325 152 1460 102 S1545 67 1600 92 V250 H0 Z"
-        fill="#EAF9F0"
-        opacity="0.92"
-      />
-      <path
-        d="M0 118 C145 215 260 188 390 222 S665 236 815 230 S1080 215 1265 193 S1480 157 1600 125 V250 H0 Z"
-        fill="#CFF2DF"
-        opacity="0.72"
-      />
-      <path
-        d="M0 172 C160 233 235 219 392 244 S765 237 930 241 S1285 232 1430 208 S1535 205 1600 184 V250 H0 Z"
-        fill="#AEE6C9"
-        opacity="0.45"
-      />
-    </svg>
-  );
-}
-
 function Benefit({ label, Icon }: DisplayItem) {
   return (
     <li
@@ -112,6 +81,19 @@ function Benefit({ label, Icon }: DisplayItem) {
   );
 }
 
+function HeroMediaFallback() {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[linear-gradient(135deg,#E7F5F0_0%,#D3EAE3_48%,#BFDCD4_100%)] px-6 text-center">
+      <span className="flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-white bg-[#075653]/90 text-white shadow-[0_5px_14px_rgba(0,0,0,0.2)] sm:h-[78px] sm:w-[78px]">
+        <Play aria-hidden="true" className="ml-1 h-7 w-7 fill-current" />
+      </span>
+      <span className="text-sm font-semibold text-[#0B3142]">
+        Doctor stories &amp; insights
+      </span>
+    </div>
+  );
+}
+
 function ServiceTile({
   label,
   Icon,
@@ -125,10 +107,10 @@ function ServiceTile({
         "sm:min-h-[112px] sm:gap-4 sm:px-6",
         "lg:gap-5 lg:px-7",
         index % 2 === 0
-          ? "border-r border-[#C4DED3] lg:border-r"
+          ? "border-r border-white/25 lg:border-r"
           : "lg:border-r",
         index < 2
-          ? "border-b border-[#C4DED3] lg:border-b-0"
+          ? "border-b border-white/25 lg:border-b-0"
           : "",
         index === 1 || index === 3 ? "border-r-0" : "",
         index === 2 ? "lg:border-r" : "",
@@ -138,7 +120,7 @@ function ServiceTile({
       <Icon
         aria-hidden="true"
         className="
-          h-8 w-8 shrink-0 text-[#0F9B21]
+          h-8 w-8 shrink-0 text-white
           sm:h-10 sm:w-10 lg:h-11 lg:w-11
         "
         strokeWidth={2}
@@ -148,7 +130,7 @@ function ServiceTile({
         className="
           max-w-[225px] text-[13px]
           font-semibold leading-[1.25]
-          tracking-[-0.035em] text-[#0B2234]
+          tracking-[-0.035em] text-white
           sm:text-[17px] lg:text-[18px] 2xl:text-[20px]
         "
       >
@@ -159,12 +141,13 @@ function ServiceTile({
 }
 
 export function HeroSection({
-  posterSrc = "/images/hero/doctor-cover.png",
+  posterSrc = "/images/reels/demo-reel-1.webp",
   introVideoSrc,
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [mediaFailed, setMediaFailed] = useState(false);
 
   const canPlayVideo = Boolean(introVideoSrc) && !videoFailed;
 
@@ -185,35 +168,9 @@ export function HeroSection({
       aria-labelledby="talkreach-hero-title"
       className="
         relative isolate overflow-hidden
-        bg-[#FCFEFD] text-[#0B2234]
+        bg-white text-[#0B2234]
       "
     >
-      {/* Soft medical background shapes */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -right-[13%] -top-[370px]
-          h-[520px] w-[740px]
-          rounded-[50%] bg-[#DDF8E6]/80
-          blur-[1px]
-          sm:-right-[7%] sm:-top-[430px]
-          sm:h-[650px] sm:w-[820px]
-        "
-      />
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -left-[18%] -top-[340px]
-          h-[450px] w-[550px]
-          rounded-[50%] bg-[#EDFBF2]/70 blur-2xl
-        "
-      />
-
-      <HeroWaves />
-
       <div
         className="
           relative z-10 mx-auto w-full max-w-[1820px]
@@ -440,72 +397,71 @@ export function HeroSection({
                   "
                 />
               ) : (
-                <Image
-                  src={posterSrc}
-                  alt="Illustrative preview of a healthcare video"
-                  fill
-                  priority
-                  sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 50vw, 42vw"
-                  className="object-cover object-center"
-                />
+                <Link
+                  href="#reels"
+                  aria-label="Watch Talkreach Media doctor reels"
+                  className="
+                    group absolute inset-0 block
+                    focus-visible:outline-none
+                    focus-visible:ring-4
+                    focus-visible:ring-inset
+                    focus-visible:ring-[#0AA522]
+                  "
+                >
+                  {mediaFailed ? (
+                    <HeroMediaFallback />
+                  ) : (
+                    <Image
+                      src={posterSrc}
+                      alt="Doctor speaking in a Talkreach Media video"
+                      fill
+                      priority
+                      sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 50vw, 42vw"
+                      onError={() => setMediaFailed(true)}
+                      className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                    />
+                  )}
+
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D2D]/35 via-transparent to-transparent"
+                  />
+
+                  <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#0B3142] shadow-sm">
+                    Doctor stories
+                  </span>
+                </Link>
               )}
 
               {/* PLAY BUTTON */}
-              {!isPlaying &&
-                (canPlayVideo ? (
-                  <button
-                    type="button"
-                    onClick={playIntro}
-                    aria-label="Play Talkreach Media introduction video"
-                    className="
-                      absolute left-1/2 top-1/2
-                      flex h-[66px] w-[66px]
-                      -translate-x-1/2 -translate-y-1/2
-                      items-center justify-center
-                      rounded-full border-[3px]
-                      border-white bg-[#075653]/90
-                      text-white
-                      shadow-[0_5px_14px_rgba(0,0,0,0.2)]
-                      transition-transform hover:scale-105
-                      focus-visible:outline
-                      focus-visible:outline-2
-                      focus-visible:outline-offset-4
-                      focus-visible:outline-[#0AA522]
-                      sm:h-[78px] sm:w-[78px]
-                    "
-                  >
-                    <Play
-                      aria-hidden="true"
-                      className="ml-1 h-7 w-7 fill-current"
-                    />
-                  </button>
-                ) : (
-                  <Link
-                    href="#reels"
-                    aria-label="See Talkreach Media doctor reels"
-                    className="
-                      absolute left-1/2 top-1/2
-                      flex h-[66px] w-[66px]
-                      -translate-x-1/2 -translate-y-1/2
-                      items-center justify-center
-                      rounded-full border-[3px]
-                      border-white bg-[#075653]/90
-                      text-white
-                      shadow-[0_5px_14px_rgba(0,0,0,0.2)]
-                      transition-transform hover:scale-105
-                      focus-visible:outline
-                      focus-visible:outline-2
-                      focus-visible:outline-offset-4
-                      focus-visible:outline-[#0AA522]
-                      sm:h-[78px] sm:w-[78px]
-                    "
-                  >
-                    <Play
-                      aria-hidden="true"
-                      className="ml-1 h-7 w-7 fill-current"
-                    />
-                  </Link>
-                ))}
+              {!isPlaying && canPlayVideo ? (
+                <button
+                  type="button"
+                  onClick={playIntro}
+                  aria-label="Play Talkreach Media introduction video"
+                  className="
+                    absolute left-1/2 top-1/2
+                    flex h-[66px] w-[66px]
+                    -translate-x-1/2 -translate-y-1/2
+                    items-center justify-center
+                    rounded-full border-[3px]
+                    border-white bg-[#075653]/90
+                    text-white
+                    shadow-[0_5px_14px_rgba(0,0,0,0.2)]
+                    transition-transform hover:scale-105
+                    focus-visible:outline
+                    focus-visible:outline-2
+                    focus-visible:outline-offset-4
+                    focus-visible:outline-[#0AA522]
+                    sm:h-[78px] sm:w-[78px]
+                  "
+                >
+                  <Play
+                    aria-hidden="true"
+                    className="ml-1 h-7 w-7 fill-current"
+                  />
+                </button>
+              ) : null}
             </div>
           </div>
 
@@ -541,26 +497,32 @@ export function HeroSection({
           </aside>
         </div>
 
-        {/* BOTTOM SERVICES STRIP */}
-        <div
-          className="
-            mt-10 overflow-hidden
-            rounded-[26px]
-            border border-[#DCECE6]
-            bg-white/95
-            shadow-[0_12px_31px_rgba(37,121,81,0.085)]
-            sm:mt-12 lg:mt-12 xl:mt-11
-          "
-        >
-          <ul className="grid grid-cols-2 lg:grid-cols-4">
-            {services.map((service, index) => (
-              <ServiceTile
-                key={service.label}
-                index={index}
-                {...service}
-              />
-            ))}
-          </ul>
+        {/* BOTTOM SERVICES STRIP — SINGLE FROSTED-GLASS PANEL */}
+        <div className="mt-10 sm:mt-12 lg:mt-12 xl:mt-11">
+          <div
+            className="relative overflow-hidden rounded-[26px] border border-white/50 shadow-[0_16px_42px_rgba(20,42,45,0.24)]"
+            style={{
+              backgroundColor: "rgba(28, 42, 46, 0.46)",
+              backdropFilter: "blur(30px) saturate(165%)",
+              WebkitBackdropFilter: "blur(30px) saturate(165%)",
+            }}
+          >
+            {/* Subtle reflection belongs to the single glass panel. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-br from-white/20 via-white/[0.035] to-black/15"
+            />
+
+            <ul className="relative z-10 grid grid-cols-2 lg:grid-cols-4">
+              {services.map((service, index) => (
+                <ServiceTile
+                  key={service.label}
+                  index={index}
+                  {...service}
+                />
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,4 @@
 
-import Image from "next/image";
 import {
   LockKeyhole,
   MessageCircleMore,
@@ -12,196 +11,12 @@ import {
 import { trustItems } from "@/data/trust";
 import type { TrustItem } from "@/types";
 
-type TrustSectionProps = {
-  medicalImageSrc?: string;
-};
-
 const trustIcons: Record<TrustItem["icon"], LucideIcon> = {
   ownership: UserRound,
   approval: ShieldCheck,
   confidentiality: LockKeyhole,
   communication: MessageCircleMore,
 };
-
-/* =========================================
-   BOTTOM GREEN LANDSCAPE
-========================================= */
-
-function GreenLandscape() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 1600 180"
-      preserveAspectRatio="none"
-      className="
-        pointer-events-none absolute
-        inset-x-0 bottom-0 z-0
-        h-[95px] w-full
-        sm:h-[130px] xl:h-[170px]
-      "
-    >
-      <path
-        d="M0 74 C175 130 230 171 420 143 S698 109 860 157 S1175 153 1370 111 S1527 68 1600 83 L1600 180 L0 180 Z"
-        fill="#F0F8EC"
-      />
-      <path
-        d="M0 104 C155 141 285 184 447 153 S730 134 916 171 S1264 143 1421 117 S1530 91 1600 98 L1600 180 L0 180 Z"
-        fill="#D4EBCF"
-        opacity="0.85"
-      />
-      <path
-        d="M0 139 C165 164 271 178 393 172 S673 144 833 175 S1202 179 1373 143 S1546 118 1600 127 L1600 180 L0 180 Z"
-        fill="#87B989"
-        opacity="0.64"
-      />
-    </svg>
-  );
-}
-
-/* =========================================
-   MEDICAL ILLUSTRATION
-========================================= */
-
-function MedicalDecoration({
-  imageSrc,
-}: {
-  imageSrc?: string;
-}) {
-  return (
-    <aside
-      aria-hidden="true"
-      className="
-        relative hidden min-h-[320px]
-        overflow-visible 2xl:block
-      "
-    >
-      <div
-        className="
-          absolute -right-16 top-0
-          h-56 w-64 rounded-full
-          bg-[#EDF8E9] blur-3xl
-        "
-      />
-
-      {/* Medical cross */}
-      <div className="absolute right-0 top-2 text-[#D5EDD8]">
-        <svg
-          viewBox="0 0 88 88"
-          className="h-20 w-20"
-          fill="currentColor"
-        >
-          <path d="M34 6h20a5 5 0 0 1 5 5v23h23a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H59v23a5 5 0 0 1-5 5H34a5 5 0 0 1-5-5V54H6a5 5 0 0 1-5-5V39a5 5 0 0 1 5-5h23V11a5 5 0 0 1 5-5Z" />
-        </svg>
-      </div>
-
-      {imageSrc ? (
-        <div className="absolute inset-x-0 bottom-0 h-[280px]">
-          <Image
-            src={imageSrc}
-            alt=""
-            fill
-            sizes="(min-width: 1536px) 320px, 1px"
-            className="object-contain object-right-bottom"
-          />
-        </div>
-      ) : (
-        <svg
-          viewBox="0 0 320 300"
-          className="
-            absolute -right-3 bottom-0
-            h-[310px] w-[320px]
-          "
-          focusable="false"
-        >
-          <defs>
-            <linearGradient
-              id="trust-tube"
-              x1="0"
-              y1="0"
-              x2="1"
-              y2="1"
-            >
-              <stop offset="0" stopColor="#0B5346" />
-              <stop offset="0.55" stopColor="#087C60" />
-              <stop offset="1" stopColor="#063E35" />
-            </linearGradient>
-
-            <linearGradient
-              id="trust-metal"
-              x1="0"
-              y1="0"
-              x2="1"
-              y2="1"
-            >
-              <stop offset="0" stopColor="#F8FEFD" />
-              <stop offset="0.36" stopColor="#93ADB0" />
-              <stop offset="0.66" stopColor="#E7F2F1" />
-              <stop offset="1" stopColor="#647C7E" />
-            </linearGradient>
-          </defs>
-
-          <path
-            d="M307 98C280 69 254 86 238 110C212 151 220 193 172 209C147 218 115 203 116 172C117 141 144 127 155 126"
-            fill="none"
-            stroke="#062F2A"
-            strokeWidth="16"
-            strokeLinecap="round"
-          />
-          <path
-            d="M307 98C280 69 254 86 238 110C212 151 220 193 172 209C147 218 115 203 116 172C117 141 144 127 155 126"
-            fill="none"
-            stroke="url(#trust-tube)"
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M155 125L155 150"
-            stroke="#A8C2BB"
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M172 207L172 237"
-            stroke="#6E9290"
-            strokeWidth="9"
-            strokeLinecap="round"
-          />
-
-          <ellipse
-            cx="171"
-            cy="240"
-            rx="61"
-            ry="29"
-            fill="url(#trust-metal)"
-            stroke="#728A8A"
-            strokeWidth="2"
-          />
-          <ellipse
-            cx="171"
-            cy="233"
-            rx="43"
-            ry="20"
-            fill="#C7DAD8"
-            stroke="#F9FFFF"
-            strokeWidth="3"
-          />
-          <ellipse
-            cx="171"
-            cy="230"
-            rx="32"
-            ry="14"
-            fill="#2E5052"
-            stroke="#B6CCCA"
-            strokeWidth="4"
-          />
-        </svg>
-      )}
-    </aside>
-  );
-}
 
 /* =========================================
    PLATFORM BRAND ICONS
@@ -223,7 +38,7 @@ function BrandLogo({
       return (
         <svg
           viewBox="0 0 48 48"
-          className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+          className="h-5 w-5 shrink-0 sm:h-8 sm:w-8"
           aria-hidden="true"
         >
           <defs>
@@ -272,7 +87,7 @@ function BrandLogo({
       return (
         <svg
           viewBox="0 0 58 40"
-          className="h-8 w-11 shrink-0 sm:h-9 sm:w-12"
+          className="h-5 w-7 shrink-0 sm:h-8 sm:w-10"
           aria-hidden="true"
         >
           <path
@@ -290,7 +105,7 @@ function BrandLogo({
       return (
         <svg
           viewBox="0 0 54 40"
-          className="h-8 w-11 shrink-0 sm:h-9 sm:w-12"
+          className="h-5 w-7 shrink-0 sm:h-8 sm:w-10"
           aria-hidden="true"
         >
           <rect
@@ -312,7 +127,7 @@ function BrandLogo({
       return (
         <svg
           viewBox="0 0 42 42"
-          className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+          className="h-5 w-5 shrink-0 sm:h-8 sm:w-8"
           aria-hidden="true"
         >
           <rect
@@ -358,45 +173,42 @@ function PlatformsStrip() {
   return (
     <div
       className="
-        relative z-10 mx-auto mt-9
-        max-w-[1340px]
-        rounded-[30px]
-        border border-[#C7E4C8]
-        bg-white/95 px-4 py-5
-        shadow-[0_10px_30px_rgba(27,86,42,0.06)]
-        sm:px-6
-        lg:mt-8 lg:rounded-full
-        lg:px-8 lg:py-4
+        relative z-10 mx-auto mt-4 max-w-[1340px]
+        rounded-[22px] border border-[#C7E4C8]/70
+        bg-white px-4 py-4
+        shadow-[0_10px_30px_rgba(27,86,42,0.04)]
+        sm:px-5 sm:py-4
+        lg:mt-5 lg:rounded-full lg:px-6 lg:py-3
       "
     >
       <div
         className="
-          grid items-center gap-5
+          grid items-center gap-3
           lg:grid-cols-[minmax(185px,1fr)_minmax(0,3.2fr)]
-          lg:gap-7
+          lg:gap-6
         "
       >
         <div
           className="
-            flex items-center justify-center gap-3
+            flex items-center justify-center gap-2.5
             text-center
             lg:justify-start lg:border-r
             lg:border-[#9FB8A8]
-            lg:pr-5 lg:text-left
+            lg:pr-4 lg:text-left
           "
         >
           <span
             aria-hidden="true"
-            className="text-[30px] text-[#236F29]"
+            className="text-[24px] text-[#236F29]"
           >
             ❧
           </span>
 
           <h3
             className="
-              text-[17px] font-extrabold
+              text-[15px] font-extrabold
               leading-tight text-[#071B2F]
-              sm:text-[19px]
+              sm:text-[16px] lg:text-[17px]
             "
           >
             Platforms We Support
@@ -406,8 +218,9 @@ function PlatformsStrip() {
         <ul
           className="
             grid grid-cols-2
-            gap-x-2 gap-y-4
-            sm:grid-cols-4 sm:gap-3
+            gap-x-2 gap-y-3
+            min-[390px]:grid-cols-4 min-[390px]:gap-x-1
+            sm:gap-3
           "
         >
           {platforms.map((name) => (
@@ -415,20 +228,22 @@ function PlatformsStrip() {
               key={name}
               className="
                 flex min-w-0 items-center
-                justify-center gap-2
+                justify-center gap-1.5
                 border-[#B6D5C4]
-                sm:border-l
-                sm:first:border-l-0
+                min-[390px]:border-l
+                min-[390px]:first:border-l-0
+                sm:gap-2
               "
             >
               <BrandLogo name={name} />
 
               <span
                 className="
-                  text-[13px] font-bold
+                  text-[11px] font-bold
                   text-[#091C2E]
-                  sm:text-[14px]
-                  xl:text-[18px]
+                  min-[390px]:text-[10.5px]
+                  sm:text-[13px]
+                  xl:text-[16px]
                 "
               >
                 {name}
@@ -445,51 +260,34 @@ function PlatformsStrip() {
    MAIN TRUST SECTION
 ========================================= */
 
-export function TrustSection({
-  medicalImageSrc,
-}: TrustSectionProps) {
+export function TrustSection() {
   return (
     <section
       id="trust"
       aria-labelledby="trust-title"
       className="
         relative isolate overflow-hidden
-        bg-[#FCFEFC] py-12
+        bg-white py-9
         text-[#071B2F]
-        sm:py-16 lg:py-[72px]
+        sm:py-10 lg:py-10
       "
     >
-      {/* Background accent */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -right-40 -top-48
-          h-[400px] w-[580px]
-          rounded-full bg-[#EAF7E9]/65
-          blur-[55px]
-        "
-      />
-
-      <GreenLandscape />
-
       <div
         className="
           relative z-10 mx-auto
           max-w-[1840px]
-          px-5 pb-14
-          sm:px-8 sm:pb-16
+          px-5
+          sm:px-8
           xl:px-12 2xl:px-14
         "
       >
         {/* Main grid */}
         <div
           className="
-            grid items-center gap-9
-            lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.35fr)]
-            lg:gap-10
-            2xl:grid-cols-[minmax(0,1.02fr)_minmax(0,1.55fr)_minmax(0,.52fr)]
-            2xl:gap-8
+            grid items-center gap-7
+            lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.32fr)]
+            lg:gap-9
+            2xl:gap-11
           "
         >
           {/* Left content */}
@@ -497,26 +295,26 @@ export function TrustSection({
             <div
               className="
                 flex items-center justify-center
-                gap-3 text-[#084F20]
+                gap-2.5 text-[#084F20]
                 lg:justify-start
               "
             >
               <span
                 aria-hidden="true"
-                className="hidden h-px w-8 bg-[#084F20] sm:block"
+                className="hidden h-px w-6 bg-[#084F20] sm:block"
               />
 
               <ShieldPlus
                 aria-hidden="true"
-                className="h-9 w-9 shrink-0"
+                className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
                 strokeWidth={1.75}
               />
 
               <span
                 className="
-                  text-[12px] font-extrabold
+                  text-[11px] font-extrabold
                   uppercase tracking-[.19em]
-                  sm:text-sm 2xl:text-[15px]
+                  sm:text-xs 2xl:text-sm
                 "
               >
                 Trust &amp; Transparency
@@ -524,7 +322,7 @@ export function TrustSection({
 
               <span
                 aria-hidden="true"
-                className="hidden h-px w-8 bg-[#084F20] sm:block"
+                className="hidden h-px w-6 bg-[#084F20] sm:block"
               />
             </div>
 
@@ -532,12 +330,11 @@ export function TrustSection({
             <h2
               id="trust-title"
               className="
-                mt-6 font-serif
-                text-[clamp(2.45rem,4.2vw,4.8rem)]
-                font-bold leading-[1.06]
-                tracking-[-.045em]
-                lg:mt-7
-                2xl:text-[clamp(3.2rem,3.6vw,5.2rem)]
+                mt-3.5 font-serif
+                text-[clamp(1.8rem,2.9vw,2.55rem)]
+                font-bold leading-[1.05]
+                tracking-[-.04em]
+                2xl:text-[clamp(2.25rem,2.9vw,2.85rem)]
               "
             >
               Built on Trust,
@@ -568,11 +365,11 @@ export function TrustSection({
 
             <p
               className="
-                mx-auto mt-8 max-w-[540px]
-                text-[16px] leading-[1.65]
+                mx-auto mt-3.5 max-w-[520px]
+                text-[14px] leading-[1.55]
                 text-[#243A4D]
-                sm:text-[18px]
-                lg:mx-0 xl:text-[19px]
+                sm:text-[15px]
+                lg:mx-0 xl:text-[16px]
               "
             >
               We work as your creative and digital partner —
@@ -582,7 +379,7 @@ export function TrustSection({
           </div>
 
           {/* Four trust cards */}
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             {trustItems.map((item) => {
               const Icon = trustIcons[item.icon];
 
@@ -590,31 +387,26 @@ export function TrustSection({
                 <article
                   key={item.id}
                   className="
-                    flex min-h-[140px] min-w-0
-                    items-center gap-4
-                    rounded-[24px]
-                    border border-[#E4EBE5]
-                    bg-white/95
-                    px-4 py-5
-                    shadow-[0_10px_24px_rgba(24,65,34,0.08)]
-                    sm:min-h-[164px]
-                    sm:gap-5 sm:px-5
-                    2xl:min-h-[170px]
+                    flex min-h-[148px] min-w-0 flex-col gap-1.5
+                    rounded-[18px] border border-[#E4EBE5]
+                    bg-white px-3.5 py-3
+                    shadow-[0_6px_18px_rgba(24,65,34,0.05)]
+                    sm:min-h-[112px] sm:flex-row sm:items-center sm:gap-3.5
+                    sm:rounded-[20px] sm:px-4 sm:py-3
                   "
                 >
                   <span
                     className="
-                      flex h-[68px] w-[68px]
-                      shrink-0 items-center
-                      justify-center rounded-[17px]
-                      bg-[#EFF8EC]
+                      flex h-10 w-10 shrink-0
+                      items-center justify-center
+                      rounded-[12px] bg-[#EFF8EC]
                       text-[#075C25]
-                      sm:h-[76px] sm:w-[76px]
+                      sm:h-[54px] sm:w-[54px] sm:rounded-[14px]
                     "
                   >
                     <Icon
                       aria-hidden="true"
-                      className="h-9 w-9 sm:h-10 sm:w-10"
+                      className="h-6 w-6 sm:h-8 sm:w-8"
                       strokeWidth={1.8}
                     />
                   </span>
@@ -623,21 +415,20 @@ export function TrustSection({
                   <span
                     aria-hidden="true"
                     className="
-                      h-[70px] w-px shrink-0
-                      bg-[#A2BCC0]
-                      sm:h-[80px]
+                      hidden h-[52px] w-px shrink-0
+                      bg-[#A2BCC0] sm:block
                     "
                   />
 
                   <div className="min-w-0">
                     <h3
                       className="
-                        text-[17px] font-extrabold
-                        leading-[1.18]
+                        text-[14px] font-extrabold
+                        leading-[1.15]
                         tracking-[-.025em]
                         text-[#081B34]
-                        sm:text-[19px]
-                        2xl:text-[21px]
+                        sm:text-[16px]
+                        2xl:text-[18px]
                       "
                     >
                       {item.title}
@@ -645,11 +436,11 @@ export function TrustSection({
 
                     <p
                       className="
-                        mt-2 text-[14px]
-                        leading-[1.45]
+                        mt-1 text-[12px]
+                        leading-[1.4]
                         text-[#152638]
-                        sm:text-[15px]
-                        2xl:text-[16px]
+                        sm:text-[13.5px]
+                        2xl:text-[15px]
                       "
                     >
                       {item.description}
@@ -659,9 +450,6 @@ export function TrustSection({
               );
             })}
           </div>
-
-          {/* Desktop medical illustration */}
-          <MedicalDecoration imageSrc={medicalImageSrc} />
         </div>
 
         {/* Bottom platforms strip */}

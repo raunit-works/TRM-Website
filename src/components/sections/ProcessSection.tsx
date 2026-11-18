@@ -50,6 +50,7 @@ const steps: readonly ProcessStep[] = [
   },
 ];
 
+
 function ProcessCard({ step }: { step: ProcessStep }) {
   const Icon = step.Icon;
 
@@ -57,12 +58,11 @@ function ProcessCard({ step }: { step: ProcessStep }) {
     <li
       className={[
         "relative flex min-h-[116px] items-center gap-4",
-        "rounded-[26px] border border-[#E9F2EC] bg-white/95",
-        "px-4 py-4 shadow-[0_16px_36px_rgba(12,67,49,0.08)]",
+        "px-4 py-4",
         "sm:gap-5 sm:px-6",
         "xl:absolute xl:z-20 xl:min-h-[172px]",
         "xl:w-[clamp(136px,11.7vw,190px)] xl:flex-col",
-        "xl:justify-center xl:gap-2 xl:rounded-[29px]",
+        "xl:justify-center xl:gap-2",
         "xl:px-3 xl:py-5 xl:text-center",
         step.desktopPosition,
       ].join(" ")}
@@ -82,6 +82,7 @@ function ProcessCard({ step }: { step: ProcessStep }) {
         />
       </span>
 
+      {/* Text */}
       <div className="min-w-0">
         <h3 className="text-[21px] font-extrabold leading-[1.13] tracking-[-0.035em] text-[#071B2F] sm:text-[23px] xl:text-[19px] 2xl:text-[21px]">
           {step.title}
@@ -91,15 +92,10 @@ function ProcessCard({ step }: { step: ProcessStep }) {
           {step.description}
         </p>
       </div>
-
-      {/* Desktop card pointer */}
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-[7px] left-1/2 hidden h-[15px] w-[15px] -translate-x-1/2 rotate-45 border-b border-r border-[#E9F2EC] bg-white xl:block"
-      />
     </li>
   );
 }
+
 
 function DesktopJourneyLine() {
   const nodes = [
@@ -332,14 +328,8 @@ export function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative isolate overflow-hidden bg-[#FCFEFD] text-[#071B2F]"
+      className="relative isolate overflow-hidden bg-white text-[#071B2F]"
     >
-      {/* Soft background accent */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-52 h-[400px] w-[400px] rounded-full bg-[#E3F7E9]/70 blur-3xl sm:h-[550px] sm:w-[550px]"
-      />
-
       <MountainLandscape />
 
       <div

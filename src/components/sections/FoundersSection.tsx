@@ -5,7 +5,7 @@ import { FounderCard } from '@/components/ui/FounderCard';
 
 export function FoundersSection() {
   return (
-    <section id="about" className="bg-sage-light py-20 md:py-24">
+    <section id="about" className="bg-white py-14 lg:py-16">
       <Container>
         <SectionHeading
           eyebrow="Meet the founders"
@@ -14,13 +14,13 @@ export function FoundersSection() {
           align="center"
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {founders.map((founder) => (
             <FounderCard key={founder.id} founder={founder} />
           ))}
         </div>
 
-        <div className="mt-16 rounded-[28px] border border-border bg-white px-6 py-8 md:px-8">
+        <div className="mt-12 rounded-[28px] border border-border bg-white px-6 py-8 md:px-8">
           <p className="text-center text-2xl font-bold tracking-[-0.04em] text-primary md:text-3xl">
             “A Collaborative Team, Focused on Doctors.”
           </p>

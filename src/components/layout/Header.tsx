@@ -1,36 +1,61 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Menu, X } from "lucide-react";
 
-import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/data/site";
+import { HeaderAnnouncementBar } from "./HeaderAnnouncementBar";
+import { MobileMenu } from "./MobileMenu";
+import { isActiveHref, resolveHref } from "./header-utils";
 
-// Logo stored in the Next.js public folder.
-const LOGO_PATH = "/assets/logo.png";
-
-// Anchor links should work from other pages too.
-function resolveHref(href: string): string {
-  return href.startsWith("#") ? `/${href}` : href;
+function HeaderBloom() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] max-w-[900px] overflow-hidden lg:block"
+    >
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 760 100"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+      >
+        <path
+          d="M760 0H286c-42 0-63 9-88 25C156 52 100 72 0 80V100h760Z"
+          fill="#DCE9DF"
+          fillOpacity="0.78"
+        />
+        <path
+          d="M760 0H286c-42 0-63 9-88 25C156 52 100 72 0 80"
+          fill="none"
+          stroke="#C9DDCC"
+          strokeOpacity="0.6"
+          strokeWidth="1"
+        />
+      </svg>
+    </div>
+  );
 }
 
 export function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
+  const mobileOpen = openPathname === pathname;
   const reviewHref = resolveHref(siteConfig.cta.reviewHref);
 
-  // Close the mobile menu with Escape.
   useEffect(() => {
     if (!mobileOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMobileOpen(false);
+        setOpenPathname(null);
+        menuButtonRef.current?.focus();
       }
     }
 
@@ -41,285 +66,171 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  function isActiveLink(href: string): boolean {
-    const resolved = resolveHref(href);
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1280px)");
 
-    if (resolved === "/" || resolved === "/#top") {
-      return pathname === "/";
+    function handleDesktopChange(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setOpenPathname(null);
+      }
     }
 
-    // Highlight page links, not individual section anchors.
-    return !resolved.includes("#") && pathname === resolved;
-  }
+    desktopQuery.addEventListener("change", handleDesktopChange);
+
+    return () => {
+      desktopQuery.removeEventListener("change", handleDesktopChange);
+    };
+  }, []);
 
   return (
-    <header
-      className="
-        sticky top-0 z-50 w-full
-        border-b border-[#DCE5E1]
-        bg-white/95 backdrop-blur-xl
-        shadow-[0_6px_24px_rgba(11,49,66,0.06)]
-      "
-    >
-      {/* Light background from Design 03 */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0
-          bg-[linear-gradient(110deg,#FFFFFF_0%,#FFFFFF_62%,#F1F7EF_100%)]
-        "
-      />
+    <header className="sticky top-0 z-50 w-full">
+      <HeaderAnnouncementBar />
 
-      {/* Diagonal right-hand accent inspired by Design 04 */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-y-0 right-0
-          hidden w-[28%]
-          bg-[#C4D8C5]/90
-          [clip-path:polygon(38px_0,100%_0,100%_100%,0_100%)]
-          xl:block
-        "
-      />
+      <div className="relative border-b border-[#DCE5E1] bg-white shadow-[0_10px_30px_-24px_rgba(11,49,66,0.5)]">
+        <HeaderBloom />
 
-      <Container
-        className="
-          relative z-10
-          flex h-[72px] items-center
-          justify-between gap-10
-          sm:h-[78px]
-        "
-      >
-        {/* LOGO */}
-        
-<Link
-  href="/"
-  aria-label="Talkreach Media - Home"
-  onClick={() => setMobileOpen(false)}
-  className="flex shrink-0 items-center"
->
-  <span className="relative block h-[48px] w-[180px] sm:h-[56px] sm:w-[220px]">
-    <Image
-      src="/images/talkreach-logo.png"
-      alt="Talkreach Media"
-      fill
-      priority
-      sizes="(max-width: 640px) 180px, 220px"
-      className="object-contain object-left"
-    />
-  </span>
-</Link>
+        <div className="relative z-10 mx-auto flex h-[68px] w-full max-w-[1680px] items-center gap-4 px-4 sm:h-[74px] sm:px-6 lg:h-[88px] lg:gap-5 lg:px-8 xl:h-[92px] xl:px-10 2xl:px-12">
+          <Link
+            href="/"
+            aria-label="Talkreach Media, homepage"
+            onClick={() => setOpenPathname(null)}
+            className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978] focus-visible:ring-offset-4"
+          >
+            <span className="relative block h-[42px] w-[126px] sm:h-[52px] sm:w-[156px] xl:h-[58px] xl:w-[174px]">
+              <Image
+                src="/images/talkreach-logo.png"
+                alt="Talkreach Media"
+                fill
+                priority
+                sizes="(max-width: 640px) 126px, (max-width: 1280px) 156px, 174px"
+                className="object-contain object-left"
+              />
+            </span>
+          </Link>
 
+          <span
+            aria-hidden="true"
+            className="hidden h-9 w-px shrink-0 bg-[#DCE5E1] xl:block"
+          />
 
-        {/* Premium vertical separator */}
-        <div
-          aria-hidden="true"
-          className="
-            hidden h-9 w-px shrink-0
-            bg-[#DCE5E1]
-            xl:block
-          "
-        />
+          <nav
+            aria-label="Primary navigation"
+            className="hidden flex-1 items-center justify-center gap-x-6 xl:flex 2xl:gap-x-9"
+          >
+            {siteConfig.navigation.map((item) => {
+              const href = resolveHref(item.href);
+              const active = isActiveHref(pathname, item.href);
 
-        {/* DESKTOP NAVIGATION */}
-        <nav
-          aria-label="Main navigation"
-          className="
-            ml-auto hidden items-center
-            gap-5 xl:flex 2xl:gap-7
-          "
-        >
-          {siteConfig.navigation.map((item) => {
-            const href = resolveHref(item.href);
-            const active = isActiveLink(item.href);
-
-            return (
-              <Link
-                key={`${item.label}-${href}`}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`
-                  group relative
-                  whitespace-nowrap
-                  rounded-sm py-2
-                  text-[14px] font-semibold
-                  transition-colors duration-200
-                  focus-visible:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[#176978]
-                  focus-visible:ring-offset-4
-                  ${
-                    active
-                      ? "text-[#3E5D30]"
-                      : "text-[#172C34] hover:text-[#176978]"
-                  }
-                `}
-              >
-                {item.label}
-
-                {/* Active / hover underline */}
-                <span
-                  aria-hidden="true"
+              return (
+                <Link
+                  key={`${item.label}-${href}`}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
                   className={`
-                    absolute -bottom-1 left-0
-                    h-[2px] w-full
-                    origin-left rounded-full
-                    bg-[#648349]
-                    transition-transform duration-200
+                    group relative whitespace-nowrap rounded-sm py-2
+                    text-[15px] font-semibold
+                    transition-colors duration-200
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#176978]
+                    focus-visible:ring-offset-4
                     ${
                       active
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
+                        ? "text-[#54733D]"
+                        : "text-[#0B3142] hover:text-[#176978]"
                     }
                   `}
-                />
-              </Link>
-            );
-          })}
-        </nav>
+                >
+                  {item.label}
 
-        {/* DESKTOP CTA */}
-        <div className="ml-9 -mr-6 hidden shrink-0 xl:flex">
-          <Link
-            href={reviewHref}
-            className="
-              group inline-flex min-h-[48px]
-              items-center justify-center
-              gap-2.5 whitespace-nowrap
-              rounded-xl
-              bg-[#3E5D30]
-              px-5 py-3
-              text-[14px] font-semibold text-white
-              shadow-[0_4px_12px_rgba(62,93,48,0.14)]
-              transition-all duration-200
-              hover:-translate-y-0.5
-              hover:bg-[#2B4926]
-              hover:shadow-[0_8px_18px_rgba(62,93,48,0.18)]
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-[#176978]
-              focus-visible:ring-offset-4
-              active:translate-y-0
-            "
-          >
-            <span>Request a Profile Review</span>
-
-            <ArrowRight
-              aria-hidden="true"
-              size={17}
-              strokeWidth={2}
-              className="
-                shrink-0
-                transition-transform duration-200
-                group-hover:translate-x-1
-              "
-            />
-          </Link>
-        </div>
-
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMobileOpen((open) => !open)}
-          className="
-            ml-auto inline-flex
-            h-11 w-11 shrink-0
-            items-center justify-center
-            rounded-xl
-            border border-[#DCE5E1]
-            bg-white/90 text-[#0B3142]
-            transition-colors duration-200
-            hover:bg-[#DCE9DF]
-            focus-visible:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-[#176978]
-            focus-visible:ring-offset-2
-            xl:hidden
-          "
-        >
-          {mobileOpen ? (
-            <X aria-hidden="true" size={22} strokeWidth={1.9} />
-          ) : (
-            <Menu aria-hidden="true" size={22} strokeWidth={1.9} />
-          )}
-        </button>
-      </Container>
-
-      {/* MOBILE NAVIGATION */}
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="
-            relative z-20
-            border-t border-[#DCE5E1]
-            bg-[#F6F8F6]
-            shadow-[0_12px_24px_rgba(11,49,66,0.08)]
-            xl:hidden
-          "
-        >
-          <Container className="py-5">
-            <nav
-              aria-label="Mobile navigation"
-              className="flex flex-col gap-1"
-            >
-              {siteConfig.navigation.map((item) => {
-                const href = resolveHref(item.href);
-                const active = isActiveLink(item.href);
-
-                return (
-                  <Link
-                    key={`mobile-${item.label}-${href}`}
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
+                  <span
+                    aria-hidden="true"
                     className={`
-                      flex min-h-[46px]
-                      items-center
-                      rounded-xl px-4 py-3
-                      text-[15px] font-semibold
-                      transition-colors duration-200
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-[#176978]
+                      absolute inset-x-0 -bottom-0.5 h-[2px]
+                      origin-left rounded-full bg-[#648349]
+                      transition-transform duration-200
                       ${
                         active
-                          ? "bg-[#DCE9DF] text-[#0B3142]"
-                          : "text-[#172C34] hover:bg-[#EDF3EE]"
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100"
                       }
                     `}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
 
-              <Link
-                href={reviewHref}
-                onClick={() => setMobileOpen(false)}
-                className="
-                  mt-4 flex min-h-[48px]
-                  items-center justify-center gap-2
-                  rounded-xl bg-[#3E5D30]
-                  px-5 py-3
-                  text-center text-sm font-semibold text-white
-                  transition-colors duration-200
-                  hover:bg-[#2B4926]
-                  focus-visible:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[#176978]
-                  focus-visible:ring-offset-2
-                "
-              >
-                Request a Profile Review
-                <ArrowRight aria-hidden="true" size={18} />
-              </Link>
-            </nav>
-          </Container>
+          <div className="ml-auto flex shrink-0 items-center gap-2.5 xl:ml-0">
+            <Link
+              href={reviewHref}
+              className="
+                group hidden h-[50px] shrink-0 items-center justify-center gap-2.5
+                whitespace-nowrap rounded-full bg-[#086022] px-5
+                text-[14px] font-semibold text-white
+                shadow-[0_12px_26px_-14px_rgba(6,74,43,0.75)]
+                transition-[background-color,box-shadow,transform] duration-200
+                hover:bg-[#064A2B]
+                hover:shadow-[0_16px_30px_-14px_rgba(6,74,43,0.7)]
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-[#176978]
+                focus-visible:ring-offset-4
+                active:translate-y-px
+                lg:inline-flex
+                xl:h-[52px] xl:px-6
+              "
+            >
+              <CalendarCheck
+                aria-hidden="true"
+                size={16}
+                strokeWidth={1.9}
+                className="shrink-0 text-[#CDE6D3]"
+              />
+              <span>Request a Profile Review</span>
+              <ArrowRight
+                aria-hidden="true"
+                size={16}
+                strokeWidth={2}
+                className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setOpenPathname((current) => (current === pathname ? null : pathname))}
+              className="
+                inline-flex h-11 w-11 shrink-0 items-center justify-center
+                rounded-xl border border-[#DCE5E1] bg-white text-[#0B3142]
+                transition-colors duration-200
+                hover:bg-[#DCE9DF]
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-[#176978]
+                focus-visible:ring-offset-2
+                xl:hidden
+              "
+            >
+              {mobileOpen ? (
+                <X aria-hidden="true" size={22} strokeWidth={1.9} />
+              ) : (
+                <Menu aria-hidden="true" size={22} strokeWidth={1.9} />
+              )}
+            </button>
+          </div>
         </div>
-      )}
+      </div>
+
+      <MobileMenu
+        open={mobileOpen}
+        onClose={() => setOpenPathname(null)}
+        pathname={pathname}
+        reviewHref={reviewHref}
+      />
     </header>
   );
 }

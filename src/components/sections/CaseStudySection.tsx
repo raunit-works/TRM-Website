@@ -106,31 +106,6 @@ const toneStyles: Record<MetricTone, { card: string; number: string }> = {
   orange: { card: "bg-[#FFF0E7]", number: "text-[#D6490D]" },
 };
 
-function LandscapeWaves() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1600 160"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[86px] w-full sm:h-[120px]"
-    >
-      <path
-        d="M0 50C175 90 245 155 423 120S715 90 867 145 1180 147 1370 87 1510 48 1600 76V160H0Z"
-        fill="#EDF9F1"
-      />
-      <path
-        d="M0 92C210 132 340 166 514 142S780 121 980 156 1320 108 1600 115V160H0Z"
-        fill="#DDF4E5"
-      />
-      <path
-        d="M0 132C180 157 360 163 570 151S945 162 1120 149 1470 124 1600 137V160H0Z"
-        fill="#BDE8CB"
-        opacity="0.5"
-      />
-    </svg>
-  );
-}
-
 function DoctorAvatar({
   src,
   name,
@@ -383,11 +358,8 @@ export function CaseStudySection({
     <section
       id="case-studies"
       aria-labelledby="case-study-heading"
-      className="relative isolate overflow-hidden bg-[#FCFDFD] py-10 text-[#101D32] sm:py-14 lg:py-16"
+      className="relative isolate overflow-hidden bg-white py-14 text-[#101D32] lg:py-16"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-44 h-[340px] w-[420px] rounded-full bg-[#E5F8E9]/65" />
-      <LandscapeWaves />
-
       <div className="relative z-10 mx-auto w-full max-w-[1840px] px-4 sm:px-7 lg:px-10 xl:px-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="flex min-w-0 items-start gap-4 sm:gap-5">

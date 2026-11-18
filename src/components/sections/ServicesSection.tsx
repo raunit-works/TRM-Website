@@ -3,7 +3,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
   CalendarDays,
   Check,
@@ -68,13 +67,8 @@ export function ServicesSection({ doctorImageSrc }: ServicesSectionProps) {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative isolate overflow-hidden bg-[#F7FBFA] py-7 text-[#0B3142] sm:py-10 lg:py-12"
+      className="relative isolate overflow-hidden bg-white py-14 text-[#0B3142] lg:py-16"
     >
-      {/* Restrained medical motifs; no external image requests. */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-28 -top-28 h-[360px] w-[360px] rounded-full bg-[#DDEDE8]/70 blur-[3px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-36 h-[360px] w-[360px] rounded-full bg-[#E0F4F2]" />
-      <Activity aria-hidden="true" className="pointer-events-none absolute right-4 top-10 hidden h-20 w-20 text-[#8AD0CA]/25 sm:block lg:right-16" strokeWidth={1} />
-
       <div
   className="
     relative z-10

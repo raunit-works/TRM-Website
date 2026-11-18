@@ -10,7 +10,7 @@
   --color-accent: #648349;
   --color-sage: #dce9df;
   --color-sage-light: #edf3ee;
-  --color-background: #f6f8f6;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
   --color-text: #172c34;
   --color-text-muted: #586b70;
@@ -71,7 +71,25 @@ h6 {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 102px;
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 126px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    scroll-padding-top: 130px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

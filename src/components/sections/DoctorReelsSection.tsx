@@ -125,14 +125,8 @@ export function DoctorReelsSection() {
     <section
       id="reels"
       aria-labelledby="reels-heading"
-      className="relative isolate overflow-hidden bg-[#FCFDFB] pb-20 pt-14 text-[#0B3142] sm:pt-20 lg:pb-24"
+      className="relative isolate overflow-hidden bg-white py-14 text-[#0B3142] lg:py-16"
     >
-      {/* Decorative pale-sage waves, matching the supplied reference. */}
-      <svg aria-hidden="true" viewBox="0 0 1440 138" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[95px] w-full sm:h-[135px]">
-        <path d="M0 43 C135 14 190 142 320 118 S570 70 740 130 S1040 124 1180 96 S1360 9 1440 30 L1440 138 L0 138Z" fill="#E4EFE6" opacity=".62" />
-        <path d="M0 102 C125 62 210 136 380 135 S730 108 910 136 S1210 80 1440 117 L1440 138 L0 138Z" fill="#D9E8DD" opacity=".35" />
-      </svg>
-
       <div className="relative mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-[1200px] text-center">
           <div className="flex items-center justify-center gap-5 text-[13px] font-extrabold uppercase tracking-[0.32em] text-[#184D2C] sm:text-[15px] sm:tracking-[0.4em]">

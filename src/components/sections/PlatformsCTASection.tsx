@@ -7,7 +7,6 @@ import {
 } from 'lucide-react';
 
 import { siteConfig } from '@/data/site';
-import { Container } from '@/components/ui/Container';
 
 // --------------------------------------------------
 // BENEFITS
@@ -33,7 +32,6 @@ const benefitItems = [
 
 // --------------------------------------------------
 // CUSTOM BRAND ICONS
-// Avoid unavailable lucide-react brand exports.
 // --------------------------------------------------
 
 type BrandIconProps = {
@@ -205,26 +203,11 @@ function WhatsAppBusinessBrandIcon({
 // --------------------------------------------------
 
 const platformItems = [
-  {
-    name: 'Instagram',
-    icon: InstagramBrandIcon,
-  },
-  {
-    name: 'Meta',
-    icon: MetaBrandIcon,
-  },
-  {
-    name: 'YouTube',
-    icon: YouTubeBrandIcon,
-  },
-  {
-    name: 'LinkedIn',
-    icon: LinkedInBrandIcon,
-  },
-  {
-    name: 'WhatsApp Business',
-    icon: WhatsAppBusinessBrandIcon,
-  },
+  { name: 'Instagram', icon: InstagramBrandIcon },
+  { name: 'Meta', icon: MetaBrandIcon },
+  { name: 'YouTube', icon: YouTubeBrandIcon },
+  { name: 'LinkedIn', icon: LinkedInBrandIcon },
+  { name: 'WhatsApp Business', icon: WhatsAppBusinessBrandIcon },
 ];
 
 // --------------------------------------------------
@@ -238,19 +221,27 @@ export function PlatformsCTASection() {
   return (
     <section
       id="contact"
-      className="bg-white py-6 sm:py-10 xl:py-14"
+      className="w-full bg-white py-8 sm:py-10 xl:py-14"
     >
-      <Container>
+      {/* Wider responsive wrapper */}
+      <div
+        className="
+          mx-auto w-full max-w-[1560px]
+          px-4 sm:px-6 xl:px-8
+        "
+      >
         <div
           className="
             relative isolate overflow-hidden
-            rounded-[26px] border border-[#E5EDE3]
+            rounded-[26px]
+            border border-[#E5EDE3]
             bg-white
-            shadow-[0_8px_35px_rgba(20,50,20,0.06)]
+            shadow-[0_8px_35px_rgba(20,50,20,0.055)]
             sm:rounded-[30px]
+            2xl:min-h-[390px]
           "
         >
-          {/* Subtle background accents */}
+          {/* Background accents */}
 
           <div
             aria-hidden="true"
@@ -272,35 +263,50 @@ export function PlatformsCTASection() {
             "
           />
 
+          {/* MAIN RESPONSIVE GRID */}
+
           <div
             className="
-              relative z-10 grid grid-cols-1
-              items-stretch
-              xl:grid-cols-[minmax(0,1.12fr)_minmax(0,1.55fr)_minmax(0,1.2fr)]
+              relative z-10 grid
+              grid-cols-1 items-stretch
+
+              lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]
+
+              2xl:grid-cols-[
+                minmax(0,1.12fr)
+                _minmax(0,1.36fr)
+                _minmax(0,1.08fr)
+              ]
             "
           >
-            {/* ---------------------------------- */}
+
+            {/* ================================== */}
             {/* LEFT: MAIN HEADLINE */}
-            {/* ---------------------------------- */}
+            {/* ================================== */}
 
             <div
               className="
-                flex flex-col justify-center
+                flex min-w-0 flex-col
+                justify-center
                 border-b border-[#DDE6DA]
-                px-5 py-8
+                px-6 py-9
+
                 sm:px-8 sm:py-10
-                xl:border-b-0 xl:border-r
-                xl:px-8 xl:py-10
-                2xl:px-10
+
+                lg:border-b-0 lg:border-r
+
+                2xl:px-10 2xl:py-12
               "
             >
+
               {/* Section label */}
 
               <div
                 className="
                   mx-auto flex w-full
                   items-center justify-center gap-3
-                  xl:mx-0 xl:justify-start
+
+                  lg:mx-0 lg:justify-start
                 "
               >
                 <span className="h-[2px] w-8 shrink-0 bg-[#34751B]" />
@@ -308,11 +314,10 @@ export function PlatformsCTASection() {
                 <p
                   className="
                     whitespace-nowrap
-                    text-[11px] font-bold uppercase
-                    tracking-[0.18em]
+                    text-[11px] font-bold
+                    uppercase tracking-[0.18em]
                     text-[#34751B]
                     sm:text-sm
-                    xl:text-xs
                   "
                 >
                   Go Multi-Platform
@@ -325,16 +330,18 @@ export function PlatformsCTASection() {
 
               <h2
                 className="
-                  mx-auto mt-5 w-full
+                  mt-5 w-full
                   text-center
-                  text-[clamp(2rem,7.5vw,4rem)]
+                  text-[clamp(2.1rem,5vw,3rem)]
                   font-extrabold
-                  leading-[1.06]
+                  leading-[1.07]
                   tracking-[-0.055em]
                   text-[#10263E]
-                  xl:mx-0
-                  xl:text-left
-                  xl:text-[clamp(2rem,3vw,3.35rem)]
+
+                  lg:text-left
+                  lg:text-[clamp(2.15rem,3.4vw,3rem)]
+
+                  2xl:text-[clamp(2.25rem,2.45vw,3rem)]
                 "
               >
                 <span className="block">
@@ -355,7 +362,7 @@ export function PlatformsCTASection() {
               <div
                 className="
                   mt-5 flex justify-center
-                  xl:justify-end
+                  lg:justify-end
                 "
               >
                 <div
@@ -369,25 +376,40 @@ export function PlatformsCTASection() {
               </div>
             </div>
 
-            {/* ---------------------------------- */}
+            {/* ================================== */}
             {/* CENTER: BENEFITS */}
-            {/* ---------------------------------- */}
+            {/* ================================== */}
 
             <div
               className="
+                min-w-0
                 border-b border-[#DDE6DA]
-                px-5 py-7
-                sm:px-8 sm:py-10
-                xl:border-b-0 xl:border-r
-                xl:px-6 xl:py-10
-                2xl:px-8
+                px-5 py-8
+
+                sm:px-7 sm:py-10
+
+                lg:border-b-0
+
+                2xl:px-7 2xl:py-10
               "
             >
+
+              {/* Full-height centered benefit grid */}
+
               <div
                 className="
-                  grid grid-cols-1 gap-5
-                  sm:gap-6
-                  xl:grid-cols-3 xl:gap-3
+                  grid h-full
+                  grid-cols-1
+                  content-center
+                  gap-5
+
+                  sm:grid-cols-3
+                  sm:items-center
+                  sm:gap-4
+
+                  lg:gap-3
+
+                  2xl:gap-5
                 "
               >
                 {benefitItems.map(
@@ -395,55 +417,60 @@ export function PlatformsCTASection() {
                     <div
                       key={title}
                       className="
-                        flex items-center gap-4
+                        flex min-w-0
+                        items-center gap-4
                         text-left
-                        xl:flex-col
-                        xl:gap-0
-                        xl:text-center
+
+                        sm:flex-col
+                        sm:justify-center
+                        sm:gap-3
+                        sm:text-center
                       "
                     >
-                      {/* Benefit icon */}
+
+                      {/* Icon */}
 
                       <div
                         className="
-                          flex h-[68px] w-[68px]
+                          flex h-[60px] w-[60px]
                           shrink-0 items-center justify-center
-                          rounded-[20px]
+                          rounded-[19px]
+
                           bg-gradient-to-br
-                          from-[#F1F8F0] to-[#E3F3E3]
+                          from-[#F1F8F0]
+                          to-[#E3F3E3]
+
                           text-[#34751B]
+
                           shadow-[0_5px_16px_rgba(52,117,27,0.07)]
-                          sm:h-[88px] sm:w-[88px]
-                          xl:h-[72px] xl:w-[72px]
+
+                          sm:h-[72px] sm:w-[72px]
+
+                          2xl:h-[82px] 2xl:w-[82px]
                         "
                       >
                         <Icon
                           className="
                             h-8 w-8
-                            sm:h-10 sm:w-10
-                            xl:h-8 xl:w-8
+                            2xl:h-9 2xl:w-9
                           "
                           strokeWidth={2.1}
                           aria-hidden="true"
                         />
                       </div>
 
-                      {/* Benefit text */}
+                      {/* Text */}
 
-                      <div
-                        className="
-                          min-w-0
-                          xl:mt-4
-                        "
-                      >
+                      <div className="min-w-0 sm:mt-1">
                         <h3
                           className="
-                            text-lg font-bold
+                            text-base font-bold
                             leading-snug
                             tracking-[-0.035em]
                             text-[#10263E]
-                            sm:text-2xl
-                            xl:text-base
+
+                            sm:text-[16px]
+                            2xl:text-[18px]
                           "
                         >
                           {title}
@@ -452,12 +479,13 @@ export function PlatformsCTASection() {
                         <p
                           className="
                             mt-1
-                            text-sm
-                            leading-snug
+                            text-[13px]
+                            leading-relaxed
                             tracking-[-0.02em]
                             text-[#263A50]
-                            sm:text-lg
-                            xl:text-sm
+
+                            sm:text-[14px]
+                            2xl:text-[15px]
                           "
                         >
                           {description}
@@ -469,28 +497,53 @@ export function PlatformsCTASection() {
               </div>
             </div>
 
-            {/* ---------------------------------- */}
-            {/* RIGHT: SOCIAL PLATFORMS + CTA */}
-            {/* ---------------------------------- */}
+            {/* ================================== */}
+            {/* RIGHT: PLATFORMS + CTA */}
+            {/* ================================== */}
 
             <div
               className="
-                flex flex-col justify-center
-                px-5 py-7
+                flex min-w-0
+                flex-col
+                justify-center
+                gap-6
+
+                px-5 py-8
+
                 sm:px-8 sm:py-10
-                xl:px-7 xl:py-10
+
+                lg:col-span-2
+                lg:flex-row
+                lg:items-center
+                lg:justify-between
+                lg:gap-8
+                lg:border-t
+                lg:border-[#DDE6DA]
+
+                2xl:col-span-1
+                2xl:flex-col
+                2xl:items-stretch
+                2xl:justify-center
+                2xl:border-l
+                2xl:border-t-0
                 2xl:px-8
               "
             >
-              {/* Social platform icons */}
+
+              {/* Platform icons */}
 
               <div
                 className="
-                  grid grid-cols-5
+                  grid w-full
+                  grid-cols-5
                   items-center
-                  gap-1.5
-                  sm:gap-3
-                  xl:gap-2
+                  gap-2
+
+                  lg:min-w-0
+                  lg:flex-1
+                  lg:gap-3
+
+                  2xl:flex-none
                 "
               >
                 {platformItems.map(({ name, icon: Icon }) => (
@@ -500,60 +553,79 @@ export function PlatformsCTASection() {
                     aria-label={name}
                     title={name}
                     className="
-                      mx-auto flex aspect-square
-                      w-full max-w-[108px]
+                      mx-auto flex
+                      aspect-square w-full
+                      max-w-[76px]
                       items-center justify-center
+
                       rounded-[15px]
                       border border-[#F0F3EF]
                       bg-white
+
                       shadow-[0_5px_15px_rgba(20,50,20,0.06)]
+
                       transition duration-200
                       hover:-translate-y-1
                       hover:shadow-[0_8px_20px_rgba(20,50,20,0.10)]
-                      sm:rounded-[22px]
-                      xl:rounded-[18px]
+
+                      sm:rounded-[20px]
                     "
                   >
                     <Icon
                       className="
                         h-8 w-8
-                        sm:h-14 sm:w-14
+                        sm:h-10 sm:w-10
+                        2xl:h-11 2xl:w-11
                       "
                     />
                   </div>
                 ))}
               </div>
 
-              {/* Consultation CTA */}
+              {/* Consultation button */}
 
               <a
                 href={consultationHref}
                 className="
-                  group mt-6
-                  inline-flex min-h-[58px]
-                  w-full items-center
-                  justify-center gap-3
+                  group
+                  mt-1
+                  inline-flex
+                  min-h-[62px]
+                  w-full
+                  items-center
+                  justify-center
+                  gap-3
+
                   rounded-full
                   bg-[#34751B]
-                  px-4 py-4
+
+                  px-5 py-4
                   text-center
                   text-base font-semibold
                   tracking-[-0.02em]
                   text-white
+
                   shadow-[0_5px_16px_rgba(52,117,27,0.14)]
+
                   transition duration-200
                   hover:bg-[#285C14]
                   hover:shadow-[0_8px_22px_rgba(52,117,27,0.20)]
+
                   focus-visible:outline-none
                   focus-visible:ring-2
                   focus-visible:ring-[#34751B]
                   focus-visible:ring-offset-2
-                  sm:min-h-[76px]
-                  sm:gap-4
-                  sm:px-6
-                  sm:text-2xl
-                  xl:mt-7
-                  xl:text-lg
+
+                  sm:min-h-[68px]
+                  sm:text-xl
+
+                  lg:mt-0
+                  lg:w-[35%]
+                  lg:flex-none
+                  lg:text-lg
+
+                  2xl:mt-7
+                  2xl:w-full
                 "
               >
                 <span>
@@ -568,15 +640,15 @@ export function PlatformsCTASection() {
                     transition-transform
                     duration-200
                     group-hover:translate-x-1
-                    sm:h-8 sm:w-8
                   "
                   aria-hidden="true"
                 />
               </a>
             </div>
+
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -10,10 +10,9 @@ export const siteConfig = {
   navigation: [
     { label: 'Home', href: '#top' },
     { label: 'Services', href: '#services' },
-    { label: 'Our Work', href: '#reels' },
-    { label: 'Our Process', href: '#process' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Our Process', href: '/process' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ] satisfies NavItem[],
   contact: {
     phone: '',
@@ -23,6 +22,7 @@ export const siteConfig = {
     instagram: '',
     facebook: '',
     youtube: '',
+    linkedin: '',
   },
   legalPages: {
     privacy: '/privacy',
