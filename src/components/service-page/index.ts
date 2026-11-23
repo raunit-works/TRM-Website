@@ -1,0 +1,10 @@
+export { ServiceHero } from './Hero';
+export { ServiceIntroduction } from './Introduction';
+export { ServicePillars } from './ServicePillars';
+export { ServiceDetails } from './ServiceDetails';
+export { ProcessTimeline } from './ProcessTimeline';
+export { PlatformCoverage } from './PlatformCoverage';
+export { Responsibilities } from './Responsibilities';
+export { TrustStandards } from './TrustStandards';
+export { ServiceFaq } from './Faq';
+export { FinalCTA } from './FinalCTA';

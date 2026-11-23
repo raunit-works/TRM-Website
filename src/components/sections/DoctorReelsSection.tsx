@@ -9,6 +9,7 @@ import {
   Heart,
   Lightbulb,
   Play,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { ReelGalleryModal } from "@/components/portfolio/ReelGalleryModal";
@@ -18,7 +19,11 @@ import {
   type ReelFilter,
 } from "@/data/reelGallery";
 
-const FILTERS: ReadonlyArray<{ id: ReelFilter; label: string; Icon: LucideIcon }> = [
+const FILTERS: ReadonlyArray<{
+  id: ReelFilter;
+  label: string;
+  Icon: LucideIcon;
+}> = [
   { id: "all", label: "All Reels", Icon: Clapperboard },
   { id: "patient-education", label: "Patient Education", Icon: Heart },
   { id: "treatments", label: "Treatments", Icon: ChartNoAxesColumnIncreasing },
@@ -32,7 +37,8 @@ function useReelsPerPage() {
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const tablet = window.matchMedia("(min-width: 640px)");
-    const update = () => setPerPage(desktop.matches ? 3 : tablet.matches ? 2 : 1);
+    const update = () =>
+      setPerPage(desktop.matches ? 3 : tablet.matches ? 2 : 1);
     update();
     desktop.addEventListener("change", update);
     tablet.addEventListener("change", update);
@@ -57,40 +63,47 @@ function ReelTile({ reel, onOpen }: { reel: GalleryReel; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${reel.illustrative ? "View design preview" : "Play reel"}: ${reel.title}`}
-      className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-[#E8F1EE] text-left shadow-[0_10px_26px_rgba(11,49,66,0.09)] outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-4 focus-visible:ring-[#648349] focus-visible:ring-offset-4 sm:aspect-[4/5] lg:aspect-[1.2/1]"
+      aria-label={`${
+        reel.illustrative ? "View design preview" : "Play reel"
+      }: ${reel.title}`}
+      className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-[26px] border border-[#DFEAE6] bg-[#E8F1EE] text-left shadow-[0_12px_36px_rgba(11,49,66,0.06)] outline-none transition-all duration-300 hover:-translate-y-1.5 hover:border-svc-green-healthcare/40 hover:shadow-[0_20px_48px_rgba(11,49,66,0.1)] focus-visible:ring-4 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-4 sm:aspect-[4/5] lg:aspect-[1.15/1]"
     >
       <Image
         src={reel.posterSrc}
         alt=""
         fill
         sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 45vw, 30vw"
-        className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.035] motion-reduce:transform-none"
+        className="object-cover object-center transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
       />
-      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#081D23]/95 via-[#081D23]/10 to-transparent" />
+      {/* Editorial Gradient Overlay */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#061D2D]/90 via-[#061D2D]/20 to-transparent"
+      />
 
-      {reel.illustrative ? (
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#0B3142] shadow-sm">
-          Design preview
-        </span>
-      ) : (
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#0B3142] shadow-sm">
-          Doctor reel
-        </span>
-      )}
+      {/* Top Badge */}
+      <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-white/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B3142] shadow-sm backdrop-blur-xs">
+        {reel.illustrative ? "Design preview" : "Doctor reel"}
+      </span>
 
-      {/* Demo thumbnail crops already contain a play glyph. Real assets get a live play overlay. */}
+      {/* Center Play Button Overlay */}
       {!reel.illustrative && (
-        <span aria-hidden="true" className="absolute left-1/2 top-1/2 grid size-[66px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-[#082E39]/70 text-white shadow-xl backdrop-blur-sm transition-transform group-hover:-translate-y-1/2 group-hover:scale-110">
-          <Play className="ml-1 size-7 fill-current" />
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/80 bg-svc-navy/70 text-white shadow-xl backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-svc-green-healthcare group-hover:border-white"
+        >
+          <Play className="ml-1 h-6 w-6 fill-current" />
         </span>
       )}
 
+      {/* Bottom Title & Views */}
       <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 text-white">
-        <span className="text-sm font-bold leading-snug sm:text-base">{reel.title}</span>
+        <span className="text-[15px] font-extrabold leading-snug tracking-tight sm:text-base">
+          {reel.title}
+        </span>
         {typeof reel.verifiedViews === "number" && !reel.illustrative && (
-          <span className="flex shrink-0 items-center gap-1 text-xs font-bold">
-            <Play aria-hidden="true" className="size-3 fill-current" />
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-black/40 px-2.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-xs">
+            <Play aria-hidden="true" className="h-3 w-3 fill-current" />
             {formatViews(reel.verifiedViews)} views
           </span>
         )}
@@ -107,8 +120,11 @@ export function DoctorReelsSection() {
   const perPage = useReelsPerPage();
 
   const matchingReels = useMemo(
-    () => reelGallery.filter((reel) => filter === "all" || reel.category === filter),
-    [filter],
+    () =>
+      reelGallery.filter(
+        (reel) => filter === "all" || reel.category === filter
+      ),
+    [filter]
   );
   const totalPages = Math.max(1, Math.ceil(matchingReels.length / perPage));
   const currentPage = Math.min(page, totalPages - 1);
@@ -125,27 +141,40 @@ export function DoctorReelsSection() {
     <section
       id="reels"
       aria-labelledby="reels-heading"
-      className="relative isolate overflow-hidden bg-white py-14 text-[#0B3142] lg:py-16"
+      className="relative isolate overflow-hidden border-t border-slate-100 bg-white py-12 text-svc-navy sm:py-16 lg:py-20"
     >
       <div className="relative mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10">
+        {/* Section Header */}
         <div className="mx-auto max-w-[1200px] text-center">
-          <div className="flex items-center justify-center gap-5 text-[13px] font-extrabold uppercase tracking-[0.32em] text-[#184D2C] sm:text-[15px] sm:tracking-[0.4em]">
-            <span aria-hidden="true" className="h-px w-12 bg-[#A7C7B3] sm:w-24" />
-            Our Reels
-            <span aria-hidden="true" className="h-px w-12 bg-[#A7C7B3] sm:w-24" />
+          <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-3.5 py-1.5">
+            <Sparkles
+              aria-hidden="true"
+              className="h-3.5 w-3.5 text-svc-green-healthcare"
+            />
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#14313B]">
+              Our Reels
+            </p>
           </div>
 
-          <h2 id="reels-heading" className="mt-6 text-[clamp(2rem,4.3vw,4.2rem)] font-extrabold leading-[1.12] tracking-[-0.045em]">
-            Reels that Build Trust &amp;{" "}
-            <span className="text-[#235B12]">Attract Patients.</span>
+          <h2
+            id="reels-heading"
+            className="text-[clamp(2.1rem,4.4vw,3.3rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-svc-navy"
+          >
+            Reels that build trust & {" "}
+            <span className="text-svc-green-healthcare">Attracts Patients.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-[1020px] text-[16px] leading-relaxed text-[#263954] sm:text-[19px]">
-            Expert insights, patient education, and practice updates — all in quick, engaging reels.
+          <p className="mx-auto mt-3.5 max-w-[820px] text-[15.5px] leading-[1.68] text-svc-navy/70 sm:text-[17px]">
+            A showcase of thoughtfully developed medical education,
+            specialty-focused content and professional communication created for
+            healthcare audiences.
           </p>
         </div>
 
-        {/* Filter buttons, not navigation links: each changes the displayed media. */}
-        <div aria-label="Filter doctor reels" className="mx-auto mt-9 flex max-w-[1220px] flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4">
+        {/* Filter Buttons */}
+        <div
+          aria-label="Filter doctor reels"
+          className="mx-auto mt-8 flex max-w-[1220px] flex-wrap items-center justify-center gap-2.5 sm:mt-10 sm:gap-3.5"
+        >
           {FILTERS.map(({ id, label, Icon }) => {
             const active = filter === id;
             return (
@@ -154,35 +183,50 @@ export function DoctorReelsSection() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => chooseFilter(id)}
-                className={`inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border px-4 py-3 text-[13px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#235B12] sm:min-h-[56px] sm:gap-3 sm:px-7 sm:text-[16px] ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-2 sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:text-[14.5px] ${
                   active
-                    ? "border-[#245D0C] bg-gradient-to-b from-[#57972C] to-[#205A02] text-white shadow-[0_8px_18px_rgba(34,94,10,.13)]"
-                    : "border-[#CDD9D9] bg-white text-[#0B3142] hover:border-[#87B28C] hover:bg-[#F3F9F1]"
+                    ? "border-svc-green-healthcare bg-svc-green-healthcare text-white shadow-[0_8px_20px_rgba(8,106,34,0.35)]"
+                    : "border-[#DFEAE6] bg-white text-svc-navy hover:border-svc-green-healthcare/40 hover:bg-[#EAF7EF]/70 hover:text-svc-green-healthcare"
                 }`}
               >
-                <Icon aria-hidden="true" className={`size-[19px] sm:size-[23px] ${active ? "text-white" : "text-[#23650E]"}`} strokeWidth={2} />
-                {label}
+                <Icon
+                  aria-hidden="true"
+                  className={`h-4 w-4 sm:h-4.5 sm:w-4.5 ${
+                    active ? "text-white" : "text-svc-teal-blue"
+                  }`}
+                  strokeWidth={2.1}
+                />
+                <span>{label}</span>
               </button>
             );
           })}
         </div>
 
+        {/* Reels Grid */}
         <div aria-live="polite" className="mt-10 sm:mt-12">
           {matchingReels.length ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
               {visibleReels.map((reel) => (
-                <ReelTile key={reel.id} reel={reel} onOpen={() => setSelectedReel(reel)} />
+                <ReelTile
+                  key={reel.id}
+                  reel={reel}
+                  onOpen={() => setSelectedReel(reel)}
+                />
               ))}
             </div>
           ) : (
-            <p className="rounded-2xl border border-[#D7E6DF] bg-white p-10 text-center text-[#586B70]">
+            <p className="rounded-2xl border border-[#DFEAE6] bg-[#F7FBF9] p-10 text-center text-svc-navy/70">
               No reels are available in this category yet.
             </p>
           )}
         </div>
 
+        {/* Pagination Dots */}
         {!showAll && totalPages > 1 && (
-          <nav aria-label="Reel gallery pages" className="mt-8 flex items-center justify-center gap-4">
+          <nav
+            aria-label="Reel gallery pages"
+            className="mt-8 flex items-center justify-center gap-2.5 sm:mt-10"
+          >
             {Array.from({ length: totalPages }, (_, index) => (
               <button
                 key={index}
@@ -190,28 +234,39 @@ export function DoctorReelsSection() {
                 onClick={() => setPage(index)}
                 aria-label={`Show reels page ${index + 1} of ${totalPages}`}
                 aria-current={currentPage === index ? "page" : undefined}
-                className={`size-3 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#235B12] sm:size-3.5 ${currentPage === index ? "bg-[#296400]" : "bg-[#B8C6C3] hover:bg-[#718D7C]"}`}
+                className={`h-3 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare ${
+                  currentPage === index
+                    ? "w-8 bg-svc-green-healthcare"
+                    : "w-3 bg-slate-200 hover:bg-slate-300"
+                }`}
               />
             ))}
           </nav>
         )}
 
-        <div className="mt-9 flex justify-center sm:mt-10">
+        {/* Explore All / Show Featured Button */}
+        <div className="mt-9 flex justify-center sm:mt-11">
           <button
             type="button"
             onClick={() => {
               setShowAll((current) => !current);
               setPage(0);
             }}
-            className="inline-flex min-h-[56px] items-center justify-center gap-4 rounded-full border-2 border-[#276416] bg-white px-7 py-3 text-[17px] font-extrabold text-[#235B12] shadow-sm transition-colors hover:bg-[#F0F7ED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#235B12] sm:min-h-[64px] sm:px-10 sm:text-[21px]"
+            className="group inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#086A22] px-7 py-3 text-[14.5px] font-bold text-white shadow-[0_10px_22px_-6px_rgba(8,106,34,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#06531A] hover:shadow-[0_14px_26px_-6px_rgba(8,106,34,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086A22] focus-visible:ring-offset-2 sm:min-h-[54px] sm:px-8 sm:text-[15.5px]"
           >
-            {showAll ? "Show Featured Reels" : "Explore All Reels"}
-            <ArrowRight aria-hidden="true" className="size-5 sm:size-6" />
+            <span>{showAll ? "Show Featured Reels" : "Explore All Reels"}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            />
           </button>
         </div>
       </div>
 
-      <ReelGalleryModal reel={selectedReel} onClose={() => setSelectedReel(null)} />
+      <ReelGalleryModal
+        reel={selectedReel}
+        onClose={() => setSelectedReel(null)}
+      />
     </section>
   );
 }

@@ -15,6 +15,10 @@
   --color-text: #172c34;
   --color-text-muted: #586b70;
   --color-border: #dce5e1;
+--color-svc-navy: #0f172a;
+--color-svc-green-healthcare: #10b981;
+--color-svc-teal-blue: #0ea5e9;
+--color-svc-mint-bg: #f0f5f1;
 }
 
 html {
@@ -51,6 +55,35 @@ h6 {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes dash {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash {
+  animation: dash 5s ease-in-out infinite;
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-enter {
+  animation: fadeUp 0.7s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

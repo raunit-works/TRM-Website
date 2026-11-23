@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -44,7 +43,7 @@ function Benefit({ label, Icon }: DisplayItem) {
   return (
     <li
       className="
-        flex min-w-0 flex-col items-start gap-2
+        relative z-10 flex min-w-0 flex-col items-start gap-2
         px-2 py-3
         sm:flex-row sm:items-center sm:gap-3 sm:px-4
         xl:gap-4 xl:px-0 xl:py-4
@@ -52,7 +51,7 @@ function Benefit({ label, Icon }: DisplayItem) {
     >
       <span
         className="
-          flex h-[46px] w-[46px] shrink-0
+          relative z-10 flex h-[46px] w-[46px] shrink-0
           items-center justify-center rounded-full
           border border-[#E0F5E9] bg-[#ECFFF3]
           text-[#159B27]
@@ -102,35 +101,45 @@ function ServiceTile({
   return (
     <li
       className={[
-        "flex min-h-[92px] min-w-0 items-center gap-3",
-        "px-3 py-4",
+        "group relative flex min-h-[92px] min-w-0 items-center gap-3",
+        "px-3.5 py-4",
+        "transition-colors duration-300 hover:bg-white/[0.08]",
         "sm:min-h-[112px] sm:gap-4 sm:px-6",
         "lg:gap-5 lg:px-7",
         index % 2 === 0
-          ? "border-r border-white/25 lg:border-r"
+          ? "border-r border-white/20 lg:border-r"
           : "lg:border-r",
         index < 2
-          ? "border-b border-white/25 lg:border-b-0"
+          ? "border-b border-white/20 lg:border-b-0"
           : "",
         index === 1 || index === 3 ? "border-r-0" : "",
         index === 2 ? "lg:border-r" : "",
         index === 3 ? "lg:border-r-0" : "",
       ].join(" ")}
     >
-      <Icon
-        aria-hidden="true"
+      {/* Frosted Glass Icon Pill */}
+      <span
         className="
-          h-8 w-8 shrink-0 text-white
-          sm:h-10 sm:w-10 lg:h-11 lg:w-11
+          flex h-11 w-11 shrink-0 items-center justify-center
+          rounded-2xl border border-white/30 bg-white/15
+          text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]
+          backdrop-blur-md transition-transform duration-300
+          group-hover:scale-105 group-hover:bg-white/25
+          sm:h-13 sm:w-13 lg:h-14 lg:w-14
         "
-        strokeWidth={2}
-      />
+      >
+        <Icon
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 text-white sm:h-6 sm:w-6 lg:h-7 lg:w-7"
+          strokeWidth={2}
+        />
+      </span>
 
       <span
         className="
           max-w-[225px] text-[13px]
           font-semibold leading-[1.25]
-          tracking-[-0.035em] text-white
+          tracking-[-0.03em] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]
           sm:text-[17px] lg:text-[18px] 2xl:text-[20px]
         "
       >
@@ -479,11 +488,13 @@ export function HeroSection({
                 divide-x divide-[#B8D7C9]
                 xl:relative xl:grid-cols-1
                 xl:divide-x-0 xl:divide-y-0
+                xl:before:pointer-events-none
                 xl:before:absolute
-                xl:before:bottom-[15%]
-                xl:before:left-[31px]
-                xl:before:top-[15%]
-                xl:before:w-px
+                xl:before:bottom-[18%]
+                xl:before:left-[32px]
+                xl:before:top-[18%]
+                xl:before:z-0
+                xl:before:w-[2px]
                 xl:before:bg-[#9FDCC1]
               "
             >
@@ -500,17 +511,24 @@ export function HeroSection({
         {/* BOTTOM SERVICES STRIP — SINGLE FROSTED-GLASS PANEL */}
         <div className="mt-10 sm:mt-12 lg:mt-12 xl:mt-11">
           <div
-            className="relative overflow-hidden rounded-[26px] border border-white/50 shadow-[0_16px_42px_rgba(20,42,45,0.24)]"
-            style={{
-              backgroundColor: "rgba(28, 42, 46, 0.46)",
-              backdropFilter: "blur(30px) saturate(165%)",
-              WebkitBackdropFilter: "blur(30px) saturate(165%)",
-            }}
+            className="
+              relative overflow-hidden rounded-[26px]
+              border border-white/45
+              bg-[linear-gradient(125deg,rgba(11,49,66,0.74)_0%,rgba(14,74,56,0.68)_50%,rgba(19,115,49,0.72)_100%)]
+              shadow-[0_20px_48px_-12px_rgba(11,49,66,0.32),inset_0_1px_1px_rgba(255,255,255,0.55),inset_0_-1px_1px_rgba(255,255,255,0.15)]
+              backdrop-blur-2xl backdrop-saturate-150
+            "
           >
-            {/* Subtle reflection belongs to the single glass panel. */}
+            {/* Top-to-Bottom Glass Specular Sheen */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-br from-white/20 via-white/[0.035] to-black/15"
+              className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.04)_48%,rgba(0,0,0,0.12)_100%)]"
+            />
+
+            {/* Diagonal Glass Light Reflection */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 left-1/4 z-0 h-56 w-1/2 -rotate-12 bg-gradient-to-r from-transparent via-white/15 to-transparent blur-xl"
             />
 
             <ul className="relative z-10 grid grid-cols-2 lg:grid-cols-4">

@@ -26,6 +26,21 @@ const config: Config = {
         'mint-bg': '#F8FCFA',
         'body-text': '#52677B',
         'line-border': '#DCECE6',
+        // Service page mandated palette (Premium Editorial Consultancy)
+        'svc-navy': '#0F172A',
+        'svc-green-healthcare': '#10B981',
+        'svc-teal-blue': '#0EA5E9',
+        'svc-mint-bg': '#F0F5F1',
+      },
+      opacity: {
+        8: '0.08',
+        12: '0.12',
+        15: '0.15',
+        35: '0.35',
+        45: '0.45',
+        55: '0.55',
+        65: '0.65',
+        85: '0.85',
       },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],

@@ -100,12 +100,16 @@ export function ConsultationBooking({
   const { ref, isVisible } = useInView(0.1);
 
   useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz) setTimezone(tz);
-    } catch {
-      setTimezone("IST");
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz) setTimezone(tz);
+      } catch {
+        setTimezone("IST");
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const today = new Date();

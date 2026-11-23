@@ -49,97 +49,6 @@ function hrefForSiteLink(href: string) {
   return href.startsWith("#") ? `/${href}` : href;
 }
 
-function BrandLeaf() {
-  const gradientId = useId().replace(/:/g, "");
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 64 64"
-      className="h-12 w-12 shrink-0 sm:h-14 sm:w-14"
-    >
-      <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2BBE38" />
-          <stop offset="1" stopColor="#076A22" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M31 58C10 51 4 33 10 9c18 2 31 11 30 31-1 9-5 14-9 18Z"
-        fill={`url(#${gradientId})`}
-      />
-      <path
-        d="M36 58c-2-17 9-35 26-42 3 20-4 36-26 42Z"
-        fill="#0B7734"
-      />
-      <path d="M31 58C30 37 24 28 16 20" stroke="#DDF7DF" strokeWidth="2.6" fill="none" />
-      <path d="M36 58c4-17 12-27 22-36" stroke="#C9F3CE" strokeWidth="2" fill="none" />
-    </svg>
-  );
-}
-
-/** Decorative illustration: drawn in SVG, not loaded from any image service. */
-function StethoscopeDrawing() {
-  const tubeId = useId().replace(/:/g, "");
-  const steelId = useId().replace(/:/g, "");
-  const shadowId = useId().replace(/:/g, "");
-  return (
-    <svg
-      viewBox="0 0 450 180"
-      role="presentation"
-      aria-hidden="true"
-      focusable="false"
-      className="h-full w-full"
-    >
-      <defs>
-        <linearGradient id={tubeId} x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#07573F" />
-          <stop offset="0.55" stopColor="#0B4938" />
-          <stop offset="1" stopColor="#173F37" />
-        </linearGradient>
-        <linearGradient id={steelId} x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#F6FAFA" />
-          <stop offset="0.3" stopColor="#8A9F9F" />
-          <stop offset="0.65" stopColor="#F5FAFA" />
-          <stop offset="1" stopColor="#5F7477" />
-        </linearGradient>
-        <filter id={shadowId} x="-30%" y="-30%" width="160%" height="180%">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
-      </defs>
-      <ellipse cx="215" cy="155" rx="188" ry="13" fill="#40675A" opacity="0.16" filter={`url(#${shadowId})`} />
-      <path
-        d="M-22 145 C30 82 101 91 162 130 C224 171 255 108 321 111"
-        fill="none"
-        stroke="#B6C4BE"
-        strokeWidth="19"
-        strokeLinecap="round"
-        opacity=".45"
-      />
-      <path
-        d="M-22 140 C30 77 101 86 162 125 C224 166 255 103 321 106"
-        fill="none"
-        stroke={`url(#${tubeId})`}
-        strokeWidth="14"
-        strokeLinecap="round"
-      />
-      <path
-        d="M-22 137 C30 74 101 83 162 122 C224 163 255 100 321 103"
-        fill="none"
-        stroke="#2A8064"
-        strokeWidth="3"
-        strokeLinecap="round"
-        opacity=".7"
-      />
-      <path d="M319 105l38-19" stroke={`url(#${steelId})`} strokeWidth="15" strokeLinecap="round" />
-      <ellipse cx="373" cy="98" rx="52" ry="41" fill={`url(#${steelId})`} />
-      <ellipse cx="373" cy="93" rx="41" ry="29" fill="#EDF3F2" stroke="#6E8587" strokeWidth="6" />
-      <ellipse cx="373" cy="93" rx="31" ry="22" fill={`url(#${steelId})`} stroke="#D9E5E5" strokeWidth="4" />
-      <ellipse cx="373" cy="93" rx="19" ry="13" fill="#D6E6E5" opacity="0.8" />
-    </svg>
-  );
-}
-
 function FooterLandscape() {
   return (
     <svg
@@ -156,27 +65,23 @@ function FooterLandscape() {
   );
 }
 
-function FooterBrand({ logoSrc }: FooterProps) {
+function FooterBrand({ logoSrc = "/images/talkreach-logo.png" }: FooterProps) {
   return (
-    <div className="relative min-w-0 pb-24 sm:pb-28 xl:pb-0">
-      <Link href="/" aria-label="Talkreach Media, homepage" className="inline-flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176978]">
-        {logoSrc ? (
+    <div className="relative min-w-0">
+      <Link
+        href="/"
+        aria-label="Talkreach Media, homepage"
+        className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176978]"
+      >
+        <span className="relative block h-[46px] w-[148px] sm:h-[56px] sm:w-[180px] xl:h-[60px] xl:w-[192px]">
           <Image
             src={logoSrc}
             alt="Talkreach Media"
-            width={235}
-            height={64}
-            className="h-auto max-h-[68px] w-[205px] object-contain object-left sm:w-[235px]"
+            fill
+            sizes="(max-width: 640px) 148px, (max-width: 1280px) 180px, 192px"
+            className="object-contain object-left"
           />
-        ) : (
-          <>
-            <BrandLeaf />
-            <span className="flex flex-col">
-              <span className="text-[23px] font-extrabold leading-tight tracking-[-0.045em] text-[#091F35] sm:text-[27px]">Talkreach Media</span>
-              <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#48596E] sm:text-[10px]">Healthcare · Content · Growth</span>
-            </span>
-          </>
-        )}
+        </span>
       </Link>
       <h2 className="mt-8 max-w-[450px] text-[25px] font-extrabold leading-[1.24] tracking-[-0.035em] text-[#0A2037] sm:text-[29px] xl:mt-9 xl:text-[25px] 2xl:text-[28px]">
         Helping Doctors Build a Clearer, More <span className="text-[#148523]">Trusted Online Presence.</span>
@@ -184,18 +89,15 @@ function FooterBrand({ logoSrc }: FooterProps) {
       <p className="mt-6 max-w-[445px] border-l-[3px] border-[#148C26] pl-5 text-[15px] leading-[1.7] text-[#213246] sm:text-[17px] xl:text-[15px] 2xl:text-[17px]">
         A healthcare-focused content and digital communication agency helping doctors showcase their expertise, educate patients, and strengthen their professional presence ethically.
       </p>
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-3 right-0 h-24 w-[210px] opacity-95 sm:h-32 sm:w-[290px] xl:-bottom-24 xl:-left-10 xl:right-auto xl:h-40 xl:w-[370px]">
-        <StethoscopeDrawing />
-      </div>
     </div>
   );
 }
 
 function FooterTitle({ Icon, children }: { Icon: LucideIcon; children: ReactNode }) {
   return (
-    <h3 className="inline-flex items-center gap-3 rounded-full bg-[#E5F5E9] px-4 py-2 text-[17px] font-extrabold text-[#0B4937] 2xl:text-[19px]">
-      <Icon aria-hidden="true" className="h-6 w-6 text-[#12692B]" strokeWidth={2.1} />
-      {children}
+    <h3 className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#E5F5E9] px-4 py-2 text-[16px] font-extrabold text-[#0B4937] 2xl:gap-3 2xl:text-[18px]">
+      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#12692B] 2xl:h-6 2xl:w-6" strokeWidth={2.1} />
+      <span>{children}</span>
     </h3>
   );
 }
@@ -220,14 +122,14 @@ function QuickLinks() {
 
 function FooterServices() {
   return (
-    <ul className="mt-5 space-y-2">
+    <ul className="mt-5 space-y-1">
       {serviceLinks.map(({ label, href, Icon }) => (
         <li key={label}>
           <Link
             href={href}
-            className="flex min-h-12 items-center gap-4 rounded-xl bg-[#F0F7F2] px-3 py-2.5 text-[14px] font-medium text-[#172B3D] transition-colors hover:bg-[#E2F2E5] focus-visible:outline-2 focus-visible:outline-[#13792E] 2xl:text-[16px]"
+            className="flex min-h-[44px] items-center gap-3.5 py-2 text-[15px] font-medium text-[#172B3D] transition-colors hover:text-[#13792E] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-[#13792E] 2xl:text-[16px]"
           >
-            <Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-[#14762D]" strokeWidth={1.9} />
+            <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#14762D] 2xl:h-6 2xl:w-6" strokeWidth={1.9} />
             <span>{label}</span>
           </Link>
         </li>
@@ -440,7 +342,7 @@ export function Footer({ logoSrc }: FooterProps) {
 
         <div className="relative z-10 mx-auto w-full max-w-[1880px] px-5 pb-20 pt-12 sm:px-8 sm:pb-24 sm:pt-16 xl:px-12 xl:pb-[135px] 2xl:px-20">
           {/* Four-column layout for large desktops */}
-          <div className="hidden xl:grid xl:grid-cols-[minmax(0,1.35fr)_minmax(0,.69fr)_minmax(0,1fr)_minmax(0,1.25fr)] xl:gap-9 2xl:gap-12">
+          <div className="hidden xl:grid xl:grid-cols-[minmax(0,1.35fr)_minmax(0,.78fr)_minmax(0,1fr)_minmax(0,1.25fr)] xl:gap-9 2xl:gap-12">
             <FooterBrand logoSrc={logoSrc} />
             <div className="border-l border-[#D9E4DE] pl-7">
               <FooterTitle Icon={Link2}>Quick Links</FooterTitle>

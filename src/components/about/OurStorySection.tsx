@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { storyMissionContent } from "@/data/about";
 import { Container } from "@/components/ui/Container";
@@ -58,10 +59,12 @@ function StoryFeatureCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] overflow-hidden sm:block"
       >
-        <img
+        <Image
           src="/images/doctor-about-portrait.jpg"
           alt=""
-          className="h-full w-full object-cover object-center opacity-85 transition-transform duration-700 ease-out group-hover:scale-105"
+          fill
+          sizes="(max-width: 640px) 0px, 52vw"
+          className="object-cover object-center opacity-85 transition-transform duration-700 ease-out group-hover:scale-105"
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).style.display = "none";
           }}

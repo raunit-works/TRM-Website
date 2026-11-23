@@ -9,7 +9,7 @@ export const siteConfig = {
   },
   navigation: [
     { label: 'Home', href: '#top' },
-    { label: 'Services', href: '#services' },
+    { label: 'Services', href: '/services' },
     { label: 'Our Process', href: '/process' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
