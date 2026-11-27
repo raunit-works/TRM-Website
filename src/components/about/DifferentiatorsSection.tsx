@@ -50,34 +50,34 @@ function DifferentiatorCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-slate-200/90 bg-white p-6 shadow-[0_8px_24px_rgba(11,49,66,0.04)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#076A22]/35 hover:shadow-[0_16px_36px_rgba(11,49,66,0.07)] sm:p-7 ${
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-slate-200/90 bg-white p-6 shadow-[0_8px_24px_rgba(11,41,66,0.04)] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#006D77]/35 hover:shadow-[0_16px_36px_rgba(11,41,66,0.07)] sm:p-7 ${
         staggerDelays[index % staggerDelays.length]
       } ${
         isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       }`}
     >
       {/* Left Vertical Accent Strip */}
-      <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#076A22] to-emerald-400 opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#006D77] to-brand-olive-light opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div>
         {/* Top Row: Eyebrow Badge + Index */}
         <div className="mb-3.5 flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF8EC] text-[#076A22] transition-colors duration-300 group-hover:bg-[#076A22] group-hover:text-white">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5F7F2] text-[#006D77] transition-colors duration-300 group-hover:bg-[#006D77] group-hover:text-white">
               <CheckCircle2 className="h-4 w-4" strokeWidth={2.2} />
             </span>
-            <p className="text-[12px] font-bold uppercase tracking-[0.07em] text-[#14313B] transition-colors group-hover:text-[#076A22]">
+            <p className="text-[12px] font-bold uppercase tracking-[0.07em] text-[#0B2942] transition-colors group-hover:text-[#006D77]">
               {title}
             </p>
           </div>
 
-          <span className="rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-slate-400 transition-colors group-hover:border-emerald-200 group-hover:bg-[#EFF8EC] group-hover:text-[#076A22]">
+          <span className="rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#596B75] transition-colors group-hover:border-brand-olive-light group-hover:bg-[#F5F7F2] group-hover:text-[#006D77]">
             {itemNumber}
           </span>
         </div>
 
         {/* Body Copy */}
-        <p className="text-[15px] leading-[1.6] text-[#27555B]">
+        <p className="text-[15px] leading-[1.6] text-[#596B75]">
           {text}
         </p>
       </div>
@@ -91,7 +91,7 @@ export function DifferentiatorsSection() {
   return (
     <section
       ref={ref}
-      className="relative isolate overflow-hidden border-t border-slate-100 bg-white py-10 sm:py-12 lg:py-16"
+      className="relative isolate overflow-hidden border-t border-slate-100 bg-white py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <div
@@ -124,8 +124,8 @@ export function DifferentiatorsSection() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-[#EFF8EC]/70 px-4 py-2 text-xs font-semibold text-[#14313B]">
-            <Sparkles className="h-3.5 w-3.5 text-[#076A22]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand-olive-light/80 bg-[#F5F7F2]/70 px-4 py-2 text-xs font-semibold text-[#0B2942]">
+            <Sparkles className="h-3.5 w-3.5 text-[#006D77]" />
             <span>
               Dedicated medical content workflows built around clinical integrity
             </span>

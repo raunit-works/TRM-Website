@@ -17,8 +17,6 @@ export const founders: FounderItem[] = [
     id: 'Raunit-verma',
     name: 'Raunit Verma',
     role: 'Co-Founder & Strategy Lead',
-    photo:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
     introduction:
       'Raunit helps doctors clarify their message, align their positioning and build a stronger online presence around trust and consistency.',
     responsibilities: ['Brand positioning', 'Content planning', 'Doctor communication'],
@@ -27,8 +25,6 @@ export const founders: FounderItem[] = [
     id: 'Astik-dwivedi',
     name: 'Astik Dwivedi',
     role: 'Co-Founder & Production Lead',
-    photo:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
     introduction:
       'Astik supports the production workflow behind each reel, profile update and content plan so doctor communication remains clear and professional.',
     responsibilities: ['Video production', 'Editing workflow', 'Publishing guidance'],
@@ -57,8 +53,8 @@ export const corePrinciples = [
   {
     id: 'trust-ethics',
     title: 'Trust & Ethics',
-    description:
-      'We uphold the highest standards of integrity and ethical practice in all doctor relationships and digital work.',
+      description:
+        'We aim for clear, honest communication and careful handling of every doctor relationship and digital task.',
   },
   {
     id: 'doctor-first',
@@ -69,8 +65,8 @@ export const corePrinciples = [
   {
     id: 'quality-credibility',
     title: 'Quality & Credibility',
-    description:
-      'Rigorous quality review and credibility-focused content ensure doctors are represented accurately and professionally.',
+      description:
+        'Structured review checkpoints help doctors be represented accurately and professionally.',
   },
   {
     id: 'long-term',
@@ -82,24 +78,24 @@ export const corePrinciples = [
 
 export const capabilities = [
   {
-    title: 'Digital Strategy & Positioning',
+    title: 'Personal Branding & Strategy',
     description:
-      'Clear brand positioning and digital strategy aligned to each doctor\'s specialty and goals.',
+      'Clear positioning and messaging aligned to each doctor\'s specialty and goals.',
   },
   {
-    title: 'Content Planning & Medical Communication Support',
+    title: 'Profile Management',
     description:
-      'Strategic content planning with responsible medical communication support and review checkpoints.',
+      'Practical profile updates, Social Media Management & Analytics and consistency checks across agreed channels.',
   },
   {
-    title: 'Design & Video Production',
+    title: 'Medical Content & Scripting',
     description:
-      'Professional design and video production that reflects each doctor\'s unique expertise and practice.',
+      'Specialty-aware topic planning, scripts and captions prepared for doctor review.',
   },
   {
-    title: 'Profile Management & Performance Review',
+    title: 'Video Production & Design',
     description:
-      'End-to-end profile management with ongoing performance review and data-driven optimization.',
+      'Reels, short-form video and supporting design built around approved content.',
   },
 ];
 
@@ -107,12 +103,12 @@ export const differentiators = [
   {
     title: 'Direct Founder Involvement',
     text:
-      'Founders Raunit and Astik remain hands-on throughout every project, ensuring personal attention and consistent quality.',
+      'Founders Raunit and Astik lead strategy and production, keeping communication direct and practical.',
   },
   {
     title: 'Doctor-Led Content Approval',
     text:
-      'All content undergoes doctor review and approval before publication, maintaining authority and accuracy.',
+      'Clinical content is shared for doctor review and approval before publication.',
   },
   {
     title: 'Clear Scope and Communication',
@@ -127,10 +123,10 @@ export const differentiators = [
 ];
 
 export const ctaContent = {
-  background: 'bg-[#0B2234]',
+  background: 'bg-[#0B2942]',
   heading: "Let's Build Your Digital Presence, Together.",
   description:
     'Start with a clear conversation about your goals, current digital presence and the support you need.',
-  buttonText: 'Request a Profile Review',
-  buttonHref: '#contact',
+  buttonText: 'Request a Free Profile Review',
+  buttonHref: '/contact#enquiry',
 };

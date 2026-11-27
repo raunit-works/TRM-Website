@@ -4,3 +4,14 @@ out
 npm-debug.log*
 .DS_Store
 *.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.env
+.env.local
+.env.*.local
+
+.local-credentials/
+google-oauth.json

@@ -27,7 +27,7 @@ const pillarIcons: Record<string, LucideIcon> = {
 const iconStyles = (color: ServicePillar["iconColor"]) =>
   color === "green"
     ? "bg-svc-green-healthcare/12 text-svc-green-healthcare ring-1 ring-svc-green-healthcare/25 group-hover:bg-svc-green-healthcare group-hover:text-white"
-    : "bg-svc-teal-blue/12 text-svc-teal-blue ring-1 ring-svc-teal-blue/25 group-hover:bg-svc-teal-blue group-hover:text-white";
+    : "bg-svc-teal-blue/12 text-svc-green-healthcare ring-1 ring-svc-teal-blue/25 group-hover:bg-svc-teal-blue group-hover:text-white";
 
 function ServicePillarCard({
   pillar,
@@ -90,7 +90,7 @@ function ServicePillarCard({
         className={[
           "absolute inset-x-0 top-0 transition-opacity duration-300",
           featured
-            ? "h-1.5 bg-gradient-to-r from-svc-navy via-svc-green-healthcare to-emerald-400 opacity-100"
+            ? "h-1.5 bg-gradient-to-r from-svc-navy via-svc-green-healthcare to-brand-olive-light opacity-100"
             : "h-1 bg-gradient-to-r from-svc-navy via-svc-teal-blue to-svc-green-healthcare opacity-80 group-hover:opacity-100",
         ].join(" ")}
       />
@@ -114,7 +114,7 @@ function ServicePillarCard({
 
           <span
             aria-hidden="true"
-            className="select-none text-[38px] font-extrabold leading-none tracking-[-0.06em] text-svc-navy/10 transition-colors duration-300 group-hover:text-svc-green-healthcare/20 sm:text-[48px]"
+            className="select-none text-[38px] font-extrabold leading-none tracking-[-0.06em] text-svc-navy/50 transition-colors duration-300 group-hover:text-svc-green-healthcare/60 sm:text-[48px]"
           >
             {formattedNumber}
           </span>
@@ -147,8 +147,8 @@ function ServicePillarCard({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#DFEAE6] bg-[#F7FBF9] p-5 sm:p-6">
-              <p className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-svc-navy/55">
+            <div className="rounded-2xl border border-[#DCE5E1] bg-[#F5F7F2] p-5 sm:p-6">
+              <p className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-svc-navy/80">
                 Included in this pillar
               </p>
               {scopeList}
@@ -156,7 +156,7 @@ function ServicePillarCard({
           </div>
         ) : (
           <>
-            <h3 className="mt-5 text-[18px] font-extrabold leading-[1.25] tracking-[-0.02em] text-svc-navy transition-colors duration-200 group-hover:text-svc-teal-blue sm:text-[19.5px]">
+            <h3 className="mt-5 text-[18px] font-extrabold leading-[1.25] tracking-[-0.02em] text-svc-navy transition-colors duration-200 group-hover:text-svc-green-healthcare sm:text-[19.5px]">
               {pillar.title}
             </h3>
 
@@ -175,7 +175,7 @@ function ServicePillarCard({
           <a
             href={`#detail-${pillar.id}`}
             onClick={handleExploreDetails}
-            className="group/link inline-flex items-center gap-1.5 text-[13.5px] font-bold text-svc-teal-blue transition-colors duration-200 hover:text-svc-green-healthcare focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-teal-blue focus-visible:ring-offset-2"
+            className="group/link inline-flex items-center gap-1.5 text-[13.5px] font-bold text-svc-green-healthcare transition-colors duration-200 hover:text-svc-green-healthcare focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-teal-blue focus-visible:ring-offset-2"
           >
             <span>Explore details</span>
             <ArrowRight
@@ -200,12 +200,12 @@ export function ServicePillars() {
         {/* Section Header */}
         <div className="mb-8 flex flex-col gap-4 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <ScrollReveal staggerDelay={40}>
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-3.5 py-1.5">
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-3.5 py-1.5">
               <Sparkles
                 aria-hidden="true"
                 className="h-3.5 w-3.5 text-svc-green-healthcare"
               />
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#14313B]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B2942]">
                 What we do
               </p>
             </div>

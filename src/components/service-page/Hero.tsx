@@ -87,14 +87,14 @@ function PillarCard({
 
   const iconClasses = isGreen
     ? "bg-svc-green-healthcare/20 text-svc-green-healthcare ring-1 ring-svc-green-healthcare/35 group-hover:bg-svc-green-healthcare group-hover:text-white"
-    : "bg-svc-teal-blue/20 text-svc-teal-blue ring-1 ring-svc-teal-blue/35 group-hover:bg-svc-teal-blue group-hover:text-white";
+    : "bg-svc-teal-blue/20 text-svc-green-healthcare ring-1 ring-svc-teal-blue/35 group-hover:bg-svc-teal-blue group-hover:text-white";
 
   const barClasses = isGreen
-    ? "bg-gradient-to-r from-svc-green-healthcare to-emerald-300"
+    ? "bg-gradient-to-r from-svc-green-healthcare to-brand-olive-light"
     : "bg-gradient-to-r from-svc-teal-blue to-cyan-300";
 
   const dotClasses = isGreen
-    ? "bg-svc-green-healthcare shadow-[0_0_12px_rgba(16,185,129,0.85)]"
+    ? "bg-svc-green-healthcare shadow-[0_0_12px_rgba(0,109,119,0.85)]"
     : "bg-svc-teal-blue shadow-[0_0_12px_rgba(14,165,233,0.85)]";
 
   return (
@@ -103,7 +103,7 @@ function PillarCard({
       <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center">
         <span
           aria-hidden="true"
-          className={`flex h-4 w-4 items-center justify-center rounded-full border border-white/25 bg-[#091A2A] transition-transform duration-300 ${
+          className={`flex h-4 w-4 items-center justify-center rounded-full border border-white/25 bg-[#071D30] transition-transform duration-300 ${
             isActive ? "scale-125 border-white/60" : ""
           }`}
         >
@@ -118,7 +118,7 @@ function PillarCard({
         aria-pressed={isActive}
         className={`group relative flex-1 cursor-pointer overflow-hidden rounded-2xl border p-4 text-left backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-2 focus-visible:ring-offset-svc-navy sm:p-4.5 ${
           isActive
-            ? "-translate-y-0.5 border-svc-green-healthcare/55 bg-white/[0.13] shadow-[0_18px_40px_rgba(2,6,23,0.45),0_0_24px_rgba(16,185,129,0.16)]"
+            ? "-translate-y-0.5 border-svc-green-healthcare/55 bg-white/[0.13] shadow-[0_18px_40px_rgba(2,6,23,0.45),0_0_24px_rgba(0,109,119,0.16)]"
             : "border-white/15 bg-white/[0.07] shadow-[0_14px_32px_rgba(2,6,23,0.32)] hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.11]"
         }`}
       >
@@ -167,7 +167,7 @@ function PillarCard({
 
         {/* Expandable Micro-Detail when Selected */}
         {isActive && (
-          <p className="mt-2.5 border-t border-white/10 pt-2 text-[11.5px] leading-relaxed text-emerald-100/90">
+          <p className="mt-2.5 border-t border-white/10 pt-2 text-[11.5px] leading-relaxed text-brand-olive-light/90">
             {item.detail}
           </p>
         )}
@@ -191,7 +191,7 @@ export function ServiceHero() {
     <section
       id="hero"
       aria-labelledby="service-hero-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#06181A] via-svc-navy to-[#08242B] text-white"
+      className="relative isolate overflow-hidden bg-gradient-to-br from-[#071D30] via-svc-navy to-[#071D30] text-white"
     >
       {/* Ambient Brand Glows */}
       <Glow className="-left-[10%] -top-[16%] h-[420px] w-[420px] bg-svc-green-healthcare/18 sm:h-[540px] sm:w-[540px]" />
@@ -209,7 +209,7 @@ export function ServiceHero() {
           {/* LEFT COLUMN: HEADLINE, COPY, ACTIONS & TRUST INDICATORS */}
           <div className="min-w-0">
             <ScrollReveal staggerDelay={0}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-svc-green-healthcare/30 bg-[#E6F7EE] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0A4D2A] shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-svc-green-healthcare/30 bg-[#E8EDDA] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#006D77] shadow-sm">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 animate-pulse rounded-full bg-svc-green-healthcare"
@@ -247,9 +247,9 @@ export function ServiceHero() {
             >
               <Link
                 href="/contact#enquiry"
-                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-svc-green-healthcare px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_14px_30px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0eaa75] hover:shadow-[0_18px_36px_rgba(16,185,129,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-4 focus-visible:ring-offset-svc-navy sm:w-auto sm:text-[15px]"
+                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-svc-green-healthcare px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_14px_30px_rgba(0,109,119,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#00565E] hover:shadow-[0_18px_36px_rgba(0,109,119,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-4 focus-visible:ring-offset-svc-navy sm:w-auto sm:text-[15px]"
               >
-                <span>Request a Profile Review</span>
+                <span>Request a Free Profile Review</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
@@ -312,7 +312,7 @@ export function ServiceHero() {
               {/* Subtle Radial Center Glow */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_55%,rgba(16,185,129,0.16),transparent_62%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_55%,rgba(0,109,119,0.16),transparent_62%)]"
               />
 
               {/* Connected Vertical Rail + Hub + 3 Pillar Cards */}
@@ -341,19 +341,19 @@ export function ServiceHero() {
                   {/* Central Talkreach Hub Node (Matches Desktop & Mobile Mockup) */}
                   <div className="relative flex items-center gap-4 py-1">
                     <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center">
-                      <span className="h-3.5 w-3.5 rounded-full border-2 border-svc-green-healthcare bg-svc-navy shadow-[0_0_14px_rgba(16,185,129,0.75)]" />
+                      <span className="h-3.5 w-3.5 rounded-full border-2 border-svc-green-healthcare bg-svc-navy shadow-[0_0_14px_rgba(0,109,119,0.75)]" />
                     </div>
 
-                    <div className="flex flex-1 items-center gap-3.5 rounded-2xl border border-svc-green-healthcare/30 bg-gradient-to-r from-[#0C3532]/85 to-[#0D2B3E]/85 px-4 py-3 shadow-[0_12px_28px_rgba(2,6,23,0.35)] backdrop-blur-md">
-                      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-svc-green-healthcare/45 bg-svc-green-healthcare/15 text-white shadow-[0_0_24px_rgba(16,185,129,0.3)]">
+                    <div className="flex flex-1 items-center gap-3.5 rounded-2xl border border-svc-green-healthcare/30 bg-gradient-to-r from-[#0B2942]/85 to-[#00565E]/85 px-4 py-3 shadow-[0_12px_28px_rgba(2,6,23,0.35)] backdrop-blur-md">
+                      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-svc-green-healthcare/45 bg-svc-green-healthcare/15 text-white shadow-[0_0_24px_rgba(0,109,119,0.3)]">
                         <Network
                           aria-hidden="true"
-                          className="h-5 w-5 text-emerald-300"
+                          className="h-5 w-5 text-brand-olive-light"
                           strokeWidth={1.8}
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-emerald-300">
+                        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-olive-light">
                           Talkreach Engine
                         </p>
                         <p className="mt-0.5 text-[12.5px] font-medium text-white/80">

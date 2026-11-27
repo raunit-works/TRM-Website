@@ -1,3 +1,6 @@
+import type { ServiceId } from '../data/serviceCatalogue.ts';
+import type { AvailabilitySlot } from '../lib/availability.ts';
+
 export type ContactMethod = {
   id: string;
   label: string;
@@ -13,28 +16,33 @@ export type TrustIndicator = {
   description: string;
 };
 
-export type ContactField = {
-  id: string;
+export type PublicContactService = {
+  id: ServiceId;
   label: string;
-  type: 'text' | 'select' | 'email' | 'tel' | 'textarea';
-  required: boolean;
-  placeholder: string;
-  maxLength?: number;
+  combinedPackage: boolean;
 };
 
-export type ServiceOption = {
-  label: string;
-  value: string;
+export type ContactAvailabilityView = {
+  status: 'available' | 'disabled' | 'unavailable';
+  slots: readonly AvailabilitySlot[];
+  detectedClientTimezone: string;
+  ownerTimezone: string;
 };
 
-export type SpecialtyOption = {
-  label: string;
-  value: string;
+export type ContactFieldIssue = {
+  path: string;
+  message: string;
 };
 
 export type ContactFormState = {
-  success: boolean;
-  error: string | null;
-  submitting: boolean;
-  fieldErrors: Record<string, string>;
+  status: 'idle' | 'success' | 'error';
+  message: string | null;
+  enquiryReference?: string;
+  consultationReference?: string;
+  issues?: readonly ContactFieldIssue[];
+};
+
+export const IDLE_CONTACT_FORM_STATE: ContactFormState = {
+  status: 'idle',
+  message: null,
 };

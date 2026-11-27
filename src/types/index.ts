@@ -28,7 +28,7 @@ export type FounderItem = {
   id: string;
   name: string;
   role: string;
-  photo: string;
+  photo?: string;
   introduction: string;
   responsibilities: string[];
 };

@@ -11,7 +11,7 @@ export function ProcessCTA() {
           relative isolate overflow-hidden
           rounded-[28px]
           border border-line-border
-          bg-gradient-to-br from-navy to-[#075F68]
+          bg-gradient-to-br from-navy to-[#006D77]
           p-8 sm:p-10 lg:p-14
         ">
           {/* Restrained geometric accents */}
@@ -42,7 +42,7 @@ export function ProcessCTA() {
 
             <p className="
               text-[15px] leading-[1.55]
-              text-[#E2F2EC]
+              text-[#E8EDDA]
               mb-8 max-w-[520px] mx-auto
             ">
               {ctaContent.description}
@@ -56,7 +56,7 @@ export function ProcessCTA() {
                 rounded-xl
                 bg-white
                 px-8 py-3.5
-                text-[14px] font-semibold text-[#075F68]
+                text-[14px] font-semibold text-[#006D77]
                 transition-colors duration-200
                 hover:bg-mint
                 focus-visible:outline-none

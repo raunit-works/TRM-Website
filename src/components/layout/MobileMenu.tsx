@@ -19,7 +19,7 @@ type MobileMenuProps = {
 };
 
 const contactRowClass =
-  "flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[14px] font-medium text-[#172C34] transition-colors hover:bg-[#EDF3EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978]";
+  "flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[14px] font-medium text-primary transition-colors duration-fast hover:bg-brand-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary";
 
 export function MobileMenu({
   open,
@@ -46,7 +46,7 @@ export function MobileMenu({
         }
       `}
     >
-      <div className="max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain border-t border-[#DCE5E1] bg-[#F6F8F6] shadow-[0_16px_32px_rgba(11,49,66,0.10)] lg:max-h-[calc(100dvh-9rem)]">
+      <div className="max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain border-t border-border bg-brand-background shadow-[0_16px_32px_rgba(11,41,66,0.10)] lg:max-h-[calc(100dvh-9rem)]">
         <div className="mx-auto w-full max-w-[1680px] px-4 py-4 sm:px-6 sm:py-5">
           <nav aria-label="Mobile navigation">
             <ul className="space-y-1">
@@ -63,14 +63,14 @@ export function MobileMenu({
                       className={`
                         flex min-h-[48px] items-center justify-between gap-3
                         rounded-xl px-4 text-[16px] font-semibold
-                        transition-colors duration-200
+                        transition-colors duration-fast
                         focus-visible:outline-none
                         focus-visible:ring-2
-                        focus-visible:ring-[#176978]
+                        focus-visible:ring-secondary
                         ${
                           active
-                            ? "bg-[#DCE9DF] text-[#0B3142]"
-                            : "text-[#172C34] hover:bg-[#EDF3EE]"
+                            ? "bg-brand-soft-light text-primary"
+                            : "text-primary hover:bg-white"
                         }
                       `}
                     >
@@ -78,7 +78,7 @@ export function MobileMenu({
                       {active ? (
                         <span
                           aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-[#648349]"
+                          className="h-1.5 w-1.5 rounded-full bg-secondary"
                         />
                       ) : null}
                     </Link>
@@ -92,13 +92,13 @@ export function MobileMenu({
               onClick={onClose}
               className="
                 mt-4 flex min-h-[52px] w-full items-center justify-center gap-2.5
-                rounded-full bg-[#086022] px-5 text-[15px] font-semibold text-white
-                shadow-[0_10px_24px_-12px_rgba(6,74,43,0.65)]
-                transition-colors duration-200
-                hover:bg-[#064A2B]
+                rounded-full bg-secondary px-5 text-[15px] font-semibold text-white
+                shadow-[0_10px_24px_-12px_rgba(0,109,119,0.7)]
+                transition-colors duration-fast
+                hover:bg-secondary-hover
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#176978]
+                focus-visible:ring-secondary
                 focus-visible:ring-offset-2
               "
             >
@@ -106,15 +106,15 @@ export function MobileMenu({
                 aria-hidden="true"
                 size={17}
                 strokeWidth={1.9}
-                className="text-[#CDE6D3]"
+                className="text-brand-soft"
               />
-              <span>Request a Profile Review</span>
+              <span>{siteConfig.cta.label}</span>
               <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
             </Link>
 
             {hasDetails ? (
-              <div className="mt-5 border-t border-[#DCE5E1] pt-4">
-                <p className="px-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#586B70]">
+                <div className="mt-5 border-t border-border pt-4">
+                <p className="px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-text-muted">
                   Get in touch
                 </p>
 
@@ -129,7 +129,7 @@ export function MobileMenu({
                         aria-hidden="true"
                         size={16}
                         strokeWidth={1.9}
-                        className="shrink-0 text-[#176978]"
+                        className="shrink-0 text-secondary"
                       />
                       <span className="truncate">{headerPhone}</span>
                     </a>
@@ -145,7 +145,7 @@ export function MobileMenu({
                         aria-hidden="true"
                         size={16}
                         strokeWidth={1.9}
-                        className="shrink-0 text-[#176978]"
+                        className="shrink-0 text-secondary"
                       />
                       <span className="truncate">{headerEmail}</span>
                     </a>
@@ -161,7 +161,7 @@ export function MobileMenu({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Talkreach Media on ${name}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DCD2] bg-white text-[#0B4937] transition-colors hover:bg-[#DCE9DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978]"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-secondary transition-colors duration-fast hover:bg-brand-soft-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                         >
                           <Icon className="h-[17px] w-[17px]" />
                         </a>

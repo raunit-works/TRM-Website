@@ -47,8 +47,16 @@ function useInView(threshold = 0.12) {
 }
 
 export function ContactMethods() {
-  const { phone, email, whatsappNumber } = siteConfig.contact;
-  const whatsappDigits = (whatsappNumber || "").replace(/\D/g, "");
+  const {
+    phone,
+    phoneHref,
+    email,
+    emailHref,
+    whatsappNumber,
+    whatsappHref,
+    hours,
+    serviceArea,
+  } = siteConfig.contact;
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { ref, isVisible } = useInView(0.12);
 
@@ -70,48 +78,44 @@ export function ContactMethods() {
   const methods = [
     {
       id: "call",
-      badge: "FAST RESPONSE",
+      badge: "DIRECT CHANNEL",
       label: "Call Us",
       icon: "phone",
-      value: phone || "Phone number not configured",
-      copyValue: phone || "",
-      subtext: "Available Mon–Fri, 9am – 6pm",
+      value: phone,
+      copyValue: phone,
+      subtext: `${hours} · ${serviceArea}`,
       ctaLabel: "Call Now",
-      href: phone ? `tel:${phone.replace(/\s+/g, "")}` : undefined,
+      href: phoneHref,
       configured: Boolean(phone),
       featured: false,
       external: false,
     },
     {
       id: "email",
-      badge: "WITHIN 24 HOURS",
+      badge: "EMAIL",
       label: "Email Us",
       icon: "mail",
-      value: email || "Email not configured",
-      copyValue: email || "",
-      subtext: "For partnerships & general inquiries",
+      value: email,
+      copyValue: email,
+      subtext: "For enquiries and general questions",
       ctaLabel: "Send Email",
-      href: email ? `mailto:${email}` : undefined,
+      href: emailHref,
       configured: Boolean(email),
       featured: false,
       external: false,
     },
     {
       id: "whatsapp",
-      badge: "POPULAR",
+      badge: "WHATSAPP",
       label: "Chat on WhatsApp",
       icon: "message-circle",
-      value: whatsappNumber
-        ? `+${whatsappDigits}`
-        : "Quick practice queries",
-      copyValue: whatsappNumber ? `+${whatsappDigits}` : "",
-      subtext: "Fastest way to get in touch",
+      value: whatsappNumber,
+      copyValue: whatsappNumber,
+      subtext: "For quick questions about your digital presence",
       ctaLabel: "Start WhatsApp Chat",
-      href: whatsappDigits
-        ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-            "Hi Talkreach Media, I'd like to enquire about building my medical practice's digital presence."
-          )}`
-        : undefined,
+      href: `${whatsappHref}?text=${encodeURIComponent(
+        "Hi Talkreach Media, I'd like to enquire about building my medical practice's digital presence."
+      )}`,
       configured: Boolean(whatsappNumber),
       featured: true,
       external: true,
@@ -133,18 +137,18 @@ export function ContactMethods() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
           }`}
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-3.5 py-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#087B24]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#14313B]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-3.5 py-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-[#006D77]" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#0B2942]">
               Direct Channels
             </span>
           </div>
 
-          <h2 className="text-[clamp(1.75rem,3.2vw,2.35rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0B2239]">
+          <h2 className="text-[clamp(1.75rem,3.2vw,2.35rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0B2942]">
             {contactMethodsContent.heading}
           </h2>
 
-          <p className="mt-3 text-[15.5px] leading-[1.58] text-[#526173]">
+          <p className="mt-3 text-[15.5px] leading-[1.58] text-[#596B75]">
             Reach us through your preferred channel.
           </p>
         </div>
@@ -158,7 +162,7 @@ export function ContactMethods() {
             return (
               <div
                 key={method.id}
-                className={`group relative flex h-full flex-col items-center justify-between overflow-hidden rounded-[26px] border bg-white p-7 text-center shadow-[0_12px_36px_rgba(11,49,66,0.05)] transition-all duration-500 ease-out sm:p-8 ${
+                className={`group relative flex h-full flex-col items-center justify-between overflow-hidden rounded-[26px] border bg-white p-7 text-center shadow-[0_12px_36px_rgba(11,41,66,0.05)] transition-all duration-500 ease-out sm:p-8 ${
                   staggerDelays[index % staggerDelays.length]
                 } ${
                   isVisible
@@ -166,20 +170,20 @@ export function ContactMethods() {
                     : "translate-y-6 opacity-0"
                 } ${
                   method.configured
-                    ? "hover:-translate-y-1.5 hover:border-[#087B24]/45 hover:shadow-[0_20px_44px_rgba(11,49,66,0.09)]"
+                    ? "hover:-translate-y-1.5 hover:border-[#006D77]/45 hover:shadow-[0_20px_44px_rgba(11,41,66,0.09)]"
                     : "opacity-70"
                 } ${
                   method.featured
-                    ? "border-emerald-200/90 bg-gradient-to-b from-[#F7FBF9]/70 to-white"
-                    : "border-[#DFEAE6]"
+                    ? "border-brand-olive-light/90 bg-gradient-to-b from-[#F5F7F2]/70 to-white"
+                    : "border-[#DCE5E1]"
                 }`}
               >
                 {/* Top Curved Brand Accent Bar */}
                 <div
                   className={`absolute inset-x-0 top-0 h-1.5 transition-opacity duration-300 ${
                     method.featured
-                      ? "bg-gradient-to-r from-[#0B2239] via-[#087B24] to-emerald-400 opacity-100"
-                      : "bg-gradient-to-r from-[#005C5B] to-[#087B24] opacity-85 group-hover:opacity-100"
+                      ? "bg-gradient-to-r from-[#0B2942] via-[#006D77] to-brand-olive-light opacity-100"
+                      : "bg-gradient-to-r from-[#006D77] to-[#006D77] opacity-85 group-hover:opacity-100"
                   }`}
                 />
 
@@ -188,8 +192,8 @@ export function ContactMethods() {
                   <span
                     className={`inline-flex items-center rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] ${
                       method.featured
-                        ? "bg-[#086A22] text-white shadow-2xs"
-                        : "border border-[#DFEAE6] bg-[#EAF7EF] text-[#087B24]"
+                        ? "bg-[#006D77] text-white shadow-2xs"
+                        : "border border-[#DCE5E1] bg-[#F5F7F2] text-[#006D77]"
                     }`}
                   >
                     {method.badge}
@@ -197,13 +201,13 @@ export function ContactMethods() {
                 </div>
 
                 {/* Circular Icon Container */}
-                <div className="mb-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#DFEAE6] bg-[#EAF7EF] text-[#087B24] transition-all duration-300 group-hover:scale-105 group-hover:border-[#086A22] group-hover:bg-[#086A22] group-hover:text-white">
+                <div className="mb-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#DCE5E1] bg-[#F5F7F2] text-[#006D77] transition-all duration-300 group-hover:scale-105 group-hover:border-[#006D77] group-hover:bg-[#006D77] group-hover:text-white">
                   <Icon className="h-6 w-6 shrink-0" />
                 </div>
 
                 {/* Title, Primary Contact Value & Subtext */}
                 <div className="mb-6 flex-1">
-                  <h3 className="text-[18px] font-extrabold leading-[1.2] tracking-[-0.015em] text-[#0B2239]">
+                  <h3 className="text-[18px] font-extrabold leading-[1.2] tracking-[-0.015em] text-[#0B2942]">
                     {method.label}
                   </h3>
 
@@ -211,8 +215,8 @@ export function ContactMethods() {
                     <span
                       className={`break-all text-[14.5px] font-bold leading-[1.4] ${
                         method.configured
-                          ? "text-[#14313B]"
-                          : "italic text-[#8A97A5]"
+                          ? "text-[#0B2942]"
+                          : "italic text-[#596B75]"
                       }`}
                     >
                       {method.value}
@@ -226,10 +230,10 @@ export function ContactMethods() {
                         }
                         aria-label={`Copy ${method.label}`}
                         title={isCopied ? "Copied!" : "Copy to clipboard"}
-                        className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#61717C] transition-colors hover:bg-[#EAF7EF] hover:text-[#087B24]"
+                        className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#596B75] transition-colors hover:bg-[#F5F7F2] hover:text-[#006D77]"
                       >
                         {isCopied ? (
-                          <Check className="h-3.5 w-3.5 text-[#087B24]" />
+                          <Check className="h-3.5 w-3.5 text-[#006D77]" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
@@ -237,7 +241,7 @@ export function ContactMethods() {
                     )}
                   </div>
 
-                  <p className="mt-1.5 text-[13px] leading-[1.45] text-[#526173]">
+                  <p className="mt-1.5 text-[13px] leading-[1.45] text-[#596B75]">
                     {method.subtext}
                   </p>
                 </div>
@@ -253,8 +257,8 @@ export function ContactMethods() {
                       }
                       className={
                         method.featured
-                          ? "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#086A22] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_8px_18px_-4px_rgba(8,106,34,0.4)] transition-all duration-200 hover:bg-[#06531A] hover:shadow-[0_12px_24px_-4px_rgba(8,106,34,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086A22] focus-visible:ring-offset-2 sm:w-auto sm:px-6"
-                          : "inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-[14px] font-bold text-[#086A22] transition-all duration-200 hover:bg-[#EAF7EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086A22] focus-visible:ring-offset-2"
+                          ? "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#006D77] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_8px_18px_-4px_rgba(0,109,119,0.4)] transition-all duration-200 hover:bg-[#00565E] hover:shadow-[0_12px_24px_-4px_rgba(0,109,119,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006D77] focus-visible:ring-offset-2 sm:w-auto sm:px-6"
+                          : "inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-[14px] font-bold text-[#006D77] transition-all duration-200 hover:bg-[#F5F7F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006D77] focus-visible:ring-offset-2"
                       }
                     >
                       <span>{method.ctaLabel}</span>

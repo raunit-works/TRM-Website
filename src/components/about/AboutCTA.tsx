@@ -42,24 +42,24 @@ export function AboutCTA() {
   return (
     <section
       ref={ref}
-      className="relative isolate overflow-hidden bg-white py-10 sm:py-12 lg:py-16"
+      className="relative isolate overflow-hidden bg-white py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <div
-          className={`relative overflow-hidden rounded-[28px] border border-[#143B34] bg-gradient-to-br from-[#0B2234] via-[#0E2E2B] to-[#083B22] px-6 py-10 shadow-[0_24px_60px_-15px_rgba(11,34,52,0.28)] transition-all duration-700 ease-out sm:px-10 sm:py-12 lg:px-14 lg:py-14 ${
+          className={`relative overflow-hidden rounded-[28px] border border-[#0B2942] bg-gradient-to-br from-[#0B2942] via-[#071D30] to-[#00565E] px-6 py-10 shadow-[0_24px_60px_-15px_rgba(11,41,66,0.28)] transition-all duration-700 ease-out sm:px-10 sm:py-12 lg:px-14 lg:py-14 ${
             isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
           {/* Top Emerald Accent Highlight */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-80"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brand-olive-light to-transparent opacity-80"
           />
 
           {/* Subtle Radial Ambient Glows */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl"
+            className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-brand-olive/15 blur-3xl"
           />
           <div
             aria-hidden="true"
@@ -76,16 +76,16 @@ export function AboutCTA() {
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-12">
             {/* Left Column: Headline, Description, CTAs & Trust Signals */}
             <div className="text-center lg:text-left">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-950/60 px-3.5 py-1.5 backdrop-blur-xs">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-200">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-olive-light/25 bg-brand-navy-deep/60 px-3.5 py-1.5 backdrop-blur-xs">
+                <Sparkles className="h-3.5 w-3.5 text-brand-olive-light" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-olive-light">
                   Start Your Strategy Conversation
                 </span>
               </div>
 
               <h2 className="text-[clamp(1.75rem,3.2vw,2.65rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-white">
                 Let&apos;s Build Your Digital Presence,{" "}
-                <span className="text-emerald-300">Together.</span>
+                <span className="text-brand-olive-light">Together.</span>
               </h2>
 
               <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-slate-200/90 sm:text-[16px] lg:mx-0">
@@ -98,10 +98,10 @@ export function AboutCTA() {
               <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start">
                 <Link
                   href={reviewHref}
-                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#10B981] px-6 py-3.5 text-[14.5px] font-bold text-[#052016] shadow-[0_10px_25px_-5px_rgba(16,185,129,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_30px_-5px_rgba(16,185,129,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2234] sm:w-auto"
+                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#006D77] px-6 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_25px_-5px_rgba(0,109,119,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#00565E] hover:shadow-[0_14px_30px_-5px_rgba(0,109,119,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2942] sm:w-auto"
                 >
                   <CalendarCheck className="h-4 w-4 shrink-0" />
-                  <span>Request a Profile Review</span>
+                  <span>Request a Free Profile Review</span>
                   <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
 
@@ -116,68 +116,65 @@ export function AboutCTA() {
               {/* Trust Micro-Badges */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs font-medium text-slate-300 lg:justify-start">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                  Complimentary 1-on-1 Audit
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-olive-light" />
+                  Free Profile Review
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                  100% Ethics &amp; Compliance First
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-olive-light" />
+                  Doctor-Reviewed Content
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                  Zero Long-Term Lock-In
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-olive-light" />
+                  Custom Quotations
                 </span>
               </div>
             </div>
 
             {/* Right Column: Doctor Profile Audit Preview Card */}
             <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <div className="group relative rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-md transition-all duration-300 hover:border-emerald-300/35 hover:bg-white/[0.1] sm:p-6">
+              <div className="group relative rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-md transition-all duration-300 hover:border-brand-olive-light/35 hover:bg-white/[0.1] sm:p-6">
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-emerald-300 ring-1 ring-emerald-300/30">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-olive-light/20 text-brand-olive-light ring-1 ring-brand-olive-light/30">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                        What You Receive
+                      <p className="text-xs font-bold uppercase tracking-wider text-brand-olive-light">
+                        What We’ll Discuss
                       </p>
                       <p className="text-sm font-bold text-white">
-                        Practice Presence Blueprint
+                        Profile Review Conversation
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
-                    Free Audit
+                  <span className="rounded-full bg-brand-olive-light/20 px-2.5 py-1 text-[11px] font-bold text-brand-olive-light">
+                    Free Review
                   </span>
                 </div>
 
                 <ul className="mt-4 space-y-3 text-[13.5px] text-slate-200">
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-[11px] font-bold text-emerald-300">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-olive-light/20 text-[11px] font-bold text-brand-olive-light">
                       1
                     </span>
                     <span>
-                      Profile positioning &amp; patient trust gap analysis across
-                      your active channels
+                      Your current profile positioning and clarity
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-[11px] font-bold text-emerald-300">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-olive-light/20 text-[11px] font-bold text-brand-olive-light">
                       2
                     </span>
                     <span>
-                      Specialty-specific content pillars designed around ethical
-                      medical communication
+                      Specialty topics you may want to cover
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-[11px] font-bold text-emerald-300">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-olive-light/20 text-[11px] font-bold text-brand-olive-light">
                       3
                     </span>
                     <span>
-                      Low-time-commitment execution roadmap tailored to your
-                      clinic schedule
+                      A realistic next-step plan for your available time
                     </span>
                   </li>
                 </ul>

@@ -109,12 +109,12 @@ export function ProcessTimeline() {
                     ">
                       {milestone.week}
                     </p>
-                    <h4 className="
+                    <h3 className="
                       mt-1 text-[17px] font-bold
                       tracking-[-0.01em] text-navy
                     ">
                       {milestone.label}
-                    </h4>
+                    </h3>
                     <p className="
                       mt-2 text-[14px] leading-[1.5]
                       text-body-text

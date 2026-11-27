@@ -1,16 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck, Users, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ShieldCheck, Users, ArrowRight, CheckCircle2, Sparkles, Layers3 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/data/site";
 
 const trustPillars = [
   {
     id: "systematic",
     icon: ShieldCheck,
     title: "Professional & Systematic",
-    subtitle: "HIPAA-mindful, ethical clinical positioning",
+    subtitle: "Careful, respectful clinical communication",
   },
   {
     id: "collaborative",
@@ -24,7 +24,7 @@ export function ProcessHero() {
   return (
     <section
       id="process-hero"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F4FBF8] via-white to-white py-12 sm:py-16 lg:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F5F7F2] via-white to-white py-12 sm:py-16 lg:py-24"
     >
       {/* Subtle Decorative Ambient Glows */}
       <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-mint/40 blur-3xl" />
@@ -69,7 +69,7 @@ export function ProcessHero() {
                       <p className="text-[13.5px] font-bold leading-snug text-navy">
                         {pillar.title}
                       </p>
-                      <p className="mt-0.5 text-[12px] leading-normal text-body-text/80">
+                      <p className="mt-0.5 text-[12px] leading-normal text-body-text">
                         {pillar.subtitle}
                       </p>
                     </div>
@@ -80,11 +80,11 @@ export function ProcessHero() {
 
             {/* Action Buttons */}
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#14532D] px-6 py-3.5 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0F4223] hover:shadow-md active:scale-[0.99]"
-              >
-                <span>Request a Profile Review</span>
+                <Link
+                  href={siteConfig.cta.reviewHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#006D77] px-6 py-3.5 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#00565E] hover:shadow-md active:scale-[0.99]"
+                >
+                  <span>{siteConfig.cta.label}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
@@ -102,14 +102,9 @@ export function ProcessHero() {
             {/* Soft Backplate Frame */}
             <div className="relative mx-auto max-w-[580px] lg:max-w-none">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] sm:rounded-[28px] border border-line-border bg-mint/40 shadow-soft">
-                <Image
-                  src="/images/doctor-clinical-workspace.jpg"
-                  alt="Doctor in a modern clinical workspace"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 580px"
-                  className="object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
-                />
+                <div className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(135deg,#E8EDDA_0%,#798C35_55%,#E8EDDA_100%)] text-[#006D77]/55 transition-transform duration-500 hover:scale-[1.02]">
+                  <Layers3 aria-hidden="true" className="h-32 w-32" strokeWidth={1.1} />
+                </div>
                 {/* Subtle bottom gradient for badge legibility */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy/25 to-transparent" />
               </div>
@@ -125,7 +120,7 @@ export function ProcessHero() {
                       Doctor-Approved Workflow
                     </p>
                     <p className="text-[12px] text-body-text">
-                      Minimal time commitment · 100% editorial sign-off
+                      Short review calls · Doctor checkpoints
                     </p>
                   </div>
                 </div>

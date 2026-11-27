@@ -174,9 +174,9 @@ function PlatformsStrip() {
     <div
       className="
         relative z-10 mx-auto mt-4 max-w-[1340px]
-        rounded-[22px] border border-[#C7E4C8]/70
+        rounded-card border border-brand-soft/60
         bg-white px-4 py-4
-        shadow-[0_10px_30px_rgba(27,86,42,0.04)]
+        shadow-card
         sm:px-5 sm:py-4
         lg:mt-5 lg:rounded-full lg:px-6 lg:py-3
       "
@@ -193,21 +193,21 @@ function PlatformsStrip() {
             flex items-center justify-center gap-2.5
             text-center
             lg:justify-start lg:border-r
-            lg:border-[#9FB8A8]
+            lg:border-border
             lg:pr-4 lg:text-left
           "
         >
           <span
             aria-hidden="true"
-            className="text-[24px] text-[#236F29]"
+            className="text-[24px] text-secondary"
           >
             ❧
           </span>
 
           <h3
             className="
-              text-[15px] font-extrabold
-              leading-tight text-[#071B2F]
+              text-[15px] font-semibold
+              leading-tight text-primary
               sm:text-[16px] lg:text-[17px]
             "
           >
@@ -229,7 +229,7 @@ function PlatformsStrip() {
               className="
                 flex min-w-0 items-center
                 justify-center gap-1.5
-                border-[#B6D5C4]
+                border-border
                 min-[390px]:border-l
                 min-[390px]:first:border-l-0
                 sm:gap-2
@@ -239,8 +239,8 @@ function PlatformsStrip() {
 
               <span
                 className="
-                  text-[11px] font-bold
-                  text-[#091C2E]
+                  text-[11px] font-semibold
+                  text-primary
                   min-[390px]:text-[10.5px]
                   sm:text-[13px]
                   xl:text-[16px]
@@ -267,9 +267,9 @@ export function TrustSection() {
       aria-labelledby="trust-title"
       className="
         relative isolate overflow-hidden
-        bg-white py-9
-        text-[#071B2F]
-        sm:py-10 lg:py-10
+        bg-white py-12
+        text-primary
+        sm:py-14 lg:py-14
       "
     >
       <div
@@ -295,13 +295,13 @@ export function TrustSection() {
             <div
               className="
                 flex items-center justify-center
-                gap-2.5 text-[#084F20]
+                gap-2.5 text-secondary
                 lg:justify-start
               "
             >
               <span
                 aria-hidden="true"
-                className="hidden h-px w-6 bg-[#084F20] sm:block"
+                  className="hidden h-px w-6 bg-secondary sm:block"
               />
 
               <ShieldPlus
@@ -312,8 +312,8 @@ export function TrustSection() {
 
               <span
                 className="
-                  text-[11px] font-extrabold
-                  uppercase tracking-[.19em]
+                  text-[11px] font-semibold
+                  uppercase tracking-[.18em]
                   sm:text-xs 2xl:text-sm
                 "
               >
@@ -322,7 +322,7 @@ export function TrustSection() {
 
               <span
                 aria-hidden="true"
-                className="hidden h-px w-6 bg-[#084F20] sm:block"
+                  className="hidden h-px w-6 bg-secondary sm:block"
               />
             </div>
 
@@ -330,15 +330,15 @@ export function TrustSection() {
             <h2
               id="trust-title"
               className="
-                mt-3.5 font-serif
-                text-[clamp(1.8rem,2.9vw,2.55rem)]
+                mt-3.5                 font-display
+                text-[clamp(1.75rem,2.9vw,2.45rem)]
                 font-bold leading-[1.05]
                 tracking-[-.04em]
                 2xl:text-[clamp(2.25rem,2.9vw,2.85rem)]
               "
             >
               Built on Trust,
-              <span className="mt-1 block text-[#07581F]">
+                <span className="mt-1 block text-secondary">
                 Always in Your{" "}
                 <span className="relative inline-block whitespace-nowrap">
                   Control.
@@ -354,7 +354,7 @@ export function TrustSection() {
                     <path
                       d="M3 11 Q82 -3 168 10"
                       fill="none"
-                      stroke="#07581F"
+                      stroke="#006D77"
                       strokeWidth="4"
                       strokeLinecap="round"
                     />
@@ -366,8 +366,8 @@ export function TrustSection() {
             <p
               className="
                 mx-auto mt-3.5 max-w-[520px]
-                text-[14px] leading-[1.55]
-                text-[#243A4D]
+                text-[14px] leading-[1.7]
+                text-text-secondary
                 sm:text-[15px]
                 lg:mx-0 xl:text-[16px]
               "
@@ -388,20 +388,20 @@ export function TrustSection() {
                   key={item.id}
                   className="
                     flex min-h-[148px] min-w-0 flex-col gap-1.5
-                    rounded-[18px] border border-[#E4EBE5]
+                    rounded-card border border-border
                     bg-white px-3.5 py-3
-                    shadow-[0_6px_18px_rgba(24,65,34,0.05)]
+                    shadow-card
                     sm:min-h-[112px] sm:flex-row sm:items-center sm:gap-3.5
-                    sm:rounded-[20px] sm:px-4 sm:py-3
+                    sm:px-4 sm:py-3
                   "
                 >
                   <span
                     className="
                       flex h-10 w-10 shrink-0
                       items-center justify-center
-                      rounded-[12px] bg-[#EFF8EC]
-                      text-[#075C25]
-                      sm:h-[54px] sm:w-[54px] sm:rounded-[14px]
+                      rounded-xl bg-brand-background
+                      text-secondary
+                      sm:h-[54px] sm:w-[54px] sm:rounded-card
                     "
                   >
                     <Icon
@@ -416,17 +416,17 @@ export function TrustSection() {
                     aria-hidden="true"
                     className="
                       hidden h-[52px] w-px shrink-0
-                      bg-[#A2BCC0] sm:block
+                      bg-border sm:block
                     "
                   />
 
                   <div className="min-w-0">
                     <h3
                       className="
-                        text-[14px] font-extrabold
+                        text-[14px] font-semibold
                         leading-[1.15]
                         tracking-[-.025em]
-                        text-[#081B34]
+                        text-primary
                         sm:text-[16px]
                         2xl:text-[18px]
                       "
@@ -437,8 +437,8 @@ export function TrustSection() {
                     <p
                       className="
                         mt-1 text-[12px]
-                        leading-[1.4]
-                        text-[#152638]
+                        leading-[1.5]
+                        text-text-secondary
                         sm:text-[13.5px]
                         2xl:text-[15px]
                       "

@@ -14,10 +14,8 @@ export type HeaderSocialLink = {
 export const headerPhone = siteConfig.contact.phone.trim();
 export const headerEmail = siteConfig.contact.email.trim();
 
-export const headerPhoneHref = headerPhone
-  ? `tel:${headerPhone.replace(/[^\d+]/g, "")}`
-  : "";
-export const headerEmailHref = headerEmail ? `mailto:${headerEmail}` : "";
+export const headerPhoneHref = siteConfig.contact.phoneHref;
+export const headerEmailHref = siteConfig.contact.emailHref;
 
 const socialCandidates: HeaderSocialLink[] = [
   {

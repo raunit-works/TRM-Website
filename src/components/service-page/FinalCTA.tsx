@@ -16,7 +16,7 @@ export function FinalCTA() {
     <section
       id="final-cta"
       aria-labelledby="final-cta-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#06181A] via-svc-navy to-[#08242B] py-14 text-white sm:py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-gradient-to-br from-[#071D30] via-svc-navy to-[#071D30] py-14 text-white sm:py-16 lg:py-20"
     >
       {/* Top Luminous Brand Rim */}
       <div
@@ -69,7 +69,7 @@ export function FinalCTA() {
               className="h-3.5 w-3.5 text-svc-green-healthcare"
               strokeWidth={2.2}
             />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-200">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-olive-light">
               Clinical review built in
             </span>
           </div>
@@ -94,9 +94,9 @@ export function FinalCTA() {
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
             <Link
               href="/contact#enquiry"
-              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-svc-green-healthcare px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_14px_30px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0eaa75] hover:shadow-[0_18px_36px_rgba(16,185,129,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-4 focus-visible:ring-offset-svc-navy sm:w-auto sm:text-[15px]"
+              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-svc-green-healthcare px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_14px_30px_rgba(0,109,119,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#00565E] hover:shadow-[0_18px_36px_rgba(0,109,119,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare focus-visible:ring-offset-4 focus-visible:ring-offset-svc-navy sm:w-auto sm:text-[15px]"
             >
-              <span>Request a Profile Review</span>
+              <span>Request a Free Profile Review</span>
               <ArrowRight
                 aria-hidden="true"
                 className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"

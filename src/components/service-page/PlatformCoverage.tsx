@@ -53,12 +53,12 @@ export function PlatformCoverage() {
         {/* Top 2-Column Editorial Header */}
         <div className="mb-10 grid gap-6 sm:mb-12 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-16">
           <ScrollReveal staggerDelay={40}>
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-3.5 py-1.5">
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-3.5 py-1.5">
               <Sparkles
                 aria-hidden="true"
                 className="h-3.5 w-3.5 text-svc-green-healthcare"
               />
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#14313B]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B2942]">
                 Platform coverage
               </p>
             </div>
@@ -68,7 +68,7 @@ export function PlatformCoverage() {
               className="max-w-[18ch] text-[clamp(2rem,4.4vw,3.2rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-svc-navy"
             >
               The right approach for{" "}
-              <span className="text-[#087B24]">every platform</span>
+              <span className="text-[#006D77]">every platform</span>
             </h2>
           </ScrollReveal>
 
@@ -92,8 +92,8 @@ export function PlatformCoverage() {
 
             const iconBadgeClasses =
               index % 2 === 0
-                ? "border-[#DFEAE6] bg-[#EAF7EF] text-[#087B24] group-hover:border-[#086A22] group-hover:bg-[#086A22] group-hover:text-white"
-                : "border-svc-teal-blue/20 bg-svc-teal-blue/10 text-svc-teal-blue group-hover:border-svc-teal-blue group-hover:bg-svc-teal-blue group-hover:text-white";
+                ? "border-[#DCE5E1] bg-[#F5F7F2] text-[#006D77] group-hover:border-[#006D77] group-hover:bg-[#006D77] group-hover:text-white"
+                : "border-svc-teal-blue/20 bg-svc-teal-blue/10 text-svc-green-healthcare group-hover:border-svc-teal-blue group-hover:bg-svc-teal-blue group-hover:text-white";
 
             return (
               <ScrollReveal
@@ -105,8 +105,8 @@ export function PlatformCoverage() {
                   onClick={() => togglePlatform(platform.id)}
                   className={`group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border bg-white p-6 transition-all duration-300 ease-out sm:p-7 ${
                     isSelected
-                      ? "-translate-y-1 border-svc-green-healthcare/50 shadow-[0_20px_44px_rgba(11,49,66,0.09)] ring-2 ring-svc-green-healthcare/15"
-                      : "border-[#DFEAE6] shadow-[0_10px_30px_rgba(15,23,42,0.04)] hover:-translate-y-1 hover:border-svc-green-healthcare/35 hover:shadow-[0_20px_44px_rgba(15,23,42,0.08)]"
+                      ? "-translate-y-1 border-svc-green-healthcare/50 shadow-[0_20px_44px_rgba(11,41,66,0.09)] ring-2 ring-svc-green-healthcare/15"
+                      : "border-[#DCE5E1] shadow-[0_10px_30px_rgba(15,23,42,0.04)] hover:-translate-y-1 hover:border-svc-green-healthcare/35 hover:shadow-[0_20px_44px_rgba(15,23,42,0.08)]"
                   }`}
                 >
                   {/* Top Dark-Teal to Emerald Accent Rim */}
@@ -132,16 +132,16 @@ export function PlatformCoverage() {
                         />
                       </span>
 
-                      <h3 className="text-[18px] font-extrabold leading-[1.25] tracking-[-0.02em] text-svc-navy transition-colors duration-200 group-hover:text-[#086A22] sm:text-[19.5px]">
+                      <h3 className="text-[18px] font-extrabold leading-[1.25] tracking-[-0.02em] text-svc-navy transition-colors duration-200 group-hover:text-[#006D77] sm:text-[19.5px]">
                         {platform.name}
                       </h3>
 
                       <div
                         aria-hidden="true"
-                        className="hidden h-px flex-1 border-t border-dashed border-[#DFEAE6] sm:block"
+                        className="hidden h-px flex-1 border-t border-dashed border-[#DCE5E1] sm:block"
                       />
 
-                      <span className="ml-auto shrink-0 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#087B24] transition-colors duration-200 group-hover:bg-[#086A22] group-hover:text-white sm:ml-0">
+                      <span className="ml-auto shrink-0 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#006D77] transition-colors duration-200 group-hover:bg-[#006D77] group-hover:text-white sm:ml-0">
                         {channelBadge}
                       </span>
                     </div>
@@ -153,7 +153,7 @@ export function PlatformCoverage() {
 
                     {/* Content Formats Pill Selector */}
                     <div className="mt-5">
-                      <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#14313B]/65">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#596B75]">
                         Content formats
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -178,8 +178,8 @@ export function PlatformCoverage() {
                               aria-pressed={isFormatHighlighted}
                               className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-svc-green-healthcare ${
                                 isFormatHighlighted
-                                  ? "border-[#086A22] bg-[#086A22] text-white shadow-2xs"
-                                  : "border-[#DFEAE6] bg-[#EAF7EF]/75 text-[#14313B] hover:border-[#087B24]/40 hover:bg-[#EAF7EF]"
+                                  ? "border-[#006D77] bg-[#006D77] text-white shadow-2xs"
+                                  : "border-[#DCE5E1] bg-[#F5F7F2]/75 text-[#0B2942] hover:border-[#006D77]/40 hover:bg-[#F5F7F2]"
                               }`}
                             >
                               {format}
@@ -192,7 +192,7 @@ export function PlatformCoverage() {
 
                   {/* Communication Strategy Footer */}
                   <div className="mt-5 border-t border-slate-100 pt-4">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#14313B]/65">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#596B75]">
                       Communication strategy
                     </p>
                     <p className="mt-1.5 text-[13.5px] leading-[1.6] text-svc-navy/70">
@@ -207,9 +207,9 @@ export function PlatformCoverage() {
 
         {/* Bottom Governance Note + Action Link */}
         <ScrollReveal className="mt-8 sm:mt-10" staggerDelay={160}>
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#DFEAE6] bg-[#F7FBF9] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#DCE5E1] bg-[#F5F7F2] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EAF7EF] text-[#087B24]">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5F7F2] text-[#006D77]">
                 <ShieldCheck className="h-4 w-4" strokeWidth={2.1} />
               </span>
               <p className="text-[13px] leading-[1.6] text-svc-navy/75 sm:text-[13.5px]">
@@ -222,7 +222,7 @@ export function PlatformCoverage() {
 
             <Link
               href="/contact#enquiry"
-              className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#086A22] px-4 py-2 text-[12.5px] font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#06531A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086A22] focus-visible:ring-offset-2"
+              className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#006D77] px-4 py-2 text-[12.5px] font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#00565E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006D77] focus-visible:ring-offset-2"
             >
               <span>Discuss Channel Mix</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

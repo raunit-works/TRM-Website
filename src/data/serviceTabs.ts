@@ -1,12 +1,4 @@
-/**
- * Content for the interactive services section only.
- * Kept separate from `services.ts` to avoid changing other service cards/pages.
- */
-export type ServiceTabId =
-  | "profile"
-  | "reels"
-  | "strategy"
-  | "consultation";
+export type ServiceTabId = "profile" | "reels" | "strategy" | "consultation";
 
 export type ServiceTab = {
   id: ServiceTabId;
@@ -19,59 +11,59 @@ export type ServiceTab = {
 
 export const serviceTabs: readonly ServiceTab[] = [
   {
+    id: "strategy",
+    title: "Personal Branding & Strategy",
+    summary:
+      "Define how your expertise is presented online through clear positioning, messaging and practical content themes.",
+    highlights: [
+      "Review your specialty, audience and current digital presence.",
+      "Create a positioning statement and messaging framework.",
+      "Develop three to five content pillars for your practice.",
+      "Recommend platforms based on your goals and available time.",
+    ],
+    ctaLabel: "Discuss Positioning",
+    ctaHref: "/contact?service=personal-branding-strategy&source=services_page#enquiry",
+  },
+  {
     id: "profile",
     title: "Profile Management",
     summary:
-      "Build and maintain a clear, credible and consistent professional presence across the platforms that matter to your practice.",
+      "Keep your professional profiles accurate, consistent and easy for patients and peers to understand, with social channels managed alongside them.",
     highlights: [
-      "Organise professional profiles, bios, highlights and contact information.",
-      "Keep your specialty, services and practice details accurate and up to date.",
-      "Coordinate approved posts and profile updates across relevant platforms.",
-      "Review profile activity and the quality of enquiries over time.",
+      "Organise profile bios, highlights and contact information.",
+      "Keep specialty, services and practice details up to date.",
+      "Coordinate approved posts and profile updates.",
+      "Cover Social Media Management & Analytics with scheduling, engagement checks and basic reporting.",
     ],
     ctaLabel: "Discuss Profile Management",
-    ctaHref: "#contact",
-  },
-  {
-    id: "reels",
-    title: "Reels & Content Creation",
-    summary:
-      "Turn doctor-approved expertise into clear educational videos, reels and supporting content with a reliable production workflow.",
-    highlights: [
-      "Develop specialty-relevant topics, scripts and clear messaging.",
-      "Plan shoots and coordinate recording with your available time.",
-      "Edit reels with readable captions, covers and consistent branding.",
-      "Share drafts for clinical review and approval before publishing.",
-    ],
-    ctaLabel: "Discuss Video Production",
-    ctaHref: "#contact",
-  },
-  {
-    id: "strategy",
-    title: "Content Strategy",
-    summary:
-      "Create a practical content roadmap grounded in your specialty, patient questions and professional communication goals.",
-    highlights: [
-      "Review your current profile, audience needs and communication gaps.",
-      "Develop topic pillars, FAQs and a clear content calendar.",
-      "Plan the right mix of educational videos, carousels and updates.",
-      "Use relevant performance signals to improve future content.",
-    ],
-    ctaLabel: "Plan My Content Strategy",
-    ctaHref: "#contact",
+    ctaHref: "/contact?service=profile-management&source=services_page#enquiry",
   },
   {
     id: "consultation",
-    title: "Consultation & Training",
+    title: "Medical Content & Scripting",
     summary:
-      "Get focused, practical guidance on presenting your expertise online and creating a manageable content routine.",
+      "Prepare specialty-aware topics, scripts and captions for your clinical review before production or publication.",
     highlights: [
-      "Review your professional positioning and digital profile together.",
-      "Learn how to explain medical topics clearly and confidently on camera.",
-      "Understand content approvals, workflows and account responsibilities.",
-      "Leave with actionable priorities and a realistic next-step plan.",
+      "Develop topics from patient FAQs and specialty priorities.",
+      "Draft clear scripts with careful, non-promissory language.",
+      "Prepare captions and on-screen text for review.",
+      "Highlight claims that need your confirmation.",
     ],
-    ctaLabel: "Request a Consultation",
-    ctaHref: "#contact",
+    ctaLabel: "Discuss Content Support",
+    ctaHref: "/contact?service=medical-content-scripting&source=services_page#enquiry",
+  },
+  {
+    id: "reels",
+    title: "Video Production & Design",
+    summary:
+      "Turn approved expertise into platform-ready reels, videos and supporting visuals with a clear production workflow.",
+    highlights: [
+      "Plan shoots and coordinate recording around available time.",
+      "Edit reels with readable captions, covers and branding.",
+      "Design carousels and statics for educational content.",
+      "Share drafts for clinical review and approval before publishing.",
+    ],
+    ctaLabel: "Discuss Video Production",
+    ctaHref: "/contact?service=video-production-design&source=services_page#enquiry",
   },
 ] as const;

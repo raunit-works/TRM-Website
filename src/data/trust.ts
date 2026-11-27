@@ -16,7 +16,7 @@ export const trustItems: TrustItem[] = [
   {
     id: 'confidentiality',
     title: 'Confidential & Professional',
-    description: 'Sensitive information is handled with discretion and a careful, professional process from planning onward.',
+    description: 'Please avoid sharing patient-identifiable or confidential medical information in enquiries and drafts.',
     icon: 'confidentiality',
   },
   {

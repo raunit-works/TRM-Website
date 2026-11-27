@@ -72,7 +72,7 @@ export function ProcessSteps() {
             Our <span className="text-teal">5-Step</span> Process
           </h2>
           
-          <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-body-text/80 max-w-xl mx-auto">
+          <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-body-text max-w-xl mx-auto">
             From understanding your goals to creating a consistent, professional digital presence.
           </p>
         </div>
@@ -100,7 +100,7 @@ export function ProcessSteps() {
                       <Icon className="h-5 w-5" />
                     </div>
                     {/* Visual 01-05 ID Badge */}
-                    <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-body-text/60 group-hover:bg-teal-light group-hover:text-teal">
+                    <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-body-text group-hover:bg-teal-light group-hover:text-teal">
                       {step.stepNumber}
                     </span>
                   </div>

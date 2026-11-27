@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import { siteConfig } from "@/data/site";
 import {
   ArrowRight,
   ChartNoAxesCombined,
@@ -19,32 +19,32 @@ type ProcessStep = {
 
 const steps: readonly ProcessStep[] = [
   {
-    title: "Discover",
-    description: "Understand & align goals.",
+    title: "Discovery & Audit",
+    description: "Review your profile and goals.",
     Icon: Search,
     desktopPosition: "xl:left-[1%] xl:top-[39%]",
   },
   {
-    title: "Strategy",
+    title: "Strategy & Positioning",
     description: "Plan the right approach.",
     Icon: Target,
     desktopPosition: "xl:left-[20%] xl:top-[28%]",
   },
   {
-    title: "Create",
-    description: "Produce meaningful content.",
+    title: "Content & Production",
+    description: "Produce doctor-reviewed content.",
     Icon: Video,
     desktopPosition: "xl:left-[40%] xl:top-[18%]",
   },
   {
-    title: "Publish",
-    description: "Share consistently & professionally.",
+    title: "Review & Publishing",
+    description: "Approve, then share consistently.",
     Icon: Layers3,
     desktopPosition: "xl:left-[60%] xl:top-[10%]",
   },
   {
-    title: "Measure & Grow",
-    description: "Track results & improve.",
+    title: "Performance & Improvement",
+    description: "Use available signals to improve.",
     Icon: ChartNoAxesCombined,
     desktopPosition: "xl:left-[79%] xl:top-0",
   },
@@ -70,11 +70,11 @@ function ProcessCard({ step }: { step: ProcessStep }) {
       {/* Mobile timeline node */}
       <span
         aria-hidden="true"
-        className="absolute -left-[48px] top-1/2 z-20 h-6 w-6 -translate-y-1/2 rounded-full border-[5px] border-[#218E1F] bg-white xl:hidden"
+        className="absolute -left-[48px] top-1/2 z-20 h-6 w-6 -translate-y-1/2 rounded-full border-[5px] border-secondary bg-white xl:hidden"
       />
 
       {/* Icon */}
-      <span className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-[19px] bg-[#F0FAF1] text-[#239E13] sm:h-[72px] sm:w-[72px] xl:h-auto xl:w-auto xl:bg-transparent">
+      <span className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-card bg-brand-background text-secondary sm:h-[72px] sm:w-[72px] xl:h-auto xl:w-auto xl:bg-transparent">
         <Icon
           aria-hidden="true"
           className="h-10 w-10 sm:h-11 sm:w-11"
@@ -84,11 +84,11 @@ function ProcessCard({ step }: { step: ProcessStep }) {
 
       {/* Text */}
       <div className="min-w-0">
-        <h3 className="text-[21px] font-extrabold leading-[1.13] tracking-[-0.035em] text-[#071B2F] sm:text-[23px] xl:text-[19px] 2xl:text-[21px]">
+        <h3 className="text-[20px] font-bold leading-[1.18] tracking-[-0.03em] text-primary sm:text-[22px] xl:text-[19px] 2xl:text-[21px]">
           {step.title}
         </h3>
 
-        <p className="mt-1.5 text-[15px] leading-[1.36] text-[#14273B] sm:text-[17px] xl:mt-2 xl:text-[14px] 2xl:text-[15px]">
+        <p className="mt-1.5 text-[15px] leading-[1.45] text-text-secondary sm:text-[16px] xl:mt-2 xl:text-[14px] 2xl:text-[15px]">
           {step.description}
         </p>
       </div>
@@ -117,7 +117,7 @@ function DesktopJourneyLine() {
       <path
         d="M -30 480 C 45 427 52 402 110 398 S 245 404 315 340 S 455 338 535 286 S 650 293 755 242 S 885 249 960 195 S 1046 177 1130 105"
         fill="none"
-        stroke="#238C20"
+        stroke="#006D77"
         strokeWidth="3"
         strokeLinecap="round"
         strokeDasharray="6 11"
@@ -131,7 +131,7 @@ function DesktopJourneyLine() {
           cy={cy}
           r="13"
           fill="white"
-          stroke="#238C20"
+          stroke="#006D77"
           strokeWidth="6"
           vectorEffect="non-scaling-stroke"
         />
@@ -153,7 +153,7 @@ function MobileJourneyLine() {
       <path
         d="M 32 58 C -2 99 65 142 32 194 S 2 277 32 330 S 65 412 32 466 S -2 550 32 602"
         fill="none"
-        stroke="#238C20"
+        stroke="#006D77"
         strokeWidth="3"
         strokeLinecap="round"
         strokeDasharray="6 10"
@@ -177,13 +177,13 @@ function PeakFlag({ mobile = false }: { mobile?: boolean }) {
     >
       <path
         d="M10 7 V76"
-        stroke="#0A2C2F"
+        stroke="#0B2942"
         strokeWidth="4"
         strokeLinecap="round"
       />
       <path
         d="M12 8 C23 1 35 12 48 8 L43 24 C30 21 24 31 12 26 Z"
-        fill="#168A12"
+        fill="#006D77"
       />
     </svg>
   );
@@ -210,8 +210,8 @@ function MountainLandscape() {
             x2="0"
             y2="1"
           >
-            <stop offset="0" stopColor="#A4DBB8" />
-            <stop offset="1" stopColor="#E3F6E9" />
+            <stop offset="0" stopColor="#E8EDDA" />
+            <stop offset="1" stopColor="#F5F7F2" />
           </linearGradient>
 
           <linearGradient
@@ -221,14 +221,14 @@ function MountainLandscape() {
             x2="1"
             y2="1"
           >
-            <stop offset="0" stopColor="#73C7AB" />
-            <stop offset="1" stopColor="#C5ECD5" />
+            <stop offset="0" stopColor="#798C35" />
+            <stop offset="1" stopColor="#E8EDDA" />
           </linearGradient>
         </defs>
 
         <path
           d="M0 305 C140 265 230 365 350 300 S500 215 650 263 S830 195 963 241 S1200 273 1325 153 S1500 205 1600 160 L1600 500 L0 500 Z"
-          fill="#EDF9F4"
+          fill="#F5F7F2"
         />
 
         <path
@@ -239,7 +239,7 @@ function MountainLandscape() {
 
         <path
           d="M0 469 C142 391 224 507 390 445 S585 365 745 452 S1030 483 1140 410 S1330 347 1600 385 L1600 500 L0 500 Z"
-          fill="#A4DABE"
+          fill="#798C35"
           opacity="0.6"
         />
 
@@ -251,19 +251,19 @@ function MountainLandscape() {
 
         <path
           d="M1470 118 L1600 330 L1600 500 L1420 500 Z"
-          fill="#67BFA4"
+          fill="#006D77"
           opacity="0.66"
         />
 
         <path
           d="M1470 118 L1290 395 L1395 355 Z"
-          fill="#C4EDDA"
+          fill="#E8EDDA"
           opacity="0.75"
         />
 
         <path
           d="M0 490 C160 442 290 507 410 480 S730 455 870 488 S1165 458 1315 480 S1470 493 1600 460 L1600 500 L0 500 Z"
-          fill="#E7F7EC"
+          fill="#F5F7F2"
           opacity="0.58"
         />
       </svg>
@@ -283,14 +283,14 @@ function MountainLandscape() {
             x2="1"
             y2="1"
           >
-            <stop offset="0" stopColor="#CEEDDB" />
-            <stop offset="1" stopColor="#7DCBAD" />
+            <stop offset="0" stopColor="#E8EDDA" />
+            <stop offset="1" stopColor="#798C35" />
           </linearGradient>
         </defs>
 
         <path
           d="M0 155 Q 90 88 175 163 T345 151 T600 135 L600 300 L0 300 Z"
-          fill="#F0FAF4"
+          fill="#F5F7F2"
         />
 
         <path
@@ -300,19 +300,19 @@ function MountainLandscape() {
 
         <path
           d="M0 276 C 128 219 171 316 280 267 S390 265 505 85 L600 240 L600 300 L0 300 Z"
-          fill="#8BCDB2"
+          fill="#798C35"
           opacity="0.45"
         />
 
         <path
           d="M505 85 L600 239 L600 300 L490 300 Z"
-          fill="#5CB69A"
+          fill="#006D77"
           opacity="0.55"
         />
 
         <path
           d="M505 85 L418 264 L466 235 Z"
-          fill="#D4F1E1"
+          fill="#E8EDDA"
           opacity="0.75"
         />
       </svg>
@@ -328,16 +328,16 @@ export function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative isolate overflow-hidden bg-white text-[#071B2F]"
+      className="relative isolate overflow-hidden bg-white text-primary"
     >
       <MountainLandscape />
 
       <div
         className="
           relative z-10 mx-auto max-w-[1900px]
-          px-5 pb-[180px] pt-14
-          sm:px-8 sm:pb-[200px] sm:pt-16
-          xl:grid xl:min-h-[660px]
+          px-5 pb-[120px] pt-10
+          sm:px-8 sm:pb-[140px] sm:pt-12
+          xl:grid xl:min-h-[560px]
           xl:grid-cols-[34%_66%]
           xl:gap-0 xl:px-12 xl:pb-10 xl:pt-8
         "
@@ -349,7 +349,7 @@ export function ProcessSection() {
             xl:mx-0 xl:max-w-[530px] xl:pt-14 xl:text-left
           "
         >
-          <p className="text-[13px] font-extrabold uppercase tracking-[0.23em] text-[#1C7B23] sm:text-[16px]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-secondary sm:text-[16px]">
             Our Process
           </p>
 
@@ -357,21 +357,21 @@ export function ProcessSection() {
             id="process-heading"
             className="
               mt-5 text-[clamp(2.35rem,6vw,4.2rem)]
-              font-extrabold leading-[1.04]
-              tracking-[-0.055em]
+              font-bold leading-[1.08]
+              tracking-[-0.045em]
               xl:text-[clamp(2.65rem,3.4vw,4.35rem)]
             "
           >
-            How We Worked
+            How We Work
             <span className="block">
-              With <span className="text-[#207F17]">Doctors</span>
+                With <span className="text-secondary">Doctors</span>
             </span>
           </h2>
 
           <p
             className="
               mx-auto mt-6 max-w-[590px]
-              text-[16px] leading-[1.65] text-[#263A4A]
+              text-[16px] leading-[1.7] text-text-secondary
               sm:text-[19px]
               xl:mx-0 xl:mt-7 xl:text-[19px]
             "
@@ -381,19 +381,19 @@ export function ProcessSection() {
           </p>
 
           <Link
-            href="#contact"
+            href={siteConfig.cta.reviewHref}
             className="
               mt-7 inline-flex min-h-[50px]
               items-center justify-center gap-3
-              rounded-full bg-[#0E7813]
+              rounded-full bg-secondary
               px-7 py-3 text-[16px]
-              font-bold text-white
-              shadow-[0_8px_20px_rgba(13,95,28,0.13)]
-              transition-colors hover:bg-[#07590D]
-              focus-visible:outline
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-[#0E7813]
+              font-semibold text-white
+              shadow-[0_8px_20px_rgba(0,109,119,0.25)]
+              transition-colors duration-fast hover:bg-secondary-hover
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-secondary
+              focus-visible:ring-offset-2
               sm:text-[17px] xl:mt-8
             "
           >

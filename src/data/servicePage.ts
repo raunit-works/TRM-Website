@@ -57,7 +57,7 @@ export const servicePillars: readonly ServicePillar[] = [
   {
     id: 'personal-brand-positioning',
     number: '01',
-    title: 'Personal Brand Positioning & Strategy',
+    title: 'Personal Branding & Strategy',
     description:
       'A positioning-first foundation that defines how your expertise is understood, remembered and trusted online.',
     icon: 'Compass',
@@ -103,7 +103,7 @@ export const servicePillars: readonly ServicePillar[] = [
   {
     id: 'profile-enquiry-path',
     number: '02',
-    title: 'Profile & Enquiry-Path Architecture',
+    title: 'Profile Management',
     description:
       'A structured profile and enquiry journey that turns professional attention into a clear, appropriate next step.',
     icon: 'LayoutTemplate',
@@ -149,7 +149,7 @@ export const servicePillars: readonly ServicePillar[] = [
   {
     id: 'content-research-scripting',
     number: '03',
-    title: 'Specialty Content Research & Medical Scripting',
+    title: 'Medical Content & Scripting',
     description:
       'Responsible, specialty-aware scripting that translates complex medicine into clear patient education.',
     icon: 'BookOpenText',
@@ -195,7 +195,7 @@ export const servicePillars: readonly ServicePillar[] = [
   {
     id: 'video-production-design',
     number: '04',
-    title: 'Video Production, Editing & Clinical Design',
+    title: 'Video Production & Design',
     description:
       'Polished, platform-ready video and design that respects clinical accuracy and brand consistency.',
     icon: 'Clapperboard',
@@ -241,7 +241,7 @@ export const servicePillars: readonly ServicePillar[] = [
   {
     id: 'social-management-analytics',
     number: '05',
-    title: 'Social Media Management, Campaigns & Analytics',
+    title: 'Social Media Management & Analytics',
     description:
       'Consistent publishing, coordinated campaigns and honest reporting that keeps your presence active and informed.',
     icon: 'BarChart3',
@@ -288,43 +288,43 @@ export const servicePillars: readonly ServicePillar[] = [
 
 export const processSteps: readonly ProcessStep[] = [
   {
-    id: 'research-understanding',
+    id: 'discovery-profile-audit',
     step: '01',
-    title: 'Research & Understanding',
+    title: 'Discovery & Profile Audit',
     description:
       'We study your specialty, audience and current digital footprint before proposing any direction.',
     icon: 'Search',
   },
   {
-    id: 'strategy-development',
+    id: 'strategy-positioning',
     step: '02',
-    title: 'Strategy Development',
+    title: 'Strategy & Positioning',
     description:
       'A positioning-first plan aligns messaging, platforms and posting cadence with your professional goals.',
     icon: 'Layers',
   },
   {
-    id: 'monthly-planning',
+    id: 'content-planning',
     step: '03',
-    title: 'Monthly Planning',
+    title: 'Content Planning',
     description:
-      'A shared content calendar outlines topics, formats and publication dates for the month ahead.',
+      'A shared content calendar outlines topics, formats and publication dates for the period ahead.',
     icon: 'Calendar',
   },
   {
-    id: 'content-creation',
+    id: 'production-design',
     step: '04',
-    title: 'Content Creation',
+    title: 'Production & Design',
     description:
-      'Scripts, designs, captions and assets are produced in-house by the Talkreach creative team.',
+      'Scripts, designs, captions and assets are produced by the Talkreach team for your review.',
     icon: 'Film',
   },
   {
-    id: 'review-approval',
+    id: 'clinical-review-approval',
     step: '05',
-    title: 'Review & Approval',
+    title: 'Clinical Review & Approval',
     description:
-      'The responsible doctor reviews and approves all clinical content before anything is published.',
+      'The responsible doctor reviews and approves clinical content before anything is published.',
     icon: 'ShieldCheck',
     gate: true,
   },
@@ -337,11 +337,11 @@ export const processSteps: readonly ProcessStep[] = [
     icon: 'Send',
   },
   {
-    id: 'performance-review',
+    id: 'performance-review-improvement',
     step: '07',
-    title: 'Performance Review',
+    title: 'Performance Review & Improvement',
     description:
-      'Monthly insights are shared based on actual available metrics; no guaranteed outcomes are promised.',
+      'Insights are shared based on actual available metrics; no guaranteed outcomes are promised.',
     icon: 'BarChart3',
   },
 ];
@@ -377,9 +377,9 @@ export const trustPrinciples: readonly TrustPrinciple[] = [
   },
   {
     id: 'responsible-information-handling',
-    title: 'Responsible Handling of Information',
+    title: 'Careful Handling of Information',
     description:
-      'We are mindful of HIPAA / NMC awareness and professional boundaries in all content and data handling.',
+      'We avoid unnecessary clinical detail in content and work within agreed professional boundaries.',
     icon: 'Lock',
   },
   {
@@ -481,8 +481,8 @@ export const serviceFaqs: readonly FaqItem[] = [
   {
     id: 'services-offered',
     question: 'What services does Talkreach Media provide?',
-    answer:
-      'Talkreach Media supports doctors across five connected areas: personal brand positioning and strategy, profile and enquiry-path architecture, specialty content research and medical scripting, video production and clinical design, and social media management, campaigns and analytics.',
+      answer:
+        'Talkreach Media supports doctors across five connected areas: Personal Branding & Strategy, Profile Management, Medical Content & Scripting, Video Production & Design, and Social Media Management & Analytics.',
   },
   {
     id: 'only-instagram',

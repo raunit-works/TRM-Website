@@ -22,7 +22,7 @@ const principleIcons: Record<string, LucideIcon> = {
 
 const principleColor = (id: string) =>
   ["strategy-first", "clear-approval-workflows", "responsible-information-handling"].includes(id)
-    ? "bg-svc-teal-blue/10 text-svc-teal-blue ring-1 ring-svc-teal-blue/20"
+    ? "bg-svc-teal-blue/10 text-svc-green-healthcare ring-1 ring-svc-teal-blue/20"
     : "bg-svc-green-healthcare/10 text-svc-green-healthcare ring-1 ring-svc-green-healthcare/20";
 
 export function TrustStandards() {
@@ -35,7 +35,7 @@ export function TrustStandards() {
       <Container className="relative z-10">
         <div className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
           <ScrollReveal staggerDelay={40}>
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-svc-teal-blue">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-svc-green-healthcare">
               Trust & standards
             </p>
             <h2

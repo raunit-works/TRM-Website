@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { CheckCircle2, Compass, Clapperboard, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
@@ -10,7 +9,6 @@ type Founder = {
   name: string;
   role: string;
   bio: string;
-  image: string;
   focusIcon: React.ComponentType<{ className?: string }>;
   specialties: string[];
 };
@@ -22,7 +20,6 @@ const founders: Founder[] = [
     name: "Raunit Verma",
     role: "Co-Founder & Strategy Lead",
     bio: "Raunit helps doctors clarify their message, align their positioning and build a stronger online presence around trust and consistency.",
-    image: "/images/founders/Raunit-verma.jpg",
     focusIcon: Compass,
     specialties: [
       "Brand positioning",
@@ -36,7 +33,6 @@ const founders: Founder[] = [
     name: "Astik Dwivedi",
     role: "Co-Founder & Production Lead",
     bio: "Astik supports the production workflow behind each reel, profile update and content plan so doctor communication remains clear and professional.",
-    image: "/images/founders/Astik-dwivedi.jpg",
     focusIcon: Clapperboard,
     specialties: [
       "Video production",
@@ -50,7 +46,7 @@ export function MeetTheFounders() {
   return (
     <section
       id="meet-the-founders"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F4FBF8] via-white to-white py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F5F7F2] via-white to-white py-14 sm:py-20 lg:py-24"
     >
       {/* Subtle Ambient Background Glow */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[680px] -translate-x-1/2 rounded-full bg-mint/45 blur-3xl" />
@@ -78,24 +74,29 @@ export function MeetTheFounders() {
         <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
           {founders.map((founder) => {
             const FocusIcon = founder.focusIcon;
+            const initials = founder.name
+              .split(/\s+/)
+              .slice(0, 2)
+              .map((part) => part[0] || '')
+              .join('')
+              .toUpperCase();
             return (
               <article
                 key={founder.id}
                 className="group relative flex flex-col overflow-hidden rounded-[24px] border border-line-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-teal/35 hover:shadow-soft"
               >
                 {/* Top Hover Accent Line */}
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#14532D] via-teal to-mint opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#00565E] via-teal to-mint opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
 
                 {/* Portrait Container (4:5 ratio + object-top prevents head cropping) */}
                 <div className="p-4 pb-0 sm:p-5 sm:pb-0">
                   <div className="relative aspect-[4/4] sm:aspect-[4/4] w-full overflow-hidden rounded-[18px] bg-mint/30">
-                    <Image
-                      src={founder.image}
-                      alt={`${founder.name} — ${founder.role}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 480px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                    <span
+                      aria-hidden="true"
+                      className="flex h-full w-full items-center justify-center bg-[linear-gradient(145deg,#E8EDDA_0%,#798C35_55%,#F5F7F2_100%)] text-[84px] font-extrabold tracking-[-0.06em] text-[#006D77] transition-transform duration-500 group-hover:scale-[1.03]"
+                    >
+                      {initials}
+                    </span>
 
                     {/* Subtle Bottom Scrim + Floating Role Chip */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy/45 via-navy/10 to-transparent" />

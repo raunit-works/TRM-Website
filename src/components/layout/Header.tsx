@@ -26,13 +26,13 @@ function HeaderBloom() {
       >
         <path
           d="M760 0H286c-42 0-63 9-88 25C156 52 100 72 0 80V100h760Z"
-          fill="#DCE9DF"
-          fillOpacity="0.78"
+          fill="#E8EDDA"
+          fillOpacity="0.9"
         />
         <path
           d="M760 0H286c-42 0-63 9-88 25C156 52 100 72 0 80"
           fill="none"
-          stroke="#C9DDCC"
+          stroke="#798C35"
           strokeOpacity="0.6"
           strokeWidth="1"
         />
@@ -49,6 +49,17 @@ export function Header() {
 
   const mobileOpen = openPathname === pathname;
   const reviewHref = resolveHref(siteConfig.cta.reviewHref);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     let ticking = false;
@@ -110,12 +121,12 @@ export function Header() {
       <header
         className={`sticky top-0 z-50 w-full transition-shadow duration-300 ${
           scrolled
-            ? "shadow-[0_12px_32px_-18px_rgba(11,49,66,0.35)]"
-            : "shadow-[0_10px_30px_-24px_rgba(11,49,66,0.5)]"
+            ? "shadow-[0_12px_32px_-18px_rgba(11,41,66,0.35)]"
+            : "shadow-[0_10px_30px_-24px_rgba(11,41,66,0.5)]"
         }`}
       >
         <div
-          className={`relative border-b border-[#DCE5E1] transition-colors duration-300 ${
+          className={`relative border-b border-border transition-colors duration-fast ${
             scrolled ? "bg-white/95 backdrop-blur-md" : "bg-white"
           }`}
         >
@@ -126,7 +137,7 @@ export function Header() {
               href="/"
               aria-label="Talkreach Media, homepage"
               onClick={() => setOpenPathname(null)}
-              className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978] focus-visible:ring-offset-4"
+              className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-4"
             >
               <span className="relative block h-[42px] w-[126px] sm:h-[52px] sm:w-[156px] xl:h-[56px] xl:w-[168px]">
                 <Image
@@ -142,7 +153,7 @@ export function Header() {
 
             <span
               aria-hidden="true"
-              className="hidden h-9 w-px shrink-0 bg-[#DCE5E1] xl:block"
+              className="hidden h-9 w-px shrink-0 bg-border xl:block"
             />
 
             <nav
@@ -161,15 +172,15 @@ export function Header() {
                     className={`
                       group relative whitespace-nowrap rounded-sm py-2
                       text-[15px] font-semibold
-                      transition-colors duration-200
+                      transition-colors duration-fast
                       focus-visible:outline-none
                       focus-visible:ring-2
-                      focus-visible:ring-[#176978]
+                      focus-visible:ring-secondary
                       focus-visible:ring-offset-4
                       ${
                         active
-                          ? "text-[#54733D]"
-                          : "text-[#0B3142] hover:text-[#176978]"
+                          ? "text-secondary"
+                          : "text-primary hover:text-secondary"
                       }
                     `}
                   >
@@ -179,7 +190,7 @@ export function Header() {
                       aria-hidden="true"
                       className={`
                         absolute inset-x-0 -bottom-0.5 h-[2px]
-                        origin-left rounded-full bg-[#648349]
+                        origin-left rounded-full bg-secondary
                         transition-transform duration-200
                         ${
                           active
@@ -198,15 +209,15 @@ export function Header() {
                 href={reviewHref}
                 className="
                   group hidden h-[48px] shrink-0 items-center justify-center gap-2.5
-                  whitespace-nowrap rounded-full bg-[#086022] px-5
+                  whitespace-nowrap rounded-full bg-secondary px-5
                   text-[14px] font-semibold text-white
-                  shadow-[0_12px_26px_-14px_rgba(6,74,43,0.75)]
-                  transition-[background-color,box-shadow,transform] duration-200
-                  hover:bg-[#064A2B]
-                  hover:shadow-[0_16px_30px_-14px_rgba(6,74,43,0.7)]
+                  shadow-[0_12px_26px_-14px_rgba(0,109,119,0.8)]
+                  transition-[background-color,box-shadow,transform] duration-fast
+                  hover:bg-secondary-hover
+                  hover:shadow-[0_16px_30px_-14px_rgba(0,109,119,0.75)]
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-[#176978]
+                  focus-visible:ring-secondary
                   focus-visible:ring-offset-4
                   active:translate-y-px
                   lg:inline-flex
@@ -217,9 +228,9 @@ export function Header() {
                   aria-hidden="true"
                   size={16}
                   strokeWidth={1.9}
-                  className="shrink-0 text-[#CDE6D3]"
+                  className="shrink-0 text-white"
                 />
-                <span>Request a Profile Review</span>
+                <span>{siteConfig.cta.label}</span>
                 <ArrowRight
                   aria-hidden="true"
                   size={16}
@@ -241,12 +252,12 @@ export function Header() {
                 }
                 className="
                   inline-flex h-11 w-11 shrink-0 items-center justify-center
-                  rounded-xl border border-[#DCE5E1] bg-white text-[#0B3142]
-                  transition-colors duration-200
-                  hover:bg-[#DCE9DF]
+                  rounded-xl border border-border bg-white text-primary
+                  transition-colors duration-fast
+                  hover:bg-brand-background
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-[#176978]
+                  focus-visible:ring-secondary
                   focus-visible:ring-offset-2
                   xl:hidden
                 "

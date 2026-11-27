@@ -14,7 +14,7 @@ import {
 } from "./header-data";
 
 const contactLinkClass =
-  "hidden items-center gap-1.5 text-[12.5px] font-medium text-[#DCEFE2] transition-colors duration-200 hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#064A2B]";
+  "hidden items-center gap-1.5 text-[12.5px] font-medium text-brand-soft-light-light transition-colors duration-fast hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy";
 
 export function HeaderAnnouncementBar() {
   const pathname = usePathname();
@@ -61,7 +61,7 @@ export function HeaderAnnouncementBar() {
   return (
     <div
       aria-hidden={!visible}
-      className={`grid overflow-hidden bg-[#064A2B] text-white transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`grid overflow-hidden bg-brand-navy text-white transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible
           ? "grid-rows-[1fr] opacity-100"
           : "pointer-events-none grid-rows-[0fr] opacity-0"
@@ -79,11 +79,11 @@ export function HeaderAnnouncementBar() {
               aria-hidden="true"
               size={15}
               strokeWidth={2}
-              className="shrink-0 text-[#A8D5B6]"
+              className="shrink-0 text-brand-soft-light"
             />
 
-            <p className="truncate text-[11.5px] font-medium tracking-[0.01em] text-[#F2FAF4] sm:text-[12.5px] lg:text-[13px]">
-              Trusted Digital Partner for Doctors
+            <p className="truncate text-[11.5px] font-medium tracking-[0.01em] text-white sm:text-[12.5px] lg:text-[13px]">
+              Doctor-Focused Digital Support
             </p>
 
             <span
@@ -91,7 +91,7 @@ export function HeaderAnnouncementBar() {
               className="mx-1 hidden h-3.5 w-px shrink-0 bg-white/20 md:block"
             />
 
-            <p className="hidden whitespace-nowrap text-[12px] text-[#A9C9B6] md:block lg:text-[12.5px]">
+            <p className="hidden whitespace-nowrap text-[12px] text-brand-soft-light md:block lg:text-[12.5px]">
               Social Media
               <span aria-hidden="true" className="mx-2 text-white/30">
                 ·
@@ -118,7 +118,7 @@ export function HeaderAnnouncementBar() {
                     aria-hidden="true"
                     size={13}
                     strokeWidth={2}
-                    className="text-[#A8D5B6] transition-transform duration-200 group-hover:scale-110"
+                    className="text-brand-soft-light transition-transform duration-fast group-hover:scale-110"
                   />
                   <span className="whitespace-nowrap">{headerPhone}</span>
                 </a>
@@ -135,7 +135,7 @@ export function HeaderAnnouncementBar() {
                     aria-hidden="true"
                     size={13}
                     strokeWidth={2}
-                    className="text-[#A8D5B6] transition-transform duration-200 group-hover:scale-110"
+                    className="text-brand-soft-light transition-transform duration-fast group-hover:scale-110"
                   />
                   <span className="max-w-[210px] truncate">{headerEmail}</span>
                 </a>
@@ -156,7 +156,7 @@ export function HeaderAnnouncementBar() {
                           rel="noopener noreferrer"
                           tabIndex={visible ? 0 : -1}
                           aria-label={`Talkreach Media on ${name}`}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#C6DECE] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-brand-soft-light-light transition-all duration-fast hover:-translate-y-0.5 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         >
                           <Icon className="h-[14px] w-[14px]" />
                         </a>
@@ -170,7 +170,7 @@ export function HeaderAnnouncementBar() {
             <Link
               href="/contact"
               tabIndex={visible ? 0 : -1}
-              className="group inline-flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-[#DCEFE2] transition-colors duration-200 hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#064A2B] sm:gap-1.5 sm:text-[12.5px]"
+              className="group inline-flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-brand-soft-light-light transition-colors duration-fast hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy sm:gap-1.5 sm:text-[12.5px]"
             >
               <span>Talk to our team</span>
               <ArrowUpRight

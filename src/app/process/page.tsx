@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { ProcessHero } from "@/components/process/ProcessHero";
 import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { ConsultationOverview } from "@/components/process/ConsultationOverview";
@@ -5,11 +7,12 @@ import { ProcessTimeline } from "@/components/process/ProcessTimeline";
 import { ProcessDifference } from "@/components/process/ProcessDifference";
 import { ProcessCTA } from "@/components/process/ProcessCTA";
 
-export const metadata = {
-  title: "Our Process | Talkreach Media",
+export const metadata: Metadata = createPageMetadata({
+  title: 'Our Digital Marketing Process for Doctors | Talkreach Media',
   description:
-    "Learn about Talkreach Media's clear, collaborative 5-step process for building a professional digital presence for doctors and clinic owners.",
-};
+    'See the five-step Talkreach Media process for doctor personal branding, content planning, medical video production and ongoing digital profile support.',
+  path: '/process',
+});
 
 export default function ProcessPage() {
   return (

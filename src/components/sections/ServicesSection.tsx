@@ -67,27 +67,21 @@ export function ServicesSection({ doctorImageSrc }: ServicesSectionProps) {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative isolate overflow-hidden bg-white py-14 text-[#0B3142] lg:py-16"
+      className="relative isolate overflow-hidden bg-brand-background/40 py-12 text-primary lg:py-14"
     >
-      <div
-  className="
-    relative z-10
-    mx-auto w-full max-w-[1600px]
-    px-5 sm:px-8 lg:px-10
-  "
->
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10">
         {/* SECTION HEADING */}
         <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#E0F3F1] px-5 py-2 text-xs font-extrabold uppercase tracking-[0.1em] text-[#176978] sm:text-sm">
-            <Plus aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary shadow-card sm:text-sm">
+            <Plus aria-hidden="true" className="h-4 w-4" strokeWidth={2.5} />
             Our Services
           </span>
 
-          <h2 id="services-heading" className="mt-5 text-[clamp(1.9rem,3.6vw,3.15rem)] font-extrabold leading-[1.14] tracking-[-0.04em]">
-            End-to-End Digital Growth <span className="text-[#176978]">for Doctors</span>
+          <h2 id="services-heading" className="mt-5 text-[clamp(1.75rem,3.6vw,2.85rem)] font-bold leading-[1.16] tracking-[-0.035em]">
+            End-to-End Digital Growth <span className="text-secondary">for Doctors</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-3xl text-[15px] leading-7 text-[#586B70] sm:text-[17px] sm:leading-8">
+          <p className="mx-auto mt-4 max-w-3xl text-[15px] leading-[1.7] text-text-secondary sm:text-[17px]">
             From a stronger online presence to useful medical content and practical guidance, we help doctors communicate clearly and manage their digital profiles more effectively.
           </p>
         </div>
@@ -116,26 +110,26 @@ export function ServicesSection({ doctorImageSrc }: ServicesSectionProps) {
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 
 className={[
-  "group relative flex min-h-[54px] items-center gap-2.5",
-  "rounded-[14px] border px-3 py-2 text-left",
-  "transition-colors duration-200",
+  "group relative flex min-h-[58px] items-center gap-2.5",
+  "rounded-card border px-3 py-2 text-left",
+  "transition-[background-color,border-color,box-shadow,color] duration-fast",
   "focus-visible:outline-none focus-visible:ring-2",
-  "focus-visible:ring-[#176978] focus-visible:ring-offset-4",
+  "focus-visible:ring-[#006D77] focus-visible:ring-offset-4",
   "sm:min-h-[59px] sm:gap-3 sm:px-4",
   selected
-    ? "border-[#176978] bg-[#176978] text-white shadow-[0_8px_20px_rgba(23,105,120,.15)]"
-    : "border-[#D7E6E6] bg-white text-[#0B3142] hover:border-[#8FC7C2] hover:bg-[#F2FAF9]",
+    ? "border-secondary bg-secondary text-white shadow-[0_8px_20px_rgba(0,109,119,.2)]"
+    : "border-border bg-white text-primary hover:border-brand-soft hover:bg-brand-background",
 ].join(" ")}
 
               >
                 <Icon aria-hidden="true" className={`h-6 w-6 shrink-0 sm:h-7 sm:w-7 ${
-  selected ? "text-white" : "text-[#176978]"
+   selected ? "text-white" : "text-secondary"
 }`} strokeWidth={1.8} />
-                <span className="text-[12px] font-bold leading-tight sm:text-[14px] lg:text-[15px]">
+                <span className="text-[12px] font-semibold leading-tight sm:text-[14px] lg:text-[15px]">
                   {service.title}
                 </span>
                 {selected && (
-                  <span aria-hidden="true" className="absolute -bottom-2 left-1/2 z-0 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#176978]" />
+                  <span aria-hidden="true" className="absolute -bottom-2 left-1/2 z-0 h-4 w-4 -translate-x-1/2 rotate-45 bg-secondary" />
                 )}
               </button>
             );
@@ -149,18 +143,18 @@ className={[
           role="tabpanel"
           aria-labelledby={`service-tab-${active.id}`}
           tabIndex={0}
-          className="relative mt-4 grid gap-8 overflow-hidden rounded-[24px] border border-[#D8E9E7] bg-white p-5 shadow-[0_14px_40px_rgba(12,62,70,.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978] sm:p-8 lg:mt-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:items-center lg:gap-8 lg:p-10"
+          className="relative mt-4 grid gap-8 overflow-hidden rounded-panel border border-border bg-white p-5 shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:p-8 lg:mt-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:items-center lg:gap-8 lg:p-10"
         >
           <div className="min-w-0">
             <div className="flex items-start gap-4">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-[#E2F5F2] text-[#176978] sm:h-16 sm:w-16">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-card bg-brand-background text-secondary sm:h-16 sm:w-16">
                 <ActiveIcon aria-hidden="true" className="h-8 w-8" strokeWidth={1.7} />
               </span>
               <div>
-                <h3 className="text-[23px] font-extrabold leading-[1.15] tracking-[-0.035em] text-[#0B3142] sm:text-[30px]">
+                <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-primary sm:text-[28px]">
                   {active.title}
                 </h3>
-                <p className="mt-3 max-w-[600px] text-[15px] leading-7 text-[#51656D] sm:text-[16px]">
+                <p className="mt-3 max-w-[600px] text-[15px] leading-[1.7] text-text-secondary sm:text-[16px]">
                   {active.summary}
                 </p>
               </div>
@@ -169,7 +163,7 @@ className={[
             <ul className="mt-7 space-y-4 sm:mt-8">
               {active.highlights.map((highlight) => (
                 <li key={highlight} className="flex items-start gap-3 text-[14px] leading-[1.55] text-[#243E47] sm:text-[16px]">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#159F95] text-white">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-white">
                     <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
                   </span>
                   <span>{highlight}</span>
@@ -178,12 +172,12 @@ className={[
             </ul>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link href={active.ctaHref} className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#176978] px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-[#105261] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978] focus-visible:ring-offset-2 sm:text-[15px]">
+              <Link href={active.ctaHref} className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-secondary px-5 py-3 text-center text-sm font-semibold text-white transition-colors duration-fast hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 sm:text-[15px]">
                 {active.ctaLabel}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
-              <Link href="#process" className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-[#C9DCDE] bg-white px-5 py-3 text-center text-sm font-semibold text-[#0B3142] transition-colors hover:bg-[#EEF7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176978] focus-visible:ring-offset-2 sm:text-[15px]">
-                <CalendarDays aria-hidden="true" className="h-4 w-4 text-[#176978]" />
+              <Link href="#process" className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-border bg-white px-5 py-3 text-center text-sm font-semibold text-primary transition-colors duration-fast hover:bg-brand-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 sm:text-[15px]">
+                <CalendarDays aria-hidden="true" className="h-4 w-4 text-secondary" />
                 How We Work
               </Link>
             </div>

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/data/site";
 import {
   ArrowRight,
   ChartNoAxesCombined,
@@ -29,14 +30,14 @@ type DisplayItem = {
 const benefits: readonly DisplayItem[] = [
   { label: "Improve Visibility", Icon: Target },
   { label: "Build Credibility", Icon: UsersRound },
-  { label: "Attract More Patients", Icon: ChartNoAxesCombined },
+  { label: "Support Patient Education", Icon: ChartNoAxesCombined },
 ];
 
 const services: readonly DisplayItem[] = [
-  { label: "Profile Management", Icon: Monitor },
-  { label: "Reels & Video Production", Icon: Video },
-  { label: "Content Strategy", Icon: Layers3 },
-  { label: "Practice Growth", Icon: ChartNoAxesCombined },
+  { label: "Personal Branding & Strategy", Icon: Target },
+  { label: "Profile & Social Media Management", Icon: Monitor },
+  { label: "Medical Content & Scripting", Icon: Layers3 },
+  { label: "Video Production & Design", Icon: Video },
 ];
 
 function Benefit({ label, Icon }: DisplayItem) {
@@ -53,9 +54,9 @@ function Benefit({ label, Icon }: DisplayItem) {
         className="
           relative z-10 flex h-[46px] w-[46px] shrink-0
           items-center justify-center rounded-full
-          border border-[#E0F5E9] bg-[#ECFFF3]
-          text-[#159B27]
-          shadow-[0_5px_14px_rgba(17,143,61,0.08)]
+          border border-brand-soft/50 bg-brand-background
+          text-secondary
+          shadow-[0_5px_14px_rgba(0,109,119,0.08)]
           sm:h-[56px] sm:w-[56px]
           xl:h-[64px] xl:w-[64px]
         "
@@ -69,8 +70,8 @@ function Benefit({ label, Icon }: DisplayItem) {
 
       <span
         className="
-          text-[12px] font-bold leading-[1.25]
-          tracking-[-0.025em] text-[#0B2234]
+          text-[12px] font-semibold leading-[1.3]
+          tracking-[-0.02em] text-primary
           sm:text-[15px] xl:text-[17px] 2xl:text-[19px]
         "
       >
@@ -82,12 +83,12 @@ function Benefit({ label, Icon }: DisplayItem) {
 
 function HeroMediaFallback() {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[linear-gradient(135deg,#E7F5F0_0%,#D3EAE3_48%,#BFDCD4_100%)] px-6 text-center">
-      <span className="flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-white bg-[#075653]/90 text-white shadow-[0_5px_14px_rgba(0,0,0,0.2)] sm:h-[78px] sm:w-[78px]">
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[linear-gradient(135deg,#F5F7F2_0%,#E8EDDA_52%,#798C35_100%)] px-6 text-center">
+      <span className="flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-white bg-secondary/90 text-white shadow-[0_5px_14px_rgba(10,31,43,0.2)] sm:h-[78px] sm:w-[78px]">
         <Play aria-hidden="true" className="ml-1 h-7 w-7 fill-current" />
       </span>
-      <span className="text-sm font-semibold text-[#0B3142]">
-        Doctor stories &amp; insights
+      <span className="text-sm font-semibold text-primary">
+          Reel design previews
       </span>
     </div>
   );
@@ -173,20 +174,19 @@ export function HeroSection({
 
   return (
     <section
-      id="top"
       aria-labelledby="talkreach-hero-title"
       className="
         relative isolate overflow-hidden
-        bg-white text-[#0B2234]
+        bg-white text-[#0B2942]
       "
     >
       <div
         className="
           relative z-10 mx-auto w-full max-w-[1820px]
-          px-5 pb-14 pt-10
-          sm:px-8 sm:pb-16 sm:pt-14
-          lg:px-10 lg:pt-16
-          xl:px-12 xl:pb-[78px]
+          px-5 pb-10 pt-8
+          sm:px-8 sm:pb-12 sm:pt-10
+          lg:px-10 lg:pt-12
+          xl:px-12 xl:pb-14
           2xl:px-16
         "
       >
@@ -207,7 +207,7 @@ export function HeroSection({
               className="
                 mb-6 inline-flex items-start gap-4
                 text-[11px] font-semibold uppercase
-                tracking-[0.065em] text-[#14313B]
+                tracking-[0.08em] text-text-secondary
                 sm:text-[13px]
                 lg:text-[12px]
                 2xl:text-[14px]
@@ -218,19 +218,19 @@ export function HeroSection({
                   relative pb-3
                   after:absolute after:bottom-0 after:left-0
                   after:h-[2px] after:w-full
-                  after:bg-[#139B29]
+                   after:bg-secondary
                 "
               >
                 Content
               </span>
 
-              <span aria-hidden="true" className="text-[#7BB8A2]">
+              <span aria-hidden="true" className="text-brand-soft">
                 |
               </span>
 
               <span className="pb-3">Strategy</span>
 
-              <span aria-hidden="true" className="text-[#7BB8A2]">
+              <span aria-hidden="true" className="text-brand-soft">
                 |
               </span>
 
@@ -242,7 +242,7 @@ export function HeroSection({
                   after:-translate-x-1/2
                   after:border-x-[5px] after:border-t-[5px]
                   after:border-x-transparent
-                  after:border-t-[#0B5154]
+                   after:border-t-secondary
                 "
               >
                 Visibility
@@ -252,34 +252,34 @@ export function HeroSection({
             <h1
               id="talkreach-hero-title"
               className="
-                text-[clamp(2.55rem,7.8vw,4.15rem)]
-                font-extrabold leading-[1.055]
-                tracking-[-0.056em] text-[#061D2D]
-                lg:text-[clamp(2.7rem,4.1vw,4.2rem)]
-                xl:text-[clamp(2.85rem,3.45vw,4.45rem)]
+                 text-[clamp(2rem,7.2vw,4.25rem)]
+                 font-bold leading-[1.08]
+                 tracking-[-0.045em] text-primary
+                 lg:text-[clamp(2.7rem,4.1vw,4.2rem)]
+                 xl:text-[clamp(2.85rem,3.45vw,4.25rem)]
               "
             >
-              Digital Growth
+              Your Medical Expertise.
               <br />
-              for Doctors,
+              A Stronger Digital
               <br />
-              <span className="text-[#139B25]">
-                Made Simple.
+              <span className="text-secondary">
+                Presence.
               </span>
             </h1>
 
             <p
               className="
-                mt-5 max-w-[520px]
-                text-[16px] leading-[1.55] text-[#27555B]
-                sm:text-[18px]
-                lg:text-[17px]
-                2xl:text-[21px]
+                 mt-5 max-w-[520px]
+                 text-[16px] leading-[1.68] text-text-secondary
+                 sm:text-[18px]
+                 lg:text-[17px]
+                 2xl:text-[19px]
               "
             >
-              We help doctors build a professional,
-              trustworthy, and high-performing digital
-              presence.
+              We help doctors clarify their message, organise
+              their profiles and share doctor-approved content
+              consistently.
             </p>
 
             {/* CTA BUTTONS */}
@@ -291,19 +291,19 @@ export function HeroSection({
               "
             >
               <Link
-                href="#contact"
+                href={siteConfig.cta.reviewHref}
                 className="
                   inline-flex min-h-[49px] w-full
                   items-center justify-center gap-2
-                  rounded-full bg-[#0AA522]
-                  px-5 py-3 text-center
-                  text-[13px] font-bold text-white
-                  shadow-[0_5px_15px_rgba(15,143,41,0.18)]
-                  transition-colors hover:bg-[#087D1C]
-                  focus-visible:outline
-                  focus-visible:outline-2
-                  focus-visible:outline-offset-4
-                  focus-visible:outline-[#126A32]
+                   rounded-full bg-secondary
+                   px-5 py-3 text-center
+                   text-[14px] font-semibold text-white
+                   shadow-[0_10px_24px_-12px_rgba(0,109,119,0.75)]
+                   transition-colors duration-fast hover:bg-secondary-hover
+                   focus-visible:outline
+                   focus-visible:outline-2
+                   focus-visible:outline-offset-4
+                   focus-visible:outline-secondary
                   sm:w-auto sm:text-[14px]
                   2xl:text-[15px]
                 "
@@ -312,7 +312,7 @@ export function HeroSection({
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0"
                 />
-                Request a Profile Review
+                {siteConfig.cta.label}
                 <ArrowRight
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0"
@@ -326,15 +326,15 @@ export function HeroSection({
                   className="
                     inline-flex min-h-[49px] w-full
                     items-center justify-center gap-2
-                    rounded-full border border-[#E0EEE8]
+                    rounded-full border border-border
                     bg-white px-5 py-3
-                    text-[13px] font-semibold text-[#0C2435]
-                    shadow-[0_4px_12px_rgba(30,88,65,0.08)]
-                    transition-colors hover:bg-[#EFFAF2]
+                    text-[14px] font-semibold text-primary
+                    shadow-[0_4px_12px_rgba(11,41,66,0.08)]
+                    transition-colors duration-fast hover:bg-brand-background
                     focus-visible:outline
                     focus-visible:outline-2
                     focus-visible:outline-offset-4
-                    focus-visible:outline-[#126A32]
+                    focus-visible:outline-secondary
                     sm:w-auto sm:text-[14px]
                     2xl:text-[15px]
                   "
@@ -351,15 +351,15 @@ export function HeroSection({
                   className="
                     inline-flex min-h-[49px] w-full
                     items-center justify-center gap-2
-                    rounded-full border border-[#E0EEE8]
+                    rounded-full border border-border
                     bg-white px-5 py-3
-                    text-[13px] font-semibold text-[#0C2435]
-                    shadow-[0_4px_12px_rgba(30,88,65,0.08)]
-                    transition-colors hover:bg-[#EFFAF2]
+                    text-[14px] font-semibold text-primary
+                    shadow-[0_4px_12px_rgba(11,41,66,0.08)]
+                    transition-colors duration-fast hover:bg-brand-background
                     focus-visible:outline
                     focus-visible:outline-2
                     focus-visible:outline-offset-4
-                    focus-visible:outline-[#126A32]
+                    focus-visible:outline-secondary
                     sm:w-auto sm:text-[14px]
                     2xl:text-[15px]
                   "
@@ -368,7 +368,7 @@ export function HeroSection({
                     aria-hidden="true"
                     className="h-4 w-4 fill-current"
                   />
-                  See Doctor Reels
+                  See Reel Previews
                 </Link>
               )}
             </div>
@@ -380,8 +380,8 @@ export function HeroSection({
               className="
                 relative aspect-[16/10] w-full
                 overflow-hidden rounded-[23px]
-                border-[3px] border-white bg-[#CEE3E4]
-                shadow-[0_0_0_1px_rgba(88,222,174,0.15),0_0_27px_rgba(46,227,160,0.34),0_15px_33px_rgba(6,78,58,0.1)]
+                border-[3px] border-white bg-brand-soft-light
+                shadow-[0_0_0_1px_rgba(121,140,53,0.25),0_0_27px_rgba(121,140,53,0.28),0_15px_33px_rgba(11,41,66,0.1)]
                 sm:rounded-[28px]
               "
             >
@@ -408,13 +408,12 @@ export function HeroSection({
               ) : (
                 <Link
                   href="#reels"
-                  aria-label="Watch Talkreach Media doctor reels"
                   className="
                     group absolute inset-0 block
                     focus-visible:outline-none
                     focus-visible:ring-4
                     focus-visible:ring-inset
-                    focus-visible:ring-[#0AA522]
+                     focus-visible:ring-secondary
                   "
                 >
                   {mediaFailed ? (
@@ -422,9 +421,10 @@ export function HeroSection({
                   ) : (
                     <Image
                       src={posterSrc}
-                      alt="Doctor speaking in a Talkreach Media video"
+                      alt="Design preview for doctor-focused video content"
                       fill
                       priority
+                      fetchPriority="high"
                       sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 50vw, 42vw"
                       onError={() => setMediaFailed(true)}
                       className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
@@ -436,8 +436,8 @@ export function HeroSection({
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D2D]/35 via-transparent to-transparent"
                   />
 
-                  <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#0B3142] shadow-sm">
-                    Doctor stories
+                  <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#0B2942] shadow-sm">
+                    Design preview
                   </span>
                 </Link>
               )}
@@ -454,14 +454,14 @@ export function HeroSection({
                     -translate-x-1/2 -translate-y-1/2
                     items-center justify-center
                     rounded-full border-[3px]
-                    border-white bg-[#075653]/90
+                     border-white bg-secondary/90
                     text-white
                     shadow-[0_5px_14px_rgba(0,0,0,0.2)]
                     transition-transform hover:scale-105
                     focus-visible:outline
                     focus-visible:outline-2
                     focus-visible:outline-offset-4
-                    focus-visible:outline-[#0AA522]
+                     focus-visible:outline-secondary
                     sm:h-[78px] sm:w-[78px]
                   "
                 >
@@ -485,7 +485,7 @@ export function HeroSection({
             <ul
               className="
                 grid grid-cols-3
-                divide-x divide-[#B8D7C9]
+                 divide-x divide-brand-soft/60
                 xl:relative xl:grid-cols-1
                 xl:divide-x-0 xl:divide-y-0
                 xl:before:pointer-events-none
@@ -495,7 +495,7 @@ export function HeroSection({
                 xl:before:top-[18%]
                 xl:before:z-0
                 xl:before:w-[2px]
-                xl:before:bg-[#9FDCC1]
+                 xl:before:bg-brand-soft
               "
             >
               {benefits.map((benefit) => (
@@ -514,8 +514,8 @@ export function HeroSection({
             className="
               relative overflow-hidden rounded-[26px]
               border border-white/45
-              bg-[linear-gradient(125deg,rgba(11,49,66,0.74)_0%,rgba(14,74,56,0.68)_50%,rgba(19,115,49,0.72)_100%)]
-              shadow-[0_20px_48px_-12px_rgba(11,49,66,0.32),inset_0_1px_1px_rgba(255,255,255,0.55),inset_0_-1px_1px_rgba(255,255,255,0.15)]
+               bg-[linear-gradient(125deg,rgba(11,41,66,0.82)_0%,rgba(0,109,119,0.76)_55%,rgba(121,140,53,0.62)_100%)]
+               shadow-[0_20px_48px_-12px_rgba(11,41,66,0.32),inset_0_1px_1px_rgba(255,255,255,0.55),inset_0_-1px_1px_rgba(255,255,255,0.15)]
               backdrop-blur-2xl backdrop-saturate-150
             "
           >

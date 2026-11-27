@@ -16,17 +16,17 @@ export const processSteps: ProcessItem[] = [
   {
     id: 'discover',
     step: '01',
-    title: 'Understand Your Goals',
+    title: 'Discovery & Profile Audit',
     description:
-      'A focused discussion to understand your specialty, practice and digital goals.',
+      'A focused discussion to understand your specialty, practice and current digital presence.',
     icon: 'discover',
   },
   {
     id: 'plan',
     step: '02',
-    title: 'Profile Audit & Strategy',
+    title: 'Strategy & Positioning',
     description:
-      'Review your current presence and create a clear, tailored plan for improvement.',
+      'Review your current presence and create a clear, tailored plan for messaging and content.',
     icon: 'plan',
   },
   {
@@ -34,23 +34,23 @@ export const processSteps: ProcessItem[] = [
     step: '03',
     title: 'Content & Production',
     description:
-      'Plan, create and produce platform-ready content, including reels, posts and videos.',
+      'Plan, script and produce platform-ready content, including reels, posts and videos.',
     icon: 'create',
   },
   {
     id: 'publish',
     step: '04',
-    title: 'Publish & Optimise',
+    title: 'Clinical Review & Publishing',
     description:
-      'Coordinate approved publishing, profile improvements and ongoing optimisation.',
+      'Share drafts for doctor approval, then coordinate publishing and profile improvements.',
     icon: 'publish',
   },
   {
     id: 'measure',
     step: '05',
-    title: 'Review & Grow',
+    title: 'Performance & Improvement',
     description:
-      'Track relevant performance signals, share insights and refine the strategy over time.',
+      'Track relevant performance signals, share insights and refine the approach over time.',
     icon: 'measure',
   },
 ];
@@ -86,7 +86,7 @@ export const timelineContent = {
     { week: 'Week 1', label: 'Consultation & Audit' },
     { week: 'Week 2', label: 'Strategy & Planning' },
     { week: 'Weeks 3–4', label: 'Content Creation & Production' },
-    { week: 'Weeks 5–6', label: 'Launch, Optimisation & Review' },
+    { week: 'Weeks 5–6', label: 'Review, Publishing & Improvement' },
   ],
   disclaimer:
     'These are example planning intervals, not a promised delivery deadline.',
@@ -104,8 +104,8 @@ export const differenceContent = {
         'Respectful of your time, workflow and professional priorities.',
     },
     {
-      id: 'quality-compliance',
-      label: 'Quality & Compliance',
+      id: 'quality-review',
+      label: 'Careful Review',
       description:
         'Professional, responsible and platform-appropriate healthcare communication.',
     },
@@ -122,6 +122,6 @@ export const ctaContent = {
   heading: "Let's Build Your Digital Presence, The Right Way.",
   description:
     'Start with a conversation about your practice, goals and priorities.',
-  buttonText: 'Request a Profile Review',
-  buttonHref: '/contact',
+  buttonText: 'Request a Free Profile Review',
+  buttonHref: '/contact#enquiry',
 }

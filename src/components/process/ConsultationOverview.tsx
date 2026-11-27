@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, Layers3 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { consultationOverviewContent } from "@/data/processPage";
 
@@ -27,13 +26,9 @@ export function ConsultationOverview() {
                 min-h-[300px] lg:min-h-[420px]
               "
             >
-              <Image
-                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80"
-                alt="Doctor during a consultation"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 30vw"
-              />
+              <div className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(145deg,#E8EDDA_0%,#798C35_55%,#F5F7F2_100%)] text-[#006D77]/45">
+                <Layers3 aria-hidden="true" className="h-28 w-28" strokeWidth={1.1} />
+              </div>
               {/* Green decorative background element */}
               <div
                 aria-hidden="true"
@@ -107,7 +102,7 @@ export function ConsultationOverview() {
                   </div>
                   <span className="
                     text-[14px] leading-[1.5]
-                    text-[#172C34]
+                    text-[#0B2942]
                   ">
                     {item}
                   </span>
@@ -148,7 +143,7 @@ export function ConsultationOverview() {
                   </div>
                   <span className="
                     text-[14px] leading-[1.5]
-                    text-[#172C34]
+                    text-[#0B2942]
                   ">
                     {item}
                   </span>

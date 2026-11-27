@@ -55,12 +55,12 @@ export function FoundersSection() {
     <section
       id="about"
       ref={ref}
-      className="relative isolate overflow-hidden border-t border-slate-100 bg-white py-12 sm:py-14 lg:py-16"
+      className="relative isolate overflow-hidden border-t border-border bg-white py-12 sm:py-14 lg:py-16"
     >
       <Container>
         {/* Centered Header */}
         <div
-          className={`transition-all duration-700 ease-out ${
+              className={`transition-all duration-reveal ease-out ${
             isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
           }`}
         >
@@ -78,16 +78,15 @@ export function FoundersSection() {
             <div
               key={founder.id}
               style={{ transitionDelay: `${index * 130 + 140}ms` }}
-              className={`group relative flex h-full flex-col rounded-[26px] transition-all duration-500 ease-out hover:-translate-y-1.5 ${
+                className={`group relative flex h-full flex-col rounded-panel transition-all duration-reveal ease-out hover:-translate-y-1.5 ${
                 isVisible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-6 opacity-0"
               }`}
             >
-              {/* Subtle top emerald hover bar over FounderCard */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-6 top-0 z-20 h-1 rounded-full bg-gradient-to-r from-[#0B2239] via-[#087B24] to-emerald-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-6 top-0 z-20 h-1 rounded-full bg-gradient-to-r from-primary via-secondary to-brand-soft opacity-0 transition-opacity duration-fast group-hover:opacity-100"
               />
               <FounderCard founder={founder} />
             </div>
@@ -96,28 +95,27 @@ export function FoundersSection() {
 
         {/* Bottom Collaborative Team Callout Card */}
         <div
-          className={`mx-auto mt-10 max-w-5xl transition-all duration-700 delay-300 ease-out sm:mt-12 ${
+          className={`mx-auto mt-10 max-w-5xl transition-all duration-reveal delay-300 ease-out sm:mt-12 ${
             isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
-          <div className="group relative overflow-hidden rounded-[26px] border border-[#DFEAE6] bg-gradient-to-br from-[#F7FBF9] via-white to-[#EAF7EF]/60 px-6 py-8 shadow-[0_12px_36px_rgba(11,49,66,0.05)] transition-all duration-300 hover:border-[#087B24]/35 hover:shadow-[0_18px_44px_rgba(11,49,66,0.08)] sm:px-9 sm:py-9">
-            {/* Top Brand Rim */}
+          <div className="group relative overflow-hidden rounded-panel border border-border bg-gradient-to-br from-brand-background via-white to-brand-soft-light/60 px-6 py-8 shadow-card transition-[border-color,box-shadow] duration-fast hover:border-secondary/35 hover:shadow-panel sm:px-9 sm:py-9">
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0B2239] via-[#005C5B] to-[#087B24]"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-secondary to-brand-soft"
             />
 
             <div className="flex flex-col items-center text-center">
-              <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#087B24] shadow-2xs">
+              <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-secondary shadow-2xs">
                 <Users className="h-3.5 w-3.5" />
                 <span>Founder-Led Execution</span>
               </div>
 
-              <p className="text-[clamp(1.35rem,2.6vw,1.85rem)] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#0B2239]">
+              <p className="text-[clamp(1.3rem,2.6vw,1.75rem)] font-bold leading-[1.25] tracking-[-0.03em] text-primary">
                 &ldquo;A Collaborative Team, Focused on Doctors.&rdquo;
               </p>
 
-              <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[1.6] text-[#526173] sm:text-[16px]">
+              <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[1.7] text-text-secondary sm:text-[16px]">
                 We work closely with doctors to shape a better digital presence
                 through thoughtful planning, content oversight and practical
                 execution.
@@ -128,16 +126,16 @@ export function FoundersSection() {
                 <Link
                   href={reviewHref}
                   onClick={handleCtaClick}
-                  className="group/btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#086A22] px-6 py-2.5 text-[14px] font-bold text-white shadow-[0_10px_22px_-6px_rgba(8,106,34,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#06531A] hover:shadow-[0_14px_26px_-6px_rgba(8,106,34,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086A22] focus-visible:ring-offset-2 sm:w-auto"
-                >
-                  <Sparkles className="h-4 w-4 text-emerald-200" />
-                  <span>Work With Our Founders</span>
+                   className="group/btn inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_22px_-6px_rgba(0,109,119,0.45)] transition-all duration-fast hover:-translate-y-0.5 hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 sm:w-auto"
+                 >
+                   <Sparkles className="h-4 w-4 text-brand-soft" />
+                  <span>{siteConfig.cta.label}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                 </Link>
 
                 <Link
                   href="/about"
-                  className="group/link inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-full border border-[#DFEAE6] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#172C34] transition-all duration-200 hover:border-[#087B24]/40 hover:bg-[#EAF7EF]/70 hover:text-[#087B24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086A22] focus-visible:ring-offset-2 sm:w-auto"
+                   className="group/link inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-full border border-border bg-white px-5 py-2.5 text-[14px] font-semibold text-primary transition-all duration-fast hover:border-secondary/40 hover:bg-brand-background hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 sm:w-auto"
                 >
                   <span>Our Story &amp; Principles</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" />

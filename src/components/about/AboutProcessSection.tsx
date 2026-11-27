@@ -48,15 +48,15 @@ function useInView(threshold = 0.12) {
 function getStepIcon(index: number) {
   switch (index) {
     case 0:
-      return <Search className="h-4 w-4 text-[#076A22]" strokeWidth={2} />;
+      return <Search className="h-4 w-4 text-[#006D77]" strokeWidth={2} />;
     case 1:
       return ;
     case 2:
-      return <PenTool className="h-4 w-4 text-[#076A22]" strokeWidth={2} />;
+      return <PenTool className="h-4 w-4 text-[#006D77]" strokeWidth={2} />;
     case 3:
-      return <Rocket className="h-4 w-4 text-[#076A22]" strokeWidth={2} />;
+      return <Rocket className="h-4 w-4 text-[#006D77]" strokeWidth={2} />;
     default:
-      return <TrendingUp className="h-4 w-4 text-[#076A22]" strokeWidth={2} />;
+      return <TrendingUp className="h-4 w-4 text-[#006D77]" strokeWidth={2} />;
   }
 }
 
@@ -87,28 +87,28 @@ function TimelineCard({
   ];
 
   const cardBody = (
-    <article className="group relative rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_8px_24px_rgba(11,49,66,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#076A22]/35 hover:shadow-[0_16px_34px_rgba(11,49,66,0.08)] sm:p-6">
+    <article className="group relative rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_8px_24px_rgba(11,41,66,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#006D77]/35 hover:shadow-[0_16px_34px_rgba(11,41,66,0.08)] sm:p-6">
       {/* Top Green Hover Accent */}
-      <div className="absolute inset-x-6 top-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#0B3142] to-[#076A22] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-x-6 top-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#0B2942] to-[#006D77] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div className="flex items-start justify-between gap-3">
-        <h4 className="text-[16px] font-bold leading-[1.25] tracking-[-0.015em] text-[#081B34] transition-colors duration-200 group-hover:text-[#076A22] sm:text-[17px]">
-          <span className="font-extrabold text-[#0B3142]">{formattedStep}</span>
-          <span className="mx-1.5 text-emerald-600">·</span>
+        <h3 className="text-[16px] font-bold leading-[1.25] tracking-[-0.015em] text-[#0B2942] transition-colors duration-200 group-hover:text-[#006D77] sm:text-[17px]">
+          <span className="font-extrabold text-[#0B2942]">{formattedStep}</span>
+          <span className="mx-1.5 text-brand-olive-dark">·</span>
           {title}
-        </h4>
+        </h3>
 
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-200/70 bg-[#EAF7EC]/80 transition-transform duration-300 group-hover:scale-110">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand-olive-light/70 bg-[#F5F7F2]/80 transition-transform duration-300 group-hover:scale-110">
           {getStepIcon(index)}
         </span>
       </div>
 
-      <p className="mt-2 text-[13.5px] leading-[1.55] text-[#4B5D6B] sm:text-[14px]">
+      <p className="mt-2 text-[13.5px] leading-[1.55] text-[#596B75] sm:text-[14px]">
         {description}
       </p>
 
       <div className="mt-3.5">
-        <span className="inline-flex items-center rounded-full border border-emerald-200/80 bg-[#EFF8EC] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#14313B]">
+        <span className="inline-flex items-center rounded-full border border-brand-olive-light/80 bg-[#F5F7F2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#0B2942]">
           {phaseLabel}
         </span>
       </div>
@@ -125,7 +125,7 @@ function TimelineCard({
     >
       {/* Mobile / Tablet Layout (< lg): Left Node Rail + Card */}
       <div className="flex items-start gap-4 lg:hidden">
-        <div className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B3142] text-[12px] font-extrabold text-white shadow-sm ring-4 ring-white">
+        <div className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B2942] text-[12px] font-extrabold text-white shadow-sm ring-4 ring-white">
           {formattedStep}
         </div>
         <div className="min-w-0 flex-1">{cardBody}</div>
@@ -140,7 +140,7 @@ function TimelineCard({
 
         {/* Center Node */}
         <div className="relative z-10 flex justify-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B3142] text-[13px] font-extrabold text-white shadow-[0_6px_16px_rgba(11,49,66,0.22)] ring-[6px] ring-white transition-transform duration-300 hover:scale-110 hover:bg-[#076A22]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B2942] text-[13px] font-extrabold text-white shadow-[0_6px_16px_rgba(11,41,66,0.22)] ring-[6px] ring-white transition-transform duration-300 hover:scale-110 hover:bg-[#006D77]">
             {formattedStep}
           </span>
         </div>
@@ -160,7 +160,7 @@ export function AboutProcessSection() {
   return (
     <section
       ref={ref}
-      className="relative isolate overflow-hidden border-t border-slate-100 bg-white py-10 sm:py-12 lg:py-16"
+      className="relative isolate overflow-hidden border-t border-slate-100 bg-white py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <div
@@ -180,13 +180,13 @@ export function AboutProcessSection() {
           {/* Mobile Vertical Dashed Line */}
           <div
             aria-hidden="true"
-            className="absolute top-3 bottom-3 left-5 w-px border-l-2 border-dashed border-[#076A22]/35 lg:hidden"
+            className="absolute top-3 bottom-3 left-5 w-px border-l-2 border-dashed border-[#006D77]/35 lg:hidden"
           />
 
           {/* Desktop Center Vertical Dashed Line */}
           <div
             aria-hidden="true"
-            className="absolute top-6 bottom-6 left-1/2 hidden w-px -translate-x-1/2 border-l-2 border-dashed border-[#076A22]/35 lg:block"
+            className="absolute top-6 bottom-6 left-1/2 hidden w-px -translate-x-1/2 border-l-2 border-dashed border-[#006D77]/35 lg:block"
           />
 
           <div className="space-y-5 lg:space-y-3">
@@ -211,7 +211,7 @@ export function AboutProcessSection() {
         >
           <Link
             href="/process"
-            className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#076A22]/25 bg-[#EFF8EC]/80 px-6 py-3 text-[14px] font-semibold text-[#076A22] transition-all duration-200 hover:border-[#076A22] hover:bg-[#076A22] hover:text-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076A22] focus-visible:ring-offset-2"
+            className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#006D77]/25 bg-[#F5F7F2]/80 px-6 py-3 text-[14px] font-semibold text-[#006D77] transition-all duration-200 hover:border-[#006D77] hover:bg-[#006D77] hover:text-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006D77] focus-visible:ring-offset-2"
           >
             <span>Explore Our Complete Process</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

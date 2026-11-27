@@ -107,18 +107,18 @@ export function ContactTrustStrip() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
           }`}
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-3.5 py-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#087B24]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#14313B]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-3.5 py-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-[#006D77]" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#0B2942]">
               Why Choose Us
             </span>
           </div>
 
-          <h2 className="text-[clamp(1.75rem,3.2vw,2.35rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0B2239]">
+          <h2 className="text-[clamp(1.75rem,3.2vw,2.35rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0B2942]">
             Our Practice Standards
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[490px] text-[15px] leading-[1.58] text-[#526173]">
+          <p className="mx-auto mt-3 max-w-[490px] text-[15px] leading-[1.58] text-[#596B75]">
             Your practice information is handled with discretion, clarity, and
             dedicated clinical communication care.
           </p>
@@ -129,7 +129,7 @@ export function ContactTrustStrip() {
           {/* Subtle Horizontal Connector Line Across Cards on Desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-[92px] right-12 left-12 hidden h-px border-t border-dashed border-[#DFEAE6] lg:block"
+            className="pointer-events-none absolute top-[92px] right-12 left-12 hidden h-px border-t border-dashed border-[#DCE5E1] lg:block"
           />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
@@ -146,8 +146,7 @@ export function ContactTrustStrip() {
                   key={item.id}
                   type="button"
                   onClick={() => handleCardAction(meta.targetId)}
-                  aria-label={meta.ariaAction}
-                  className={`group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] border border-[#DFEAE6] bg-white p-5 text-left shadow-[0_10px_30px_rgba(11,49,66,0.04)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#087B24]/40 hover:shadow-[0_18px_40px_rgba(11,49,66,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C5B] focus-visible:ring-offset-2 sm:p-6 ${
+                  className={`group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] border border-[#DCE5E1] bg-white p-5 text-left shadow-[0_10px_30px_rgba(11,41,66,0.04)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#006D77]/40 hover:shadow-[0_18px_40px_rgba(11,41,66,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006D77] focus-visible:ring-offset-2 sm:p-6 ${
                     staggerDelays[index % staggerDelays.length]
                   } ${
                     isVisible
@@ -156,27 +155,27 @@ export function ContactTrustStrip() {
                   }`}
                 >
                   {/* Top Dark Teal-to-Emerald Accent Bar */}
-                  <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0B2239] via-[#005C5B] to-[#087B24] opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0B2942] via-[#006D77] to-[#006D77] opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
 
                   <div className="w-full">
                     {/* Top Row: Badge (Desktop centered/top, Mobile top-right) + Icon */}
                     <div className="mb-4 flex items-center justify-between gap-2 sm:flex-col sm:items-start">
-                      <span className="order-2 inline-flex items-center rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#087B24] transition-colors duration-300 group-hover:bg-[#086A22] group-hover:text-white sm:order-1 sm:self-center">
+                      <span className="order-2 inline-flex items-center rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#006D77] transition-colors duration-300 group-hover:bg-[#006D77] group-hover:text-white sm:order-1 sm:self-center">
                         {meta.badge}
                       </span>
 
-                      <div className="order-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DFEAE6] bg-[#EAF7EF] text-[#087B24] transition-all duration-300 group-hover:scale-105 group-hover:border-[#086A22] group-hover:bg-[#086A22] group-hover:text-white sm:order-2 sm:mt-3">
+                      <div className="order-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCE5E1] bg-[#F5F7F2] text-[#006D77] transition-all duration-300 group-hover:scale-105 group-hover:border-[#006D77] group-hover:bg-[#006D77] group-hover:text-white sm:order-2 sm:mt-3">
                         <Icon className="h-5 w-5 shrink-0" />
                       </div>
                     </div>
 
                     {/* Title & Description */}
                     <div className="min-w-0">
-                      <h3 className="text-[16px] font-extrabold leading-[1.25] tracking-[-0.015em] text-[#0B2239] transition-colors duration-200 group-hover:text-[#086A22]">
+                      <h3 className="text-[16px] font-extrabold leading-[1.25] tracking-[-0.015em] text-[#0B2942] transition-colors duration-200 group-hover:text-[#006D77]">
                         {item.label}
                       </h3>
 
-                      <p className="mt-2 text-[13.5px] leading-[1.52] text-[#526173]">
+                      <p className="mt-2 text-[13.5px] leading-[1.52] text-[#596B75]">
                         {item.description}
                       </p>
                     </div>
@@ -184,7 +183,7 @@ export function ContactTrustStrip() {
 
                   {/* Bottom Interactive Arrow Indicator */}
                   <div className="mt-5 flex w-full items-center justify-end border-t border-slate-100/80 pt-3">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#526173] transition-all duration-200 group-hover:translate-x-1 group-hover:bg-[#EAF7EF] group-hover:text-[#087B24]">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#596B75] transition-all duration-200 group-hover:translate-x-1 group-hover:bg-[#F5F7F2] group-hover:text-[#006D77]">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>

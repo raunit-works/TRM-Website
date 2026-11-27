@@ -16,19 +16,19 @@ export const faqs: FaqItem[] = [
   {
     id: 'approval',
     question: 'How is content approved before publishing?',
-    answer:
-      'Content is reviewed against an agreed workflow, with clear feedback points and final approval before release. This keeps the process aligned and professional.',
+      answer:
+        'Clinical content is shared with the doctor for review and approval before release, with clear feedback points in the agreed workflow.',
   },
   {
     id: 'platforms',
     question: 'Which platforms do you manage?',
-    answer:
-      'Support can be tailored to the platforms most relevant to the doctor’s practice, such as Instagram, Facebook, YouTube and WhatsApp Business, depending on the planned growth strategy.',
+      answer:
+        'Support can be tailored to the channels most relevant to the doctor’s practice, such as Instagram, Facebook, YouTube and WhatsApp Business, based on the agreed scope.',
   },
   {
     id: 'measure',
     question: 'How do you measure progress?',
-    answer:
-      'Progress is tracked through content consistency, profile clarity, engagement patterns and broader visibility goals. Reporting is based on the agreed objectives and a realistic measurement framework.',
+      answer:
+        'Progress is reviewed through content consistency, profile clarity, engagement patterns and available platform metrics. Reporting is based on agreed objectives and does not promise patient, follower or revenue outcomes.',
   },
 ];

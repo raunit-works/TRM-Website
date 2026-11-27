@@ -29,12 +29,12 @@ export function ServiceFaq() {
           {/* LEFT STICKY COLUMN: EYEBROW, HEADING, SUPPORT PILL & DIRECT CONTACT CTA */}
           <div className="lg:sticky lg:top-28">
             <ScrollReveal staggerDelay={40}>
-              <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#EAF7EF] px-3.5 py-1.5">
+              <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-3.5 py-1.5">
                 <Sparkles
                   aria-hidden="true"
                   className="h-3.5 w-3.5 text-svc-green-healthcare"
                 />
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#14313B]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B2942]">
                   Questions
                 </p>
               </div>
@@ -44,7 +44,7 @@ export function ServiceFaq() {
                 className="max-w-[14ch] text-[clamp(2rem,4.4vw,3.2rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-svc-navy"
               >
                 Frequently asked{" "}
-                <span className="text-[#087B24]">questions</span>
+                <span className="text-[#006D77]">questions</span>
               </h2>
 
               <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.68] text-svc-navy/70 sm:text-[16px]">
@@ -53,19 +53,19 @@ export function ServiceFaq() {
               </p>
 
               {/* Support / Clinical Governance Badge */}
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#DFEAE6] bg-[#F7FBF9] px-3.5 py-2 text-[12px] font-bold text-[#14313B] shadow-2xs">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#DCE5E1] bg-[#F5F7F2] px-3.5 py-2 text-[12px] font-bold text-[#0B2942] shadow-2xs">
                 <ShieldCheck
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[#087B24]"
+                  className="h-4 w-4 shrink-0 text-[#006D77]"
                   strokeWidth={2.1}
                 />
                 <span>Dedicated Support · Doctor-First Workflow</span>
               </div>
 
               {/* Direct Question CTA Card (Desktop & Tablet) */}
-              <div className="mt-7 hidden rounded-2xl border border-[#DFEAE6] bg-[#F7FBF9]/85 p-5 sm:block">
+              <div className="mt-7 hidden rounded-2xl border border-[#DCE5E1] bg-[#F5F7F2]/85 p-5 sm:block">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF7EF] text-[#087B24]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F7F2] text-[#006D77]">
                     <MessageCircleQuestion
                       aria-hidden="true"
                       className="h-5 w-5"
@@ -82,7 +82,7 @@ export function ServiceFaq() {
                     </p>
                     <Link
                       href="/contact#enquiry"
-                      className="group mt-3.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#086A22] transition-colors hover:text-[#06531A]"
+                      className="group mt-3.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#006D77] transition-colors hover:text-[#00565E]"
                     >
                       <span>Ask Our Team</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -106,8 +106,8 @@ export function ServiceFaq() {
                     className={[
                       "group relative overflow-hidden rounded-2xl border bg-white transition-all duration-300",
                       isOpen
-                        ? "border-svc-green-healthcare/45 shadow-[0_14px_34px_rgba(11,49,66,0.07)]"
-                        : "border-[#DFEAE6] shadow-[0_4px_16px_rgba(15,23,42,0.025)] hover:border-svc-green-healthcare/30 hover:shadow-[0_8px_24px_rgba(11,49,66,0.05)]",
+                        ? "border-svc-green-healthcare/45 shadow-[0_14px_34px_rgba(11,41,66,0.07)]"
+                        : "border-[#DCE5E1] shadow-[0_4px_16px_rgba(15,23,42,0.025)] hover:border-svc-green-healthcare/30 hover:shadow-[0_8px_24px_rgba(11,41,66,0.05)]",
                     ].join(" ")}
                   >
                     {/* Top Emerald Accent Bar on Open / Hover */}
@@ -133,8 +133,8 @@ export function ServiceFaq() {
                           "text-[14.5px] font-bold leading-[1.4] text-svc-navy sm:text-[15.5px]",
                           "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-svc-green-healthcare",
                           isOpen
-                            ? "bg-[#EAF7EF]/55 text-[#086A22]"
-                            : "bg-white hover:bg-[#F7FBF9]",
+                            ? "bg-[#F5F7F2]/55 text-[#006D77]"
+                            : "bg-white hover:bg-[#F5F7F2]",
                         ].join(" ")}
                       >
                         <span className="pr-2">{faq.question}</span>
@@ -142,8 +142,8 @@ export function ServiceFaq() {
                           className={[
                             "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
                             isOpen
-                              ? "border-[#086A22] bg-[#086A22] text-white"
-                              : "border-[#DFEAE6] bg-[#F7FBF9] text-svc-teal-blue group-hover:border-svc-green-healthcare/40 group-hover:bg-[#EAF7EF]",
+                              ? "border-[#006D77] bg-[#006D77] text-white"
+                              : "border-[#DCE5E1] bg-[#F5F7F2] text-svc-green-healthcare group-hover:border-svc-green-healthcare/40 group-hover:bg-[#F5F7F2]",
                           ].join(" ")}
                         >
                           <ChevronDown
@@ -170,7 +170,7 @@ export function ServiceFaq() {
                       ].join(" ")}
                     >
                       <div className="overflow-hidden">
-                        <div className="border-t border-[#DFEAE6]/60 bg-[#FAFDFB] px-5 pb-5 pt-3.5 sm:px-6">
+                        <div className="border-t border-[#DCE5E1]/60 bg-[#F5F7F2] px-5 pb-5 pt-3.5 sm:px-6">
                           <p className="text-[13.5px] leading-[1.68] text-svc-navy/75 sm:text-[14.5px]">
                             {faq.answer}
                             <CheckCircle2
@@ -190,7 +190,7 @@ export function ServiceFaq() {
             <div className="pt-2 sm:hidden">
               <Link
                 href="/contact#enquiry"
-                className="group flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#086A22] px-5 py-3 text-[14px] font-bold text-white shadow-[0_10px_22px_-6px_rgba(8,106,34,0.4)] transition-all duration-200 hover:bg-[#06531A]"
+                className="group flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#006D77] px-5 py-3 text-[14px] font-bold text-white shadow-[0_10px_22px_-6px_rgba(0,109,119,0.4)] transition-all duration-200 hover:bg-[#00565E]"
               >
                 <span>Have a Question? Ask Our Team</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
